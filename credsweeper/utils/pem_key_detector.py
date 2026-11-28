@@ -23,7 +23,7 @@ class PemKeyDetector:
     # the limit is huge with possible prefixes and escaping
     MAX_PEM_LENGTH = 4 * MAX_LINE_LENGTH
 
-    REQUIRED = [PEM_BEGIN_PATTERN, "Proc-Type", "Version", "DEK-Info"]
+    REQUIRED = (PEM_BEGIN_PATTERN, "Proc-Type", "Version", "DEK-Info")
     WRAP_CHARACTERS = "\\'\"`;,[]#*!"
     REMOVE_CHARACTERS = string.whitespace + WRAP_CHARACTERS
     # last line contains 4 symbols, at least
@@ -47,7 +47,7 @@ class PemKeyDetector:
             self._barrier_pos = self._barrier_cut = -1
         return line
 
-    def set_barrier(self, line: str, pattern:str, start=0, end=MAX_LINE_LENGTH):
+    def set_barrier(self, line: str, pattern: str, start=0, end=MAX_LINE_LENGTH):
         """Detects barrier with offset of RE_PEM_BEGIN"""
         self._barrier = ''
         self._barrier_cut = line.find(pattern, start, end)
@@ -57,7 +57,7 @@ class PemKeyDetector:
             if barrier not in PemKeyDetector.BASE64_CHARS_SET:
                 self._barrier = barrier
 
-    def detect_pem_key(self, first_line: LineData, target: AnalysisTarget) -> List[LineData]:
+    def detect(self, first_line: LineData, target: AnalysisTarget) -> List[LineData]:
         """Detects PEM key in single line and with iterative for next lines according
         https://www.rfc-editor.org/rfc/rfc7468
 
@@ -118,7 +118,7 @@ class PemKeyDetector:
         # replace escaped line ends with real and process them - PEM does not contain '\' sign
         pem_text = pem_text.replace("\\r\\n", '\n').replace("\\r", '\n').replace("\\n", '\n').replace("\\t", '\t')
         pem_lines = pem_text.splitlines()
-        self.set_barrier(pem_lines[-1],PEM_END_PATTERN)
+        self.set_barrier(pem_lines[-1], PEM_END_PATTERN)
         for subline in pem_lines:
             if PemKeyDetector.is_leading_config_line(subline):
                 continue

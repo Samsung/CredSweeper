@@ -1,14 +1,12 @@
-import contextlib
 import logging
 import re
-import string
 from typing import List
 
-from credsweeper.common.constants import PPK_BEGIN_PATTERN, PPK_END_PATTERN, MAX_LINE_LENGTH
+from credsweeper.common.constants import PPK_BEGIN_PATTERN, PPK_END_PATTERN
 from credsweeper.credentials.line_data import LineData
 from credsweeper.file_handler.analysis_target import AnalysisTarget
-from credsweeper.utils.util import Util
 from credsweeper.utils.pem_key_detector import PemKeyDetector
+from credsweeper.utils.util import Util
 
 logger = logging.getLogger(__name__)
 

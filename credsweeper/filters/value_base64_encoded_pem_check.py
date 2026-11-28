@@ -49,7 +49,7 @@ class ValueBase64EncodedPem(Filter):
                     new_target = AnalysisTarget(0, [pem_text], [1], target.descriptor)
                     first_line = LineData(self.config, pem_text, 0, 1, target.file_path, target.file_type, target.info,
                                           PemKeyDetector.RE_PEM_BEGIN)
-                    if PemKeyDetector(self.config).detect_pem_key(first_line, new_target):
+                    if PemKeyDetector(self.config).detect(first_line, new_target):
                         # obtained candidates are not used because not match text
                         return False
                     # drop the candidate and continue search

@@ -35,7 +35,7 @@ class PemKeyPattern(ScanType):
                              f"should have pattern_type equal to `{RuleType.PEM_KEY.value}`")
         for candidate in cls._get_candidates(config, rule, target):
             if candidate.line_data_list[0].value.startswith(PEM_BEGIN_PATTERN):
-                if pem_lines := PemKeyDetector(config).detect_pem_key(candidate.line_data_list[0], target):
+                if pem_lines := PemKeyDetector(config).detect(candidate.line_data_list[0], target):
                     candidate.line_data_list = pem_lines
                     return [candidate]
             elif candidate.line_data_list[0].value.startswith(PPK_BEGIN_PATTERN):
