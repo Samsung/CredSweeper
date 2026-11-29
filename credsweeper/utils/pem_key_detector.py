@@ -23,7 +23,6 @@ class PemKeyDetector:
     # the limit is huge with possible prefixes and escaping
     MAX_PEM_LENGTH = 4 * MAX_LINE_LENGTH
 
-    REQUIRED = (PEM_BEGIN_PATTERN, "Proc-Type", "Version", "DEK-Info")
     WRAP_CHARACTERS = "\\'\"`;,[]#*!"
     REMOVE_CHARACTERS = string.whitespace + WRAP_CHARACTERS
     # last line contains 4 symbols, at least
@@ -272,7 +271,7 @@ class PemKeyDetector:
         """
         if not line:
             return True
-        for ignore_string in PemKeyDetector.REQUIRED:
+        for ignore_string in (PEM_BEGIN_PATTERN, "Proc-Type", "Version", "DEK-Info"):
             if ignore_string in line:
                 return True
         return False

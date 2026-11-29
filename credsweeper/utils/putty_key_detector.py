@@ -13,10 +13,17 @@ logger = logging.getLogger(__name__)
 
 class PuttyKeyDetector(PemKeyDetector):
     """Class to detect unencrypted PuTTY private key"""
-    PPK_END_RE_PATTERN = re.compile(fr"{PPK_END_PATTERN}[0-9a-f]{{32,128}}")
+    PPK_END_RE_PATTERN = re.compile(fr"{PPK_END_PATTERN}\s[0-9a-f]{{32,128}}")
     # unencrypted keys detection only
     ENCRYPTION_NONE = "Encryption: none"
-    REQUIRED = (PPK_BEGIN_PATTERN, ENCRYPTION_NONE, "Comment:", "Public-Lines:", "Private-Lines:")
+    COMMENT = "Comment:"
+    PUBLIC_LINES = "Public-Lines:"
+    PRIVATE_LINES = "Private-Lines:"
+    FULL_PPK_PATTERN = re.compile(fr"{PPK_BEGIN_PATTERN}[23]:\s(ssh|ecdsa)-[a-z0-9_-]{{3,64}}\n{ENCRYPTION_NONE}\n"
+                                  fr"{COMMENT}[^\n]*\n"
+                                  fr"{PUBLIC_LINES}\s[0-9]{{1,2}}(\n[0-9A-Za-z+/=]{{4,64}}){{1,99}}\n"
+                                  fr"{PRIVATE_LINES}\s[0-9]{{1,2}}(\n[0-9A-Za-z+/=]{{4,64}}){{1,99}}\n"
+                                  fr"{PPK_END_PATTERN}\s[0-9a-f]{{32,128}}")
 
     def detect(self, first_line: LineData, target: AnalysisTarget) -> List[LineData]:
         """Detects a PPK either in a single (escaped) line or spread over the following lines.
@@ -41,7 +48,7 @@ class PuttyKeyDetector(PemKeyDetector):
             first_line.value_end = first_line.value_start + len(ppk_text)
         else:
             # no end marker in the same line - collect the following lines until the end marker
-            ppk_text = first_line.line
+            ppk_text = first_line.value
             start_pos = 1 + max(0, target.line_pos)
             end_pos = min(start_pos + 200, target.lines_len)
             for line_pos in range(start_pos, end_pos):
@@ -84,12 +91,9 @@ class PuttyKeyDetector(PemKeyDetector):
     @staticmethod
     def finalize(line_data_list: List[LineData], key_data_list: List[str], last_line: str) -> List[LineData]:
         """Checks collected key_data according the key type. last_line is the sanitized text."""
-        for required in PuttyKeyDetector.REQUIRED:
-            if required not in last_line:
-                # check for all required attributes in the text
-                return []
-        if 6.0 > Util.get_shannon_entropy(last_line):
-            # Check entropy only for sanitized collected data
+        if not PuttyKeyDetector.FULL_PPK_PATTERN.fullmatch(last_line) \
+                or Util.get_shannon_entropy(last_line) < PuttyKeyDetector.ENTROPY_LIMIT_BASE64:
+            # Check sanitized data for whole pattern and entropy
             return []
         if len(key_data_list) != len(line_data_list):
             # only the same line numbers may be sanitized
