@@ -2,7 +2,7 @@ import logging
 import re
 from typing import List
 
-from credsweeper.common.constants import PPK_BEGIN_PATTERN, PPK_END_PATTERN
+from credsweeper.common.constants import PPK_BEGIN_PATTERN
 from credsweeper.credentials.line_data import LineData
 from credsweeper.file_handler.analysis_target import AnalysisTarget
 from credsweeper.utils.pem_key_detector import PemKeyDetector
@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 class PuttyKeyDetector(PemKeyDetector):
     """Class to detect unencrypted PuTTY private key"""
+    PPK_END_PATTERN = "Private-MAC:"
     PPK_END_RE_PATTERN = re.compile(fr"{PPK_END_PATTERN}\s[0-9a-f]{{32,128}}")
     # unencrypted keys detection only
     ENCRYPTION_NONE = "Encryption: none"
@@ -62,7 +63,7 @@ class PuttyKeyDetector(PemKeyDetector):
                                      target.file_type, target.info, PemKeyDetector.RE_PEM_VALUE)
                 line_data_list.append(next_line)
                 ppk_text += f"\n{ppk_line}"
-                if PPK_END_PATTERN in ppk_line:
+                if PuttyKeyDetector.PPK_END_PATTERN in ppk_line:
                     break
                 if PemKeyDetector.MAX_PEM_LENGTH < len(ppk_text):
                     logger.debug("PPK text oversize %s", target.descriptor)
@@ -79,11 +80,12 @@ class PuttyKeyDetector(PemKeyDetector):
         # replace escaped line ends with real and process them - PPK does not contain '\' sign
         ppk_text = ppk_text.replace("\\r\\n", '\n').replace("\\r", '\n').replace("\\n", '\n').replace("\\t", '\t')
         ppk_lines = ppk_text.splitlines()
-        self.set_barrier(ppk_lines[-1], PPK_END_PATTERN)
-        for subline in ppk_lines:
-            sanitized_line = self.cut_barrier(subline).strip()
+        self.set_barrier(ppk_lines[-1], PuttyKeyDetector.PPK_END_PATTERN)
+        for n, subline in enumerate(ppk_lines):
+            # first barrierless already
+            sanitized_line = self.cut_barrier(subline).strip() if n else subline.strip()
             key_data_list.append(sanitized_line)
-            if PPK_END_PATTERN in sanitized_line:
+            if PuttyKeyDetector.PPK_END_PATTERN in sanitized_line:
                 return PuttyKeyDetector.finalize(line_data_list, key_data_list, '\n'.join(key_data_list))
         # not properly collected data - return empty
         return []

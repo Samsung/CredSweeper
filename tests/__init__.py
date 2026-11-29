@@ -10,16 +10,16 @@ ML_DELTA = 0.0001
 ZERO_ML_THRESHOLD = 0.0
 
 # with option --doc & ZERO_ML_THRESHOLD
-SAMPLES_IN_DOC = 1076
+SAMPLES_IN_DOC = 1077
 
 # credentials count after scan without filters and ML validations
-SAMPLES_REGEX_COUNT = 869
+SAMPLES_REGEX_COUNT = 870
 
 # credentials count after scan with filters and without ML validation
-SAMPLES_FILTERED_COUNT = 680
+SAMPLES_FILTERED_COUNT = 681
 
 # credentials count after default post-processing
-SAMPLES_POST_CRED_COUNT = 627
+SAMPLES_POST_CRED_COUNT = 628
 
 # archived credentials that are not found without --depth
 SAMPLES_IN_DEEP_1 = SAMPLES_POST_CRED_COUNT + 239
