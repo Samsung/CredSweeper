@@ -1949,6 +1949,27 @@
         ]
     },
     {
+        "rule": "Daytona API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "dtn_4a21cae52e97cac018f7eaf7b3f3e16a2d2b90f437d66e71bc88c1504f4242b5 # positive",
+                "line_num": 1,
+                "path": "./tests/samples/daytona",
+                "info": "FILE:./tests/samples/daytona|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "dtn_4a21cae52e97cac018f7eaf7b3f3e16a2d2b90f437d66e71bc88c1504f4242b5",
+                "value_start": 0,
+                "value_end": 68,
+                "entropy": 4.09766
+            }
+        ]
+    },
+    {
         "rule": "DeepSeek API Key",
         "severity": "high",
         "confidence": "moderate",
@@ -28620,8 +28641,29 @@
         ]
     },
     {
+        "rule": "Twilio Credentials",
+        "severity": "high",
+        "confidence": "moderate",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "AC4d2f64e2a108cd72f648b1984c3b5a13",
+                "line_num": 1,
+                "path": "./tests/samples/twilio_multi",
+                "info": "FILE:./tests/samples/twilio_multi|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "AC4d2f64e2a108cd72f648b1984c3b5a13",
+                "value_start": 0,
+                "value_end": 34,
+                "entropy": 4.02086
+            }
+        ]
+    },
+    {
         "rule": "Twilio Multi",
-        "severity": "critical",
+        "severity": "high",
         "confidence": "moderate",
         "ml_probability": null,
         "line_data_list": [
@@ -28650,27 +28692,6 @@
                 "value_start": 0,
                 "value_end": 32,
                 "entropy": 3.50393
-            }
-        ]
-    },
-    {
-        "rule": "Twilio Credentials",
-        "severity": "high",
-        "confidence": "moderate",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "AC4d2f64e2a108cd72f648b1984c3b5a13",
-                "line_num": 1,
-                "path": "./tests/samples/twilio_multi",
-                "info": "FILE:./tests/samples/twilio_multi|TEXT",
-                "variable": null,
-                "variable_start": -2,
-                "variable_end": -2,
-                "value": "AC4d2f64e2a108cd72f648b1984c3b5a13",
-                "value_start": 0,
-                "value_end": 34,
-                "entropy": 4.02086
             }
         ]
     },
