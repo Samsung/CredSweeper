@@ -1,6 +1,6 @@
-META MD5 853a844254aa4f1ba349532d429940a6
+META MD5 10c91dfa656d3bd94fdf3919126ff18e
 DATA MD5 262245126b630f8f6955e081b6365219
-DATA: 17020109 interested lines. MARKUP: 64797 items
+DATA: 17020109 interested lines. MARKUP: 64806 items
 FileType           FileNumber    ValidLines    Positives    Negatives
 ---------------  ------------  ------------  -----------  -----------
                           738        571986          487          841
@@ -139,7 +139,7 @@ FileType           FileNumber    ValidLines    Positives    Negatives
 .patch                      3        109384            4           25
 .pbxproj                    1           941                         1
 .pem                       68          1551           67            3
-.php                      394         81495          170         1488
+.php                      394         81495          178         1488
 .pl                        16         14727            7           37
 .pm                        10          5224            1           30
 .po                         3          2994                        11
@@ -147,7 +147,7 @@ FileType           FileNumber    ValidLines    Positives    Negatives
 .pony                       1            83                         4
 .postinst                   2           354            4            9
 .pp                        10           563                        28
-.ppk                        1            45                         1
+.ppk                        1            45            1            1
 .private                    1            15            1
 .proj                       1            85                         5
 .properties                57          1690           82           54
@@ -225,8 +225,8 @@ FileType           FileNumber    ValidLines    Positives    Negatives
 .yml                      560         56585         1897         1386
 .zsh                        6           872                        11
 .zsh-theme                  1            97                         1
-TOTAL:                  11565      17020109        18217        54121
-credsweeper result_cnt : 17966, lost_cnt : 0, true_cnt : 17798, false_cnt : 168
+TOTAL:                  11565      17020109        18226        54121
+credsweeper result_cnt : 17975, lost_cnt : 0, true_cnt : 17807, false_cnt : 168
 Rules                             Positives    Negatives    Reported     TP    FP     TN    FN       FPR       FNR       ACC       PRC       RCL        F1
 ------------------------------  -----------  -----------  ----------  -----  ----  -----  ----  --------  --------  --------  --------  --------  --------
 API                                     253         4021         251    245     6   4015     8  0.001492  0.031621  0.996724  0.976096  0.968379  0.972222
@@ -280,6 +280,7 @@ Perplexity API Key                        2            0           2      2     
 PostHog Credentials                       3            0           3      3     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
 Postman Credentials                       2            0           2      2     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
 Product Activation Key                    3            0           3      3     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
+PuTTY Private Key                         9            0           9      9     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
 SQL Password                             44           14          41     40     1     13     4  0.071429  0.090909  0.913793  0.975610  0.909091  0.941176
 Salesforce Credentials                    6            0           6      6     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
 Salt                                     90          130          88     88     0    130     2  0.000000  0.022222  0.990909  1.000000  0.977778  0.988764
@@ -293,4 +294,4 @@ Twilio Multi                              1            0           1      1     
 URL Credentials                         228          445         224    223     1    444     5  0.002247  0.021930  0.991085  0.995536  0.978070  0.986726
 UUID                                   2539         3716        2576   2516    60   3656    23  0.016146  0.009059  0.986731  0.976708  0.990941  0.983773
 WunderGraph API Key                      11            0          11     11     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
-                                      18217        54121       17967  17798   168  53953   419  0.003104  0.023000  0.991885  0.990649  0.977000  0.983777
+                                      18226        54121       17976  17807   168  53953   419  0.003104  0.022989  0.991886  0.990654  0.977011  0.983785

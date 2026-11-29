@@ -36,6 +36,14 @@ credsweeper.utils.pem\_key\_detector module
    :show-inheritance:
    :undoc-members:
 
+credsweeper.utils.putty\_key\_detector module
+---------------------------------------------
+
+.. automodule:: credsweeper.utils.putty_key_detector
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 credsweeper.utils.util module
 -----------------------------
 
