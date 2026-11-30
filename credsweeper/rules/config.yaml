@@ -2216,6 +2216,20 @@
     - code
     - doc
 
+- name: Replicate API Token
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?:^|/|[^\\0-9A-Za-z+_-]|\\[0abfnrtv]|(?:%|\\x)[0-9A-Fa-f]{2}|\\[0-7]{3}|\\[Uu][0-9A-Fa-f]{4}|\x1B\[[0-9;]{0,80}m)(?P<value>r8_[0-9A-Za-z]{37})(?![0-9A-Za-z_-])
+  filter_type: TokenPattern
+  min_line_len: 40
+  required_substrings:
+    - r8_
+  target:
+    - code
+    - doc
+
 - name: NTLM Token
   severity: medium
   confidence: strong
