@@ -667,6 +667,17 @@
     - code
     - doc
 
+- name: PuTTY Private Key
+  severity: high
+  confidence: strong
+  type: pem_key
+  values:
+    - (?P<value>PuTTY-User-Key-File-[23][:]\s(ssh|ecdsa)-[a-z0-9_-]{3,64})
+  min_line_len: 30
+  target:
+    - code
+    - doc
+
 - name: PEM Private Key
   severity: high
   confidence: strong
@@ -734,6 +745,20 @@
   min_line_len: 34
   required_substrings:
     - SG.
+  target:
+    - code
+    - doc
+
+- name: Daytona API Key
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?P<value>dtn_[0-9a-f]{64})(?![0-9A-Za-z_-])
+  filter_type: TokenPattern
+  min_line_len: 68
+  required_substrings:
+    - dtn_
   target:
     - code
     - doc
@@ -881,7 +906,7 @@
     - doc
 
 - name: Twilio Multi
-  severity: critical
+  severity: high
   confidence: moderate
   type: multi
   values:

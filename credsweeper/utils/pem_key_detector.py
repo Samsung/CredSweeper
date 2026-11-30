@@ -23,7 +23,6 @@ class PemKeyDetector:
     # the limit is huge with possible prefixes and escaping
     MAX_PEM_LENGTH = 4 * MAX_LINE_LENGTH
 
-    IGNORE_STARTS = [PEM_BEGIN_PATTERN, "Proc-Type", "Version", "DEK-Info"]
     WRAP_CHARACTERS = "\\'\"`;,[]#*!"
     REMOVE_CHARACTERS = string.whitespace + WRAP_CHARACTERS
     # last line contains 4 symbols, at least
@@ -33,7 +32,7 @@ class PemKeyDetector:
     RE_PEM_VALUE = re.compile(fr"(?P<value>.{{0,{MAX_PEM_LENGTH}}})")
 
     def __init__(self, config: Config):
-        self.__config = config
+        self._config = config
         self._barrier_pos: int = -2
         self._barrier_cut: int = -2
         self._barrier: str = ''
@@ -47,17 +46,17 @@ class PemKeyDetector:
             self._barrier_pos = self._barrier_cut = -1
         return line
 
-    def set_barrier(self, line: str, start=0, end=MAX_LINE_LENGTH):
+    def set_barrier(self, line: str, pattern: str, start=0, end=MAX_LINE_LENGTH):
         """Detects barrier with offset of RE_PEM_BEGIN"""
         self._barrier = ''
-        self._barrier_cut = line.find(PEM_END_PATTERN, start, end)
+        self._barrier_cut = line.find(pattern, start, end)
         self._barrier_pos = self._barrier_cut - 1
         if 0 <= self._barrier_pos < self._barrier_cut < len(line):
             barrier = line[self._barrier_pos]
             if barrier not in PemKeyDetector.BASE64_CHARS_SET:
                 self._barrier = barrier
 
-    def detect_pem_key(self, first_line: LineData, target: AnalysisTarget) -> List[LineData]:
+    def detect(self, first_line: LineData, target: AnalysisTarget) -> List[LineData]:
         """Detects PEM key in single line and with iterative for next lines according
         https://www.rfc-editor.org/rfc/rfc7468
 
@@ -98,7 +97,7 @@ class PemKeyDetector:
                     pem_line = target_line[:end_pattern_end]
                 else:
                     pem_line = target_line[:PemKeyDetector.MAX_PEM_LENGTH]
-                next_line = LineData(self.__config, target_line, line_pos, target.line_nums[line_pos], target.file_path,
+                next_line = LineData(self._config, target_line, line_pos, target.line_nums[line_pos], target.file_path,
                                      target.file_type, target.info, PemKeyDetector.RE_PEM_VALUE)
                 line_data_list.append(next_line)
                 pem_text += f"\n{pem_line}"
@@ -118,7 +117,7 @@ class PemKeyDetector:
         # replace escaped line ends with real and process them - PEM does not contain '\' sign
         pem_text = pem_text.replace("\\r\\n", '\n').replace("\\r", '\n').replace("\\n", '\n').replace("\\t", '\t')
         pem_lines = pem_text.splitlines()
-        self.set_barrier(pem_lines[-1])
+        self.set_barrier(pem_lines[-1], PEM_END_PATTERN)
         for subline in pem_lines:
             if PemKeyDetector.is_leading_config_line(subline):
                 continue
@@ -272,7 +271,7 @@ class PemKeyDetector:
         """
         if not line:
             return True
-        for ignore_string in PemKeyDetector.IGNORE_STARTS:
+        for ignore_string in (PEM_BEGIN_PATTERN, "Proc-Type", "Version", "DEK-Info"):
             if ignore_string in line:
                 return True
         return False
