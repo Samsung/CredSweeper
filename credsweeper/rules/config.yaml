@@ -2218,7 +2218,7 @@
 
 - name: Replicate API Token
   severity: high
-  confidence: strong
+  confidence: moderate
   type: pattern
   values:
     - (?:^|/|[^\\0-9A-Za-z+_-]|\\[0abfnrtv]|(?:%|\\x)[0-9A-Fa-f]{2}|\\[0-7]{3}|\\[Uu][0-9A-Fa-f]{4}|\x1B\[[0-9;]{0,80}m)(?P<value>r8_[0-9A-Za-z]{37})(?![0-9A-Za-z_-])
