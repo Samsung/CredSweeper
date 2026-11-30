@@ -17674,6 +17674,48 @@
         ]
     },
     {
+        "rule": "Replicate API Token",
+        "severity": "high",
+        "confidence": "moderate",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "r8_6eGjfvQsMpXtpgfw2VHKCIK3fVNPBX3yafcVy",
+                "line_num": 2,
+                "path": "./tests/samples/replicate",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "r8_6eGjfvQsMpXtpgfw2VHKCIK3fVNPBX3yafcVy",
+                "value_start": 0,
+                "value_end": 40,
+                "entropy": 4.75306
+            }
+        ]
+    },
+    {
+        "rule": "Replicate API Token",
+        "severity": "high",
+        "confidence": "moderate",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "r8_abcdefghijklmnopqrstuvwxyz0123456789a",
+                "line_num": 6,
+                "path": "./tests/samples/replicate",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "r8_abcdefghijklmnopqrstuvwxyz0123456789a",
+                "value_start": 0,
+                "value_end": 40,
+                "entropy": 5.17193
+            }
+        ]
+    },
+    {
         "rule": "Resend API Key",
         "severity": "high",
         "confidence": "strong",
