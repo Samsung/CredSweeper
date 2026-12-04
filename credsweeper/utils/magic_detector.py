@@ -92,7 +92,7 @@ class MagicDetector:
             ],
             0x38: [
                 # PSD, PSB
-                (b"8BPS\x00\x01\x00\x00\x00\x00\x00\x00", re.compile(b"8BPS\x00[\x01\x02]\x00\x00\x00\x00\x00\x00")),
+                (b"8BPS\x00", re.compile(b"8BPS\x00[\x01\x02]\x00\x00\x00\x00\x00\x00")),
             ],
             0x42: [
                 # BMP
@@ -147,6 +147,9 @@ class MagicDetector:
                 (b"L\x01", re.compile(b"L\x01[\x00-\xFF]*[\x00-\x08\x0C\x0E\x1F\x80-\xFF]")),
             ],
             0x4D: [
+                # EXE format with two zeroes bytes
+                (b"MATLAB 5.0 MAT-file, Platform:",
+                 re.compile(b"MATLAB 5.0 MAT-file, Platform:[\x20-\x7E]{86}[\x00-\xFF]{8}(\x00\x01|\x01\x00)")),
                 # TIFF big endian
                 (b"MM",
                  re.compile(b"MM\x00[+*][^\x00-\x08\x0C\x0E\x1F\x80-\xFF]{0,4096}[\x00-\x08\x0C\x0E\x1F\x80-\xFF]")),
@@ -300,6 +303,10 @@ class MagicDetector:
             0xC5: [
                 # DOS EPS Binary File
                 (b"\xC5\xD0\xD3\xC6", None),
+            ],
+            0xCA: [
+                # Java's Pack200
+                (b"\xCA\xFE\xD0\x0D", re.compile(b"\xCA\xFE\xD0\x0D[\x01\x07]")),
             ],
             0xCE: [
                 # Mach-O Executable (reverse 32 bit)
