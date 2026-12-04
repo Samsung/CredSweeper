@@ -147,7 +147,7 @@ class MagicDetector:
                 (b"L\x01", re.compile(b"L\x01[\x00-\xFF]*[\x00-\x08\x0C\x0E\x1F\x80-\xFF]")),
             ],
             0x4D: [
-                # EXE format with two zeroes bytes
+                # MAT-File
                 (b"MATLAB 5.0 MAT-file, Platform:",
                  re.compile(b"MATLAB 5.0 MAT-file, Platform:[\x20-\x7E]{86}[\x00-\xFF]{8}(\x00\x01|\x01\x00)")),
                 # TIFF big endian
