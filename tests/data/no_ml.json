@@ -18078,6 +18078,90 @@
         ]
     },
     {
+        "rule": "Toss Payments Secret Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "live_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+                "line_num": 1,
+                "path": "./tests/samples/tosspayments",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "live_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+                "value_start": 0,
+                "value_end": 40,
+                "entropy": 4.70306
+            }
+        ]
+    },
+    {
+        "rule": "Toss Payments Secret Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH",
+                "line_num": 2,
+                "path": "./tests/samples/tosspayments",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH",
+                "value_start": 0,
+                "value_end": 56,
+                "entropy": 4.91674
+            }
+        ]
+    },
+    {
+        "rule": "Toss Payments Secret Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3",
+                "line_num": 3,
+                "path": "./tests/samples/tosspayments",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3",
+                "value_start": 0,
+                "value_end": 73,
+                "entropy": 5.22367
+            }
+        ]
+    },
+    {
+        "rule": "Toss Payments Secret Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+                "line_num": 4,
+                "path": "./tests/samples/tosspayments",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+                "value_start": 0,
+                "value_end": 105,
+                "entropy": 5.14598
+            }
+        ]
+    },
+    {
         "rule": "Tavily API Key",
         "severity": "high",
         "confidence": "strong",
