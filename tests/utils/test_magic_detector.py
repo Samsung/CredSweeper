@@ -21,6 +21,9 @@ class TestMagicDetector(unittest.TestCase):
 
     def test_detect_p(self):
         self.assertTrue(
+            MagicDetector.detect(b'MATLAB 5.0 MAT-file, Platform: LNX86, Created on: Fri Dec 04 17:50:28 2026'
+                                 b'                                                  \x00\x01IM\x0e\x00\x00\x00'))
+        self.assertTrue(
             MagicDetector.detect(b"\x84\n\x02\x00\x9c\t\x01\x00\x01\x00\x02\x00\x00\x00\x00\x00\x00\x00"
                                  b"\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x90\x01\x00\x00\x00\x00"
                                  b"LP\xef\x00\x00\x80\xed\xec\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00"
