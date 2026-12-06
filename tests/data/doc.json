@@ -29298,7 +29298,7 @@
         "line_data_list": [
             {
                 "line": "live_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
-                "line_num": 1,
+                "line_num": 6,
                 "path": "./tests/samples/tosspayments",
                 "info": "FILE:./tests/samples/tosspayments|TEXT",
                 "variable": null,
@@ -29318,16 +29318,16 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH",
-                "line_num": 2,
+                "line": "value = \"test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH\"",
+                "line_num": 7,
                 "path": "./tests/samples/tosspayments",
                 "info": "FILE:./tests/samples/tosspayments|TEXT",
                 "variable": null,
                 "variable_start": -2,
                 "variable_end": -2,
                 "value": "test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH",
-                "value_start": 0,
-                "value_end": 56,
+                "value_start": 9,
+                "value_end": 65,
                 "entropy": 4.91674
             }
         ]
@@ -29339,16 +29339,16 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3",
-                "line_num": 3,
+                "line": "new PaymentClient(\"live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3\")",
+                "line_num": 8,
                 "path": "./tests/samples/tosspayments",
                 "info": "FILE:./tests/samples/tosspayments|TEXT",
                 "variable": null,
                 "variable_start": -2,
                 "variable_end": -2,
                 "value": "live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3",
-                "value_start": 0,
-                "value_end": 73,
+                "value_start": 19,
+                "value_end": 92,
                 "entropy": 5.22367
             }
         ]
@@ -29360,17 +29360,101 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
-                "line_num": 4,
+                "line": "curl -u \"test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9:\" https://api",
+                "line_num": 9,
                 "path": "./tests/samples/tosspayments",
                 "info": "FILE:./tests/samples/tosspayments|TEXT",
                 "variable": null,
                 "variable_start": -2,
                 "variable_end": -2,
                 "value": "test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
-                "value_start": 0,
-                "value_end": 105,
+                "value_start": 9,
+                "value_end": 114,
                 "entropy": 5.14598
+            }
+        ]
+    },
+    {
+        "rule": "Toss Payments Client Key",
+        "severity": "info",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "live_ck_KeUOtY3ypCYdEtNj",
+                "line_num": 10,
+                "path": "./tests/samples/tosspayments",
+                "info": "FILE:./tests/samples/tosspayments|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "live_ck_KeUOtY3ypCYdEtNj",
+                "value_start": 0,
+                "value_end": 24,
+                "entropy": 4.25163
+            }
+        ]
+    },
+    {
+        "rule": "Toss Payments Client Key",
+        "severity": "info",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "value = \"test_ck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9\"",
+                "line_num": 11,
+                "path": "./tests/samples/tosspayments",
+                "info": "FILE:./tests/samples/tosspayments|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "test_ck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9",
+                "value_start": 9,
+                "value_end": 49,
+                "entropy": 4.63169
+            }
+        ]
+    },
+    {
+        "rule": "Toss Payments Client Key",
+        "severity": "info",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "createPayment(\"live_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3\")",
+                "line_num": 12,
+                "path": "./tests/samples/tosspayments",
+                "info": "FILE:./tests/samples/tosspayments|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "live_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3",
+                "value_start": 15,
+                "value_end": 88,
+                "entropy": 5.25107
+            }
+        ]
+    },
+    {
+        "rule": "Toss Payments Client Key",
+        "severity": "info",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "test_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3K",
+                "line_num": 13,
+                "path": "./tests/samples/tosspayments",
+                "info": "FILE:./tests/samples/tosspayments|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "test_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3K",
+                "value_start": 0,
+                "value_end": 138,
+                "entropy": 5.21962
             }
         ]
     },
