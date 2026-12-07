@@ -836,6 +836,40 @@
     - code
     - doc
 
+- name: Toss Payments Client Key
+  severity: info
+  confidence: strong
+  type: pattern
+  values:
+    - (?:^|/|[^\\0-9A-Za-z+_-]|\\[0abfnrtv]|(?:%|\\x)[0-9A-Fa-f]{2}|\\[0-7]{3}|\\[Uu][0-9A-Fa-f]{4}|\x1B\[[0-9;]{0,80}m)(?P<value>(live|test)_g?ck_[0-9A-Za-z]{16,})(?![0-9A-Za-z_-])
+  filter_type: GeneralPattern
+  min_line_len: 24
+  required_substrings:
+    - live_ck_
+    - test_ck_
+    - live_gck_
+    - test_gck_
+  target:
+    - code
+    - doc
+
+- name: Toss Payments Secret Key
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?:^|/|[^\\0-9A-Za-z+_-]|\\[0abfnrtv]|(?:%|\\x)[0-9A-Fa-f]{2}|\\[0-7]{3}|\\[Uu][0-9A-Fa-f]{4}|\x1B\[[0-9;]{0,80}m)(?P<value>(live|test)_g?sk_[0-9A-Za-z]{16,})(?![0-9A-Za-z_-])
+  filter_type: GeneralPattern
+  min_line_len: 24
+  required_substrings:
+    - live_sk_
+    - test_sk_
+    - live_gsk_
+    - test_gsk_
+  target:
+    - code
+    - doc
+
 - name: Square Access Token
   severity: high
   confidence: moderate

@@ -1,0 +1,36 @@
+# Prefix documentation and variable-length alphanumeric bodies.
+# https://docs.tosspayments.com/reference/using-api/api-keys
+# https://docs.tosspayments.com/reference/using-api/req-res
+# Public identifiers (ck/gck): info severity.
+# Positive samples - four secret keys and four public client keys.
+live_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9
+value = "test_sk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDH"
+new PaymentClient("live_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3")
+curl -u "test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9:" https://api.tosspayments.com/v1/payments
+live_ck_KeUOtY3ypCYdEtNj
+value = "test_ck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9"
+createPayment("live_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3")
+test_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3KeUOtY3ypCYdEtNjy38SFStm8kQiPva9Tol8qF2UmsTNPeDHW3QhgDBTbbJdXmD3K
+# Negative samples - EXAMPLE markers must appear only in the unfiltered report.
+live_sk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+test_sk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+live_gsk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+test_gsk_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+live_ck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+test_ck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+live_gck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+test_gck_KeUOtY3ypCYdEtNjy38SFTESTEXAMPLE
+# Negative samples - ascending sequences must appear only in the unfiltered report.
+live_sk_KeUOtY3ypCY12345
+test_sk_KeUOtY3ypCY12345
+live_gsk_KeUOtY3ypCY12345
+test_gsk_KeUOtY3ypCY12345
+live_ck_KeUOtY3ypCY12345
+test_ck_KeUOtY3ypCY12345
+live_gck_KeUOtY3ypCY12345
+test_gck_KeUOtY3ypCY12345
+# Invalid shapes - must not match even when filtering is disabled.
+live_sk_KeUOtY3ypCYdEtN
+LIVE_SK_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9
+prefix_live_gck_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9
+test_gsk_KeUOtY3ypCYdEtNjy38SFStm8kQiPva9_suffix
