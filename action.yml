@@ -90,7 +90,7 @@ runs:
                   "--error" if "true" == os.environ["error"].lower() else "--no-error",
                   "--hashed" if "true" == os.environ["hashed"].lower() else "--no-hashed",
                   "--subtext" if "true" == os.environ["subtext"].lower() else "--no-subtext",
-                  "--save-json", str(os.environ["report"]),
+                  "--save-json", report_path.absolute().as_posix(),
                   "--severity", str(os.environ["severity"]),
                   "--path", str(os.environ["path"]),
                 ]

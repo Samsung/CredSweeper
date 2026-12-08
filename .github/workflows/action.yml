@@ -40,10 +40,11 @@ jobs:
           subtext: "true"
           severity: "low"
           path: tests/samples
+          report: report.json
 
       - name: Verify output
         run: |
-          ITEMS_CNT=$(jq '. | length' output.json)
+          ITEMS_CNT=$(jq '. | length' report.json)
           if [ 100 -lt ${ITEMS_CNT} ]; then
               echo "Samples were successfully scanned"
           else
@@ -51,9 +52,9 @@ jobs:
               exit 1
           fi
 
-      - name: Upload output
+      - name: Upload report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1 - 2026.04.10
         with:
-          name: output.json
-          path: output.json
+          name: report.json
+          path: report.json
