@@ -42,7 +42,7 @@ PyYAML==6.0.4
 pyxlsb==1.0.10
 rpmfile==2.2.1
 whatthepatch==1.0.7
-zstandard==0.25.0; python_version < '3.14'
+zstandard==0.26.0; python_version < '3.14'
 brotli==1.2.1
 pygments==2.21.0
 tqdm==4.70.1
