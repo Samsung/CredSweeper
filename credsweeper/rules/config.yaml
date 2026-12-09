@@ -2264,6 +2264,20 @@
     - code
     - doc
 
+- name: LangSmith API Key
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?P<value>lsv2_(pt|sk|tr)_[0-9a-f]{32}_[0-9a-f]{10})
+  filter_type: TokenPattern
+  min_line_len: 51
+  required_substrings:
+    - lsv2_
+  target:
+    - code
+    - doc
+
 - name: NTLM Token
   severity: medium
   confidence: strong

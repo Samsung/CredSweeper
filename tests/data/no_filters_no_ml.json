@@ -10316,6 +10316,90 @@
         ]
     },
     {
+        "rule": "LangSmith API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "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",
+                "line_num": 4,
+                "path": "./tests/samples/langsmith",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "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",
+                "value_start": 0,
+                "value_end": 51,
+                "entropy": 3.98748
+            }
+        ]
+    },
+    {
+        "rule": "LangSmith API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "client = Client(\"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\")",
+                "line_num": 5,
+                "path": "./tests/samples/langsmith",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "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",
+                "value_start": 17,
+                "value_end": 68,
+                "entropy": 4.08381
+            }
+        ]
+    },
+    {
+        "rule": "LangSmith API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "lsv2_tr_6d7918502fef008358515f60cc3b3ba9_49272defbd",
+                "line_num": 6,
+                "path": "./tests/samples/langsmith",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "lsv2_tr_6d7918502fef008358515f60cc3b3ba9_49272defbd",
+                "value_start": 0,
+                "value_end": 51,
+                "entropy": 4.2895
+            }
+        ]
+    },
+    {
+        "rule": "LangSmith API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "lsv2_pt_0123456789abcdef0123456789abcdef_0123456789",
+                "line_num": 8,
+                "path": "./tests/samples/langsmith",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "lsv2_pt_0123456789abcdef0123456789abcdef_0123456789",
+                "value_start": 0,
+                "value_end": 51,
+                "entropy": 4.34794
+            }
+        ]
+    },
+    {
         "rule": "Linear API Key",
         "severity": "high",
         "confidence": "moderate",

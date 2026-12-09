@@ -1,0 +1,12 @@
+# https://docs.langchain.com/langsmith/administration-overview
+# lsv2_pt_ - personal access token, lsv2_sk_ - service key, lsv2_tr_ - tracing key
+# valid keys with no keyword on the line, should be found
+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
+client = Client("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")
+lsv2_tr_6d7918502fef008358515f60cc3b3ba9_49272defbd
+# sequential value, reported only with filters off
+lsv2_pt_0123456789abcdef0123456789abcdef_0123456789
+# bad format, should not match even with filters off
+lsv2_pt_1f61495dce0f1300dd5756e1d70d666_03d23d0b0f
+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
+lsv2_xx_43a7bee7e1456709b290bccc80feb76f_2f9c28e074
