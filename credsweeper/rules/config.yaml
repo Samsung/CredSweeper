@@ -268,8 +268,8 @@
     - code
     - doc
 
-- name: AWS Client ID
-  severity: medium
+- name: AWS Identifier
+  severity: low
   confidence: moderate
   type: pattern
   values:
