@@ -796,7 +796,7 @@
   confidence: strong
   type: pattern
   values:
-    - (?P<value>(xapp|xox[a-z])\-[0-9A-Za-z-]{10,250})(?![0-9A-Za-z_-])
+    - (?P<value>(xoxe\.)?(xapp|xox[a-z])\-[0-9A-Za-z-]{10,250})(?![0-9A-Za-z_-])
   filter_type: TokenPattern
   min_line_len: 15
   required_substrings:
@@ -977,7 +977,7 @@
   confidence: strong
   type: pattern
   values:
-    - (?P<value>pypi-[0-9A-Za-z_-]{150,255})
+    - (?P<value>pypi-[0-9A-Za-z_-]{150,512})
   filter_type: TokenPattern
   min_line_len: 155
   required_substrings:
@@ -1282,26 +1282,14 @@
   confidence: strong
   type: pattern
   values:
-    - (?P<value>(_gitlab_session=|GR1348941|gl(agent|soat|ffct|p[at]t|oas|cbt|imt|rtr|[dfrw]t)-)[0-9A-Za-z_-]{20,64}(\.[0-9A-Za-z_-]{2,16}){0,2})(?![0-9A-Za-z_-])
+    - (?P<value>(_gitlab_session=|GR1348941|gl(agent|jsrt|soat|ffct|p[at]t|oas|cbt|imt|rtr?|[dfw]t)-)[0-9A-Za-z_-]{20,64}(\.[0-9A-Za-z_-]{2,16}){0,2})(?![0-9A-Za-z_-])
   filter_type:
     - ValuePatternCheck
   min_line_len: 25
   required_substrings:
     - _gitlab_session=
     - GR1348941
-    - glagent-
-    - glsoat-
-    - glffct-
-    - glpat-
-    - gloas-
-    - glptt-
-    - glcbt-
-    - glimt-
-    - gldt-
-    - glft-
-    - glrt-
-    - glrtr-
-    - glwt-
+    - gl
   target:
     - code
     - doc
@@ -2201,6 +2189,22 @@
   required_substrings:
     - "3MVG"
     - "00D"
+  target:
+    - code
+    - doc
+
+- name: Xendit API Key
+  severity: medium
+  confidence: strong
+  type: pattern
+  values:
+    - (?P<value>xnd_(development|production)_[0-9A-Za-z]{40,80})
+  filter_type:
+    - ValuePatternCheck
+    - ValueMorphemesCheck(5)
+  min_line_len: 38
+  required_substrings:
+    - xnd_
   target:
     - code
     - doc

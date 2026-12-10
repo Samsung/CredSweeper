@@ -7097,8 +7097,29 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "glcbt-1375_cgpAsnEmP-79kcfRLyK_",
+                "line": "glrtr-2CR8-1QmzPZwa_eVxiio # Runner authentication token if created via registration token",
                 "line_num": 6,
+                "path": "./tests/samples/gitlab_prefix_token",
+                "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "glrtr-2CR8-1QmzPZwa_eVxiio",
+                "value_start": 0,
+                "value_end": 26,
+                "entropy": 4.46967
+            }
+        ]
+    },
+    {
+        "rule": "Gitlab Prefix Token",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "glcbt-1375_cgpAsnEmP-79kcfRLyK_",
+                "line_num": 7,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7119,7 +7140,7 @@
         "line_data_list": [
             {
                 "line": "glcbt-0_c1k_AsgyRp4mP-Kcn8fL # CI/CD Job token",
-                "line_num": 7,
+                "line_num": 8,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7140,7 +7161,7 @@
         "line_data_list": [
             {
                 "line": "glptt-33276248c9748113e978392e5c074b7f974f8683 # Trigger token",
-                "line_num": 8,
+                "line_num": 9,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7161,7 +7182,7 @@
         "line_data_list": [
             {
                 "line": "glft-Aafqn5A31G-2VipZMh28 # Feed token",
-                "line_num": 9,
+                "line_num": 10,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7182,7 +7203,7 @@
         "line_data_list": [
             {
                 "line": "glimt-1jpqzsnw2n71om0r9kgt06os3 # Incoming mail token",
-                "line_num": 10,
+                "line_num": 11,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7203,7 +7224,7 @@
         "line_data_list": [
             {
                 "line": "glagent-ZQmgbRr-Ydu5YehnXCGiiSLxjd53EkFnYapS7A4TwyNE8Y2XVg # GitLab agent for Kubernetes token",
-                "line_num": 11,
+                "line_num": 12,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7224,7 +7245,7 @@
         "line_data_list": [
             {
                 "line": "_gitlab_session=8d2a78c080a3af1e6a4677be474432f2 # GitLab session cookies",
-                "line_num": 12,
+                "line_num": 13,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7245,7 +7266,7 @@
         "line_data_list": [
             {
                 "line": "glsoat-971om0ecn5A386r9k481 # SCIM Tokens",
-                "line_num": 13,
+                "line_num": 14,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7266,7 +7287,7 @@
         "line_data_list": [
             {
                 "line": "glffct-AnRWYdo3Si_Xm2Q6n7zu # Feature Flags Client token",
-                "line_num": 14,
+                "line_num": 15,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7287,7 +7308,7 @@
         "line_data_list": [
             {
                 "line": "glrtr-KZX7Mizo7RYFKh2JScz6aeqZ3WG8nxujE21QpZVIr # Registration runner token",
-                "line_num": 15,
+                "line_num": 16,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7308,7 +7329,7 @@
         "line_data_list": [
             {
                 "line": "glwt-G9dr9LJjGiSfBdxzDVyHi7vSdDcAftOmJ # Workspace token",
-                "line_num": 16,
+                "line_num": 17,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -7328,8 +7349,29 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "GR1348941jG6xeSsmN8DFVKoyBYu2 # Runner registration token",
+                "line": "gljsrt-xeSsmNSf8DG9dr9LJjdDGiBdxzDVyHi7mJvScAftO # Job-scoped runner token",
                 "line_num": 18,
+                "path": "./tests/samples/gitlab_prefix_token",
+                "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "gljsrt-xeSsmNSf8DG9dr9LJjdDGiBdxzDVyHi7mJvScAftO",
+                "value_start": 0,
+                "value_end": 48,
+                "entropy": 4.82945
+            }
+        ]
+    },
+    {
+        "rule": "Gitlab Prefix Token",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "GR1348941jG6xeSsmN8DFVKoyBYu2 # Runner registration token",
+                "line_num": 19,
                 "path": "./tests/samples/gitlab_prefix_token",
                 "info": "FILE:./tests/samples/gitlab_prefix_token|TEXT",
                 "variable": null,
@@ -24705,17 +24747,17 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "xoxp-1-Mi0yLTM5MTgwOTU0ODI3NC0xMDUzMjc0NTg2MzIxLTQyMzYyMTI3NjY3ODktMzQyNTQ1OTI1NzAzOC1mZjYzNzljOTQwZDVlZDY0ZjJjZjNjODIwNTc4ZGNlYmU1ZTgzZGNjYzBlYmQ4OTU3NDE4NGFmOWI5ZDJjMWJl",
+                "line": "xoxe.xoxp-1-Mi0yLTM5MTgwOTU0ODI3NC0xMDUzMjc0NTg2MzIxLTQyMzYyMTI3NjY3ODktMzQyNTQ1OTI1NzAzOC1mZjYzNzljOTQwZDVlZDY0ZjJjZjNjODIwNTc4ZGNlYmU1ZTgzZGNjYzBlYmQ4OTU3NDE4NGFmOWI5ZDJjMWJl",
                 "line_num": 3,
                 "path": "./tests/samples/slack_token.hs",
                 "info": "FILE:./tests/samples/slack_token.hs|TEXT",
                 "variable": null,
                 "variable_start": -2,
                 "variable_end": -2,
-                "value": "xoxp-1-Mi0yLTM5MTgwOTU0ODI3NC0xMDUzMjc0NTg2MzIxLTQyMzYyMTI3NjY3ODktMzQyNTQ1OTI1NzAzOC1mZjYzNzljOTQwZDVlZDY0ZjJjZjNjODIwNTc4ZGNlYmU1ZTgzZGNjYzBlYmQ4OTU3NDE4NGFmOWI5ZDJjMWJl",
+                "value": "xoxe.xoxp-1-Mi0yLTM5MTgwOTU0ODI3NC0xMDUzMjc0NTg2MzIxLTQyMzYyMTI3NjY3ODktMzQyNTQ1OTI1NzAzOC1mZjYzNzljOTQwZDVlZDY0ZjJjZjNjODIwNTc4ZGNlYmU1ZTgzZGNjYzBlYmQ4OTU3NDE4NGFmOWI5ZDJjMWJl",
                 "value_start": 0,
-                "value_end": 171,
-                "entropy": 4.93756
+                "value_end": 176,
+                "entropy": 4.99557
             }
         ]
     },
@@ -27816,6 +27858,48 @@
                 "value_start": 0,
                 "value_end": 84,
                 "entropy": 5.35637
+            }
+        ]
+    },
+    {
+        "rule": "Xendit API Key",
+        "severity": "medium",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "xnd_development_V7h2CajbNp03iMkwHz9Yy6JrTQjCCPJDNs8cqmlQez7ktFPmaDmgLMRyLz1eFji",
+                "line_num": 2,
+                "path": "./tests/samples/xendit",
+                "info": "FILE:./tests/samples/xendit|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "xnd_development_V7h2CajbNp03iMkwHz9Yy6JrTQjCCPJDNs8cqmlQez7ktFPmaDmgLMRyLz1eFji",
+                "value_start": 0,
+                "value_end": 79,
+                "entropy": 5.39398
+            }
+        ]
+    },
+    {
+        "rule": "Xendit API Key",
+        "severity": "medium",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "xnd_production_HziM9Yy6JrTQjCCPJDNs8kwcqmlQez7ktFPmaDmgLMRyLz1eFjiV7h2CajbNp03",
+                "line_num": 3,
+                "path": "./tests/samples/xendit",
+                "info": "FILE:./tests/samples/xendit|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "xnd_production_HziM9Yy6JrTQjCCPJDNs8kwcqmlQez7ktFPmaDmgLMRyLz1eFjiV7h2CajbNp03",
+                "value_start": 0,
+                "value_end": 78,
+                "entropy": 5.44214
             }
         ]
     },
