@@ -210,7 +210,7 @@ class TestInt(TestCase):
 
         expected = """
                     rule: AWS Identifier
-                        | severity: medium
+                        | severity: low
                         | confidence: moderate
                         | ml_probability: None
                         | line_data_list:
