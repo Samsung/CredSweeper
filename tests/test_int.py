@@ -209,7 +209,7 @@ class TestInt(TestCase):
         output = " ".join(re.sub(r"(.*ml_probability: 0\.[0-9]{5})[0-9]*\b(.*)", r"\1\2", _stdout).split()[:-1])
 
         expected = """
-                    rule: AWS Client ID
+                    rule: AWS Identifier
                         | severity: medium
                         | confidence: moderate
                         | ml_probability: None
