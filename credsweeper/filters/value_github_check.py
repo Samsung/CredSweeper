@@ -36,8 +36,8 @@ class ValueGitHubCheck(Filter):
                 data = token.encode(ASCII, errors="strict")
                 crc32sum = binascii.crc32(data)
                 base62_crc32 = line_data.value[-6:]
-                sign_b = base62.decodebytes(base62_crc32)
-                crc32sign = int.from_bytes(sign_b, "big")
+                # the checksum is left padded with '0' to 6 chars, so decode it as a plain number
+                crc32sign = base62.decode(base62_crc32)
                 if crc32sign == crc32sum:
                     return False
         return True
