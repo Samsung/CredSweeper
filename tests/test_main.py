@@ -366,7 +366,7 @@ class TestMain(unittest.TestCase):
             rules_text = yaml.dump_all(rules, sort_keys=True)
             checksum = hashlib.md5(rules_text.encode()).hexdigest()
             # update the expected value manually if some changes
-            self.assertEqual("739c560641a3375e795b5d9adf4f5243", checksum)
+            self.assertEqual("89422e218602e6bcf97001e7249127bc", checksum)
             rules_set = set([i["name"] for i in rules if "code" in i["target"]])
             self.assertSetEqual(rules_set, report_set)
             self.assertEqual(SAMPLES_POST_CRED_COUNT, len(report))
@@ -506,7 +506,7 @@ class TestMain(unittest.TestCase):
             report = Util.json_load(json_filename)
             # both rules are reported
             self.assertEqual(2, len(report))
-            self.assertSetEqual({"AWS Client ID", "UUID"}, {x["rule"] for x in report})
+            self.assertSetEqual({"AWS Identifier", "UUID"}, {x["rule"] for x in report})
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
