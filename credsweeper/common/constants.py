@@ -173,3 +173,6 @@ PPK_BEGIN_PATTERN = "PuTTY-User-Key-File-"
 
 # similar min_line_len in rule_template - no real credential in data less than 8 bytes
 MIN_DATA_LEN = 8
+
+# the rule name for option --find_by_ext
+FIND_BY_EXT_RULE = "Extension match"

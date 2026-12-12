@@ -12,6 +12,14 @@ credsweeper.common.constants module
    :show-inheritance:
    :undoc-members:
 
+credsweeper.common.file\_helpers module
+---------------------------------------
+
+.. automodule:: credsweeper.common.file_helpers
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 credsweeper.common.keyword\_checklist module
 --------------------------------------------
 
