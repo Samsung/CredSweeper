@@ -12,7 +12,8 @@ from types import CodeType, EllipsisType
 from typing import List, Optional, Tuple, Any, Generator, Union
 
 from credsweeper.common.constants import RECURSIVE_SCAN_LIMITATION, MIN_DATA_LEN, DEFAULT_ENCODING, UTF_8, \
-    MIN_VALUE_LENGTH
+    MIN_VALUE_LENGTH, FIND_BY_EXT_RULE
+from credsweeper.common.file_helpers import should_find_by_extension
 from credsweeper.config.config import Config
 from credsweeper.credentials.augment_candidates import augment_candidates
 from credsweeper.credentials.candidate import Candidate
@@ -20,7 +21,6 @@ from credsweeper.file_handler.byte_content_provider import ByteContentProvider
 from credsweeper.file_handler.content_provider import ContentProvider
 from credsweeper.file_handler.data_content_provider import DataContentProvider
 from credsweeper.file_handler.diff_content_provider import DiffContentProvider
-from credsweeper.file_handler.file_path_extractor import FilePathExtractor
 from credsweeper.file_handler.string_content_provider import StringContentProvider
 from credsweeper.file_handler.struct_content_provider import StructContentProvider
 from credsweeper.file_handler.text_content_provider import TextContentProvider
@@ -105,11 +105,11 @@ class AbstractScanner(ABC):
         logger.log(TRACE, "Start data_scan: size=%d, depth=%d, limit=%d, path=%s, info=%s", data_size, depth,
                    recursive_limit_size, data_provider.file_path, data_provider.info)
 
-        if FilePathExtractor.is_find_by_ext_file(self.config, data_provider.file_type):
+        if should_find_by_extension(self.config, data_provider.file_type):
             # Skip scanning file and makes fake candidate due the extension is suspicious
             dummy_candidate = Candidate.get_dummy_candidate(self.config, data_provider.file_path,
                                                             data_provider.file_type, data_provider.info,
-                                                            FilePathExtractor.FIND_BY_EXT_RULE)
+                                                            FIND_BY_EXT_RULE)
             candidates.append(dummy_candidate)
         else:
             new_candidates = self.deep_scan_with_fallback(data_provider, depth, recursive_limit_size)

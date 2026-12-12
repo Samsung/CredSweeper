@@ -20,14 +20,15 @@ APP_PATH = Path(__file__).resolve().parent
 
 from credsweeper.logger import TRACE
 from credsweeper.scanner.scanner import Scanner
-from credsweeper.common.constants import Severity, ThresholdPreset, DiffRowType, DEFAULT_ENCODING, Confidence
+from credsweeper.common.constants import Severity, ThresholdPreset, DiffRowType, DEFAULT_ENCODING, Confidence, \
+    FIND_BY_EXT_RULE
+from credsweeper.common.file_helpers import should_find_by_extension
 from credsweeper.config.config import Config
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_key import CandidateKey
 from credsweeper.credentials.credential_manager import CredentialManager
 from credsweeper.deep_scanner.deep_scanner import DeepScanner
 from credsweeper.file_handler.content_provider import ContentProvider
-from credsweeper.file_handler.file_path_extractor import FilePathExtractor
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.ml_model.ml_validator import MlValidator
 from credsweeper.utils.util import Util
@@ -442,11 +443,11 @@ class CredSweeper:
         start_time = time.perf_counter()
         logger.debug("Started scanning file: %s %s", content_provider.file_path, content_provider.info)
 
-        if FilePathExtractor.is_find_by_ext_file(self.config, content_provider.file_type):
+        if should_find_by_extension(self.config, content_provider.file_type):
             # Skip the file scanning and create fake candidate because the extension is suspicious
             dummy_candidate = Candidate.get_dummy_candidate(self.config, content_provider.file_path,
                                                             content_provider.file_type, content_provider.info,
-                                                            FilePathExtractor.FIND_BY_EXT_RULE)
+                                                            FIND_BY_EXT_RULE)
             candidates.append(dummy_candidate)
         else:
             if self.config.depth or self.config.doc:
