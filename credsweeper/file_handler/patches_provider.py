@@ -4,11 +4,11 @@ from pathlib import Path
 from typing import List, Union, Tuple, Sequence
 
 from credsweeper.common.constants import DiffRowType
+from credsweeper.common.file_helpers import should_skip_by_size
 from credsweeper.config.config import Config
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.file_handler.content_provider import ContentProvider
 from credsweeper.file_handler.diff_content_provider import DiffContentProvider
-from credsweeper.file_handler.file_path_extractor import FilePathExtractor
 from credsweeper.utils.util import Util
 
 logger = logging.getLogger(__name__)
@@ -35,7 +35,7 @@ class PatchesProvider(AbstractProvider):
         """Loads data from patch"""
         raw_patches = []
         for file_path in self.paths:
-            if FilePathExtractor.check_file_size(config, file_path):
+            if should_skip_by_size(config, file_path):
                 continue
             if isinstance(file_path, (str, Path)):
                 raw_patches.append(Util.read_file(file_path))
