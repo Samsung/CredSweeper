@@ -60,14 +60,6 @@ credsweeper.file\_handler.diff\_content\_provider module
    :show-inheritance:
    :undoc-members:
 
-credsweeper.file\_handler.file\_path\_extractor module
-------------------------------------------------------
-
-.. automodule:: credsweeper.file_handler.file_path_extractor
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 credsweeper.file\_handler.files\_provider module
 ------------------------------------------------
 
