@@ -14,8 +14,6 @@ logger = logging.getLogger(__name__)
 class FilePathExtractor:
     """Util class to browse files in directories"""
 
-    FIND_BY_EXT_RULE = "Suspicious File Extension"
-
     @staticmethod
     def get_file_paths(config: Config, path: Union[str, Path]) -> List[str]:
         """Get all files in the directory. Automatically exclude files non-code or data files (such as .jpg).
@@ -48,20 +46,6 @@ class FilePathExtractor:
         else:
             pass  # symbolic links and so on
         return file_paths
-
-    @staticmethod
-    def is_find_by_ext_file(config: Config, extension: str) -> bool:
-        """
-        Checks whether file has suspicious extension
-
-        Args:
-            config: Config
-            extension: str - may be only file name with extension
-
-        Return:
-            True when the feature is configured and the file extension matches
-        """
-        return config.find_by_ext and extension in config.find_by_ext_list
 
     @staticmethod
     def check_exclude_file(config: Config, path: str) -> bool:

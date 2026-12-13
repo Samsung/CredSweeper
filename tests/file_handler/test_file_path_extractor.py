@@ -113,20 +113,6 @@ class TestFilePathExtractor(unittest.TestCase):
         self.assert_true_check_exclude_file(self.paths_doc)
         self.assert_true_check_exclude_file(self.paths_ext)
 
-    def test_find_by_ext_file_p(self) -> None:
-        self.config.find_by_ext = True
-        self.config.find_by_ext_list = [".p12", ".jpg"]
-        self.assertTrue(FilePathExtractor.is_find_by_ext_file(self.config, ".p12"))
-        self.assertTrue(FilePathExtractor.is_find_by_ext_file(self.config, ".jpg"))
-        self.assertFalse(FilePathExtractor.is_find_by_ext_file(self.config, ".bmp"))
-
-    def test_find_by_ext_file_n(self) -> None:
-        self.config.find_by_ext = False
-        self.config.find_by_ext_list = [".p12", ".bmp"]
-        self.assertFalse(FilePathExtractor.is_find_by_ext_file(self.config, ".p12"))
-        self.assertFalse(FilePathExtractor.is_find_by_ext_file(self.config, ".bmp"))
-        self.assertFalse(FilePathExtractor.is_find_by_ext_file(self.config, ".jpg"))
-
     @mock.patch("os.path.getsize")
     def test_check_file_size_p(self, mock_getsize) -> None:
         mock_getsize.return_value = parse_size("11MiB")
