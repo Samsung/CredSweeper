@@ -13,10 +13,10 @@ from credsweeper import __version__
 from credsweeper.app import APP_PATH, CredSweeper
 from credsweeper.cli import parse_arguments
 from credsweeper.common.constants import DiffRowType
+from credsweeper.common.file_helpers import should_exclude_file
 from credsweeper.config.config import Config
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.file_handler.byte_content_provider import ByteContentProvider
-from credsweeper.file_handler.file_path_extractor import FilePathExtractor
 from credsweeper.file_handler.files_provider import FilesProvider
 from credsweeper.file_handler.patches_provider import PatchesProvider
 from credsweeper.logger.logger import Logger
@@ -119,7 +119,7 @@ def get_commit_providers(commit: Commit, repo: Repo, config: Config) -> Sequence
             if blob_b and blob_b.path not in result:
                 try:
                     file_path = str(blob_b.path)
-                    if FilePathExtractor.check_exclude_file(config, file_path):
+                    if should_exclude_file(config, file_path):
                         logger.debug("Skip: %s", file_path)
                         continue
                     result[blob_b.path] = ByteContentProvider(content=blob_b.data_stream.read(),
