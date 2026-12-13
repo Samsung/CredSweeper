@@ -5,10 +5,10 @@ import tarfile
 from abc import ABC
 from typing import List, Optional
 
+from credsweeper.common.file_helpers import should_exclude_file
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
 from credsweeper.file_handler.data_content_provider import DataContentProvider
-from credsweeper.file_handler.file_path_extractor import FilePathExtractor
 from credsweeper.utils.util import Util
 
 logger = logging.getLogger(__name__)
@@ -43,7 +43,7 @@ class TarScanner(AbstractScanner, ABC):
                     # skip directory
                     if not tfi.isreg():
                         continue
-                    if FilePathExtractor.check_exclude_file(self.config, tfi.name):
+                    if should_exclude_file(self.config, tfi.name):
                         continue
                     if 0 > recursive_limit_size - tfi.size:
                         logger.warning("%s: size %s is over limit %s depth:%s", tfi.name, tfi.size,
