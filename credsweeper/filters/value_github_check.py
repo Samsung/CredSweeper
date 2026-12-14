@@ -19,6 +19,7 @@ class ValueGitHubCheck(Filter):
 
     @staticmethod
     def check(value: str, checksum: str):
+        """Check if given value crc32 matches base62 encoded checksum."""
         data = value.encode(ASCII, errors="strict")
         crc32sum = binascii.crc32(data)
         # the checksum is left padded with '0' to 6 chars, so decode it as a plain number
@@ -41,7 +42,7 @@ class ValueGitHubCheck(Filter):
         # https://github.blog/2021-04-05-behind-githubs-new-authentication-token-formats/
         # https://github.blog/security/announcing-npms-new-access-token-format/
         with contextlib.suppress(Exception):
-            if (line_data.value.startswith("gh") and '_' == line_data.value[3]) or line_data.value.startswith("npm_"):
+            if line_data.value.startswith(("gh", "npm")) and '_' == line_data.value[3]:
                 if ValueGitHubCheck.check(line_data.value[4:-6], line_data.value[-6:]):
                     return False
             elif line_data.value.startswith("cad_"):
