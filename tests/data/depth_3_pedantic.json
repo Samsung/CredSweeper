@@ -1464,6 +1464,69 @@
         ]
     },
     {
+        "rule": "Cadence CI Token",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "cad_r_000000000000000000000000000000000000000000000000_1YBzue",
+                "line_num": 1,
+                "path": "./tests/samples/cadence-ci",
+                "info": "FILE:./tests/samples/cadence-ci|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "cad_r_000000000000000000000000000000000000000000000000_1YBzue",
+                "value_start": 0,
+                "value_end": 61,
+                "entropy": 1.45806
+            }
+        ]
+    },
+    {
+        "rule": "Cadence CI Token",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "cad_a_000000000000000000000000000000000000000000000000_0pttvv",
+                "line_num": 2,
+                "path": "./tests/samples/cadence-ci",
+                "info": "FILE:./tests/samples/cadence-ci|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "cad_a_000000000000000000000000000000000000000000000000_0pttvv",
+                "value_start": 0,
+                "value_end": 61,
+                "entropy": 1.24425
+            }
+        ]
+    },
+    {
+        "rule": "Cadence CI Token",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "cad_c_000000000000000000000000000000000000000000000000_4f7pUG",
+                "line_num": 3,
+                "path": "./tests/samples/cadence-ci",
+                "info": "FILE:./tests/samples/cadence-ci|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "cad_c_000000000000000000000000000000000000000000000000_4f7pUG",
+                "value_start": 0,
+                "value_end": 61,
+                "entropy": 1.42528
+            }
+        ]
+    },
+    {
         "rule": "JKS sensitive data with password 'changeit'",
         "severity": "low",
         "confidence": "weak",

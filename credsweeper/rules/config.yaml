@@ -986,12 +986,27 @@
     - code
     - doc
 
+- name: Cadence CI Token
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?P<value>cad_[0-9A-Za-z_-]{50,800})
+  filter_type:
+    - ValueGitHubCheck
+  min_line_len: 60
+  required_substrings:
+    - cad_
+  target:
+    - code
+    - doc
+
 - name: NPM Token
   severity: high
   confidence: strong
   type: pattern
   values:
-    - (?:^|/|[^\\0-9A-Za-z+_-]|\\[0abfnrtv]|(?:%|\\x)[0-9A-Fa-f]{2}|\\[0-7]{3}|\\[Uu][0-9A-Fa-f]{4}|\x1B\[[0-9;]{0,80}m)(?P<value>npm_[0-9A-Za-z_-]{36,255})
+    - (?P<value>npm_[0-9A-Za-z_-]{36,800})
   filter_type:
     - ValueGitHubCheck
   min_line_len: 40
