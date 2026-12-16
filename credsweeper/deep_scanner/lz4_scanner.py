@@ -40,7 +40,7 @@ class LZ4Scanner(AbstractScanner, ABC):
             return LZ4Scanner._decompress_legacy(limit, data)
         if data.startswith(LZ4Scanner.MOZILLA_MAGIC):
             return LZ4Scanner._decompress_mozilla(limit, data)
-        raise ValueError(f"Unknown magic prefix {data[:16]}")
+        raise ValueError(f"Unknown magic prefix {repr(data[:16])}")
 
     @staticmethod
     def _decompress_frame(limit: int, data: bytes) -> bytes:
@@ -107,7 +107,10 @@ class LZ4Scanner(AbstractScanner, ABC):
             logger.warning("Decompression limit exceeded %s", limit)
             return b''
         # the size prefix has the layout which lz4.block expects by default
-        return lz4.block.decompress(payload)
+        result = lz4.block.decompress(payload)
+        if isinstance(result, bytes):
+            return bytes(result)
+        raise ValueError(f"Unsupported type {type(result)}")
 
     def data_scan(
             self,  #
