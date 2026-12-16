@@ -1,6 +1,6 @@
-META MD5 7299be33e7789e6d2b6752f00d9d8031
+META MD5 8dd0effc3c3457f1cd44109c35f2c0ba
 DATA MD5 569ccf19e4c1db8bf61243c02989b3d3
-DATA: 17020109 interested lines. MARKUP: 64977 items
+DATA: 17020109 interested lines. MARKUP: 64978 items
 FileType           FileNumber    ValidLines    Positives    Negatives
 ---------------  ------------  ------------  -----------  -----------
                           738        571986          487          844
@@ -9,7 +9,7 @@ FileType           FileNumber    ValidLines    Positives    Negatives
 .admx                       1            26                         1
 .adoc                       1           158           18            5
 .api                        2           118                         4
-.asciidoc                 101         15394           68          350
+.asciidoc                 101         15394           69          350
 .axaml                      5           286                         9
 .backup                     1            62            2
 .bash                       2          2158                         5
@@ -225,8 +225,8 @@ FileType           FileNumber    ValidLines    Positives    Negatives
 .yml                      560         56585         1897         1392
 .zsh                        6           872                        11
 .zsh-theme                  1            97                         1
-TOTAL:                  11565      17020109        18226        54348
-credsweeper result_cnt : 18011, lost_cnt : 0, true_cnt : 17885, false_cnt : 126
+TOTAL:                  11565      17020109        18227        54348
+credsweeper result_cnt : 18012, lost_cnt : 0, true_cnt : 17886, false_cnt : 126
 Rules                             Positives    Negatives    Reported     TP    FP     TN    FN       FPR       FNR       ACC       PRC       RCL        F1
 ------------------------------  -----------  -----------  ----------  -----  ----  -----  ----  --------  --------  --------  --------  --------  --------
 API                                     253         4044         246    246     0   4044     7  0.000000  0.027668  0.998371  1.000000  0.972332  0.985972
@@ -252,6 +252,7 @@ CURL User Password                        7            2           7      7     
 Credential                               96          612          96     94     2    610     2  0.003268  0.020833  0.994350  0.979167  0.979167  0.979167
 Docker Swarm Token                        2            0           2      2     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
 Dropbox App secret                       74          145          59     52     6    139    22  0.041379  0.297297  0.872146  0.896552  0.702703  0.787879
+Elastic API Key                           1            0           1      1     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
 Facebook Access Token                     0            1                  0     0      1     0  0.000000            1.000000
 Firebase Domain                          39            0          39     39     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
 Github Classic Token                      1            0           1      1     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
@@ -294,4 +295,4 @@ Twilio Multi                              1            0           1      1     
 URL Credentials                         228          445         224    223     1    444     5  0.002247  0.021930  0.991085  0.995536  0.978070  0.986726
 UUID                                   2539         3716        2576   2516    60   3656    23  0.016146  0.009059  0.986731  0.976708  0.990941  0.983773
 WunderGraph API Key                      11            0          11     11     0      0     0            0.000000  1.000000  1.000000  1.000000  1.000000
-                                      18226        54348       18013  17885   126  54222   341  0.002318  0.018710  0.993565  0.993004  0.981290  0.987113
+                                      18227        54348       18014  17886   126  54222   341  0.002318  0.018709  0.993565  0.993005  0.981291  0.987113
