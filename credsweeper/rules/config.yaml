@@ -986,6 +986,21 @@
     - code
     - doc
 
+- name: Akuity API Key
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?P<value>akp_[0-9A-Za-z_-]{40,800})
+  filter_type:
+    - ValueGitHubCheck
+  min_line_len: 46
+  required_substrings:
+    - akp_
+  target:
+    - code
+    - doc
+
 - name: Cadence CI Token
   severity: high
   confidence: strong
