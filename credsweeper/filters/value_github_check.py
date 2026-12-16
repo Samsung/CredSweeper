@@ -48,4 +48,7 @@ class ValueGitHubCheck(Filter):
             elif line_data.value.startswith("cad_"):
                 if ValueGitHubCheck.check(line_data.value[:-7], line_data.value[-6:]):
                     return False
+            elif line_data.value.startswith("akp_"):
+                if ValueGitHubCheck.check(line_data.value[:-6], line_data.value[-6:]):
+                    return False
         return True
