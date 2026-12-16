@@ -1,10 +1,20 @@
+from multiprocessing.managers import BaseManager
+from unittest.mock import patch
+
 import pytest
 
 from credsweeper.app import CredSweeper
+from credsweeper.credentials.credential_manager import CredentialManager
 from credsweeper.file_handler.string_content_provider import StringContentProvider
 
 
 class TestCredentialManager:
+
+    def test_init_does_not_start_manager_process_n(self):
+        with patch.object(BaseManager, "start", side_effect=AssertionError("Manager process started")):
+            manager = CredentialManager()
+        assert isinstance(manager.candidates, list)
+        assert not manager.candidates
 
     @pytest.mark.parametrize(
         "line", ["apiKeyToken = 'mybstscrt'", "SecretToken = 'mybstscrt'", "secret = AKIAGIREOGIAWSKEY123"])
