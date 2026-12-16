@@ -10,6 +10,8 @@ import time
 import unittest
 from tarfile import TarFile
 
+from git import Actor, Repo
+
 from credsweeper.main import EXIT_SUCCESS, main
 from credsweeper.utils.util import Util
 
@@ -306,3 +308,29 @@ class TestGit(unittest.TestCase):
             self.assertTrue(os.path.exists(git_report_filename))
             report = Util.json_load(git_report_filename)
             self.assertLessEqual(1, len(report))
+
+    def test_git_size_limit_n(self) -> None:
+        # files over --size_limit in a commit are skipped as in --path mode
+        line = 'password = "Gh5kL9mQ2wErT7yU"\n'
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            repo_dir = os.path.join(tmp_dir, "repo")
+            repo = Repo.init(repo_dir)
+            with open(os.path.join(repo_dir, "big.txt"), "w") as f:
+                f.write('x' * 5000 + '\n' + line)
+            with open(os.path.join(repo_dir, "small.txt"), "w") as f:
+                f.write(line)
+            repo.index.add(["big.txt", "small.txt"])
+            actor = Actor("Test", "test@example.com")
+            commit = repo.index.commit("init", author=actor, committer=actor)
+            repo.close()
+
+            json_filename = os.path.join(tmp_dir, "report.json")
+            argv = [  #
+                "--ml_threshold", "0", "--git", repo_dir, "--size_limit", "1000", "--save-json",
+                str(json_filename)
+            ]
+            self.assertEqual(EXIT_SUCCESS, main(argv))
+
+            report = Util.json_load(os.path.join(tmp_dir, f"report.{commit.hexsha}.json"))
+            paths = {line_data["path"] for candidate in report for line_data in candidate["line_data_list"]}
+            self.assertSetEqual({"small.txt"}, paths)
