@@ -403,6 +403,21 @@
     - code
     - doc
 
+- name: Elastic API Key
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?:^|/|[^\\0-9A-Za-z+_-]|\\[0abfnrtv]|(?:%|\\x)[0-9A-Fa-f]{2}|\\[0-7]{3}|\\[Uu][0-9A-Fa-f]{4}|\x1B\[[0-9;]{0,80}m)(?P<value>(essu_)?[0-9A-Za-z]{27}6[0-9A-Za-z]{30,80}=*)
+  filter_type:
+    - ValueElasticApiKeyCheck
+  min_line_len: 40
+  required_substrings:
+    - "6"
+  target:
+    - code
+    - doc
+
 - name: Facebook Access Token
   severity: high
   confidence: moderate
@@ -982,6 +997,21 @@
   min_line_len: 155
   required_substrings:
     - pypi-
+  target:
+    - code
+    - doc
+
+- name: Akuity API Key
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?P<value>akp_[0-9A-Za-z_-]{40,800})
+  filter_type:
+    - ValueGitHubCheck
+  min_line_len: 46
+  required_substrings:
+    - akp_
   target:
     - code
     - doc

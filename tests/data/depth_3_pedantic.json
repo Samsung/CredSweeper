@@ -262,6 +262,27 @@
         ]
     },
     {
+        "rule": "Akuity API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "akp_eu1_ExampleAkuityAPIKeyForTestSample3vFCUw",
+                "line_num": 1,
+                "path": "./tests/samples/akuity",
+                "info": "FILE:./tests/samples/akuity|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "akp_eu1_ExampleAkuityAPIKeyForTestSample3vFCUw",
+                "value_start": 0,
+                "value_end": 46,
+                "entropy": 4.67314
+            }
+        ]
+    },
+    {
         "rule": "Alibaba Multi",
         "severity": "high",
         "confidence": "moderate",
@@ -6856,6 +6877,48 @@
                 "value_start": 0,
                 "value_end": 96,
                 "entropy": 4.93241
+            }
+        ]
+    },
+    {
+        "rule": "Elastic API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "essu_VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "line_num": 2,
+                "path": "./tests/samples/elastic",
+                "info": "FILE:./tests/samples/elastic|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "essu_VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "value_start": 0,
+                "value_end": 65,
+                "entropy": 5.04723
+            }
+        ]
+    },
+    {
+        "rule": "Elastic API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "line_num": 3,
+                "path": "./tests/samples/elastic",
+                "info": "FILE:./tests/samples/elastic|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "value_start": 0,
+                "value_end": 60,
+                "entropy": 4.91716
             }
         ]
     },
