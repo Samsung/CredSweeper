@@ -595,6 +595,9 @@ class TestUtils(unittest.TestCase):
                 self.assertEqual(0, len(f.read()))
 
     def test_decode_base64_p(self):
+        self.assertEqual(b"\x00", Util.decode_base64("AA", padding_safe=True, urlsafe_detect=True))
+        self.assertEqual(b"\x00\x00", Util.decode_base64("AAA", padding_safe=True, urlsafe_detect=True))
+        self.assertEqual(b"\x00\x00\x00", Util.decode_base64("AAAA", padding_safe=True, urlsafe_detect=True))
         self.assertEqual(AZ_DATA, Util.decode_base64("VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZw=="))
         self.assertEqual(b"\xFF\xFF\xFF", Util.decode_base64("////"))
         self.assertEqual(b"\xFB\xEF\xBE", Util.decode_base64("++++"))
@@ -605,6 +608,8 @@ class TestUtils(unittest.TestCase):
         self.assertEqual(b"kibana", Util.decode_base64("a2liYW5h=", padding_safe=True))
 
     def test_decode_base64_n(self):
+        with self.assertRaises(binascii.Error):
+            Util.decode_base64("A", padding_safe=True, urlsafe_detect=True)
         with self.assertRaises(binascii.Error):
             Util.decode_base64("VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZw")
         with self.assertRaises(binascii.Error):
