@@ -13,7 +13,7 @@ from credsweeper import __version__
 from credsweeper.app import APP_PATH, CredSweeper
 from credsweeper.cli import parse_arguments
 from credsweeper.common.constants import DiffRowType
-from credsweeper.common.file_helpers import should_exclude_file
+from credsweeper.common.file_helpers import should_exclude_file, should_skip_file_size
 from credsweeper.config.config import Config
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.file_handler.byte_content_provider import ByteContentProvider
@@ -121,6 +121,8 @@ def get_commit_providers(commit: Commit, repo: Repo, config: Config) -> Sequence
                     file_path = str(blob_b.path)
                     if should_exclude_file(config, file_path):
                         logger.debug("Skip: %s", file_path)
+                        continue
+                    if should_skip_file_size(config, blob_b.size, file_path):
                         continue
                     result[blob_b.path] = ByteContentProvider(content=blob_b.data_stream.read(),
                                                               file_path=file_path,
