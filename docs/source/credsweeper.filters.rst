@@ -172,6 +172,14 @@ credsweeper.filters.value\_discord\_bot\_check module
    :show-inheritance:
    :undoc-members:
 
+credsweeper.filters.value\_elastic\_api\_key\_check module
+----------------------------------------------------------
+
+.. automodule:: credsweeper.filters.value_elastic_api_key_check
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 credsweeper.filters.value\_entropy\_base32\_check module
 --------------------------------------------------------
 

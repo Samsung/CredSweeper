@@ -6515,6 +6515,48 @@
         ]
     },
     {
+        "rule": "Elastic API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "essu_VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "line_num": 2,
+                "path": "./tests/samples/elastic",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "essu_VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "value_start": 0,
+                "value_end": 65,
+                "entropy": 5.04723
+            }
+        ]
+    },
+    {
+        "rule": "Elastic API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "line_num": 3,
+                "path": "./tests/samples/elastic",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "VGhlLVRva2VuLUxvb2tzLUdvb2Q6TDNUOWl0N2JlNmYwUjFPdXIydGVTVA==",
+                "value_start": 0,
+                "value_end": 60,
+                "entropy": 4.91716
+            }
+        ]
+    },
+    {
         "rule": "Facebook Access Token",
         "severity": "high",
         "confidence": "moderate",
