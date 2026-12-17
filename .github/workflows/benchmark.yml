@@ -23,7 +23,7 @@ jobs:
     steps:
 
       - name: Harden Runner
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2 - 2026.10.19
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0 - 2026.12.02
         with:
           egress-policy: audit
 
@@ -43,7 +43,7 @@ jobs:
 
       - name: Cache data
         id: cache-data
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3 - 2026.01.29
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 - 2026.06.26
         with:
           path: data
           key: cred-data-${{ hashFiles('checksums.md5') }}
@@ -79,7 +79,7 @@ jobs:
     steps:
 
       - name: Harden Runner
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2 - 2026.10.19
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0 - 2026.12.02
         with:
           egress-policy: audit
 
@@ -99,7 +99,7 @@ jobs:
 
       - name: Cache data
         id: cache-data
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3 - 2026.01.29
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 - 2026.06.26
         with:
           path: data
           key: cred-data-${{ hashFiles('checksums.md5') }}
@@ -182,7 +182,7 @@ jobs:
     steps:
 
       - name: Harden Runner
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2 - 2026.10.19
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0 - 2026.12.02
         with:
           egress-policy: audit
 
@@ -202,7 +202,7 @@ jobs:
 
       - name: Cache data
         id: cache-data
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3 - 2026.01.29
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 - 2026.06.26
         with:
           path: data
           key: cred-data-${{ hashFiles('checksums.md5') }}
@@ -370,7 +370,7 @@ jobs:
     steps:
 
       - name: Harden Runner
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2 - 2026.10.19
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0 - 2026.12.02
         with:
           egress-policy: audit
 
@@ -390,7 +390,7 @@ jobs:
 
       - name: Cache data
         id: cache-data
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3 - 2026.01.29
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 - 2026.06.26
         with:
           path: data
           key: cred-data-${{ hashFiles('checksums.md5') }}

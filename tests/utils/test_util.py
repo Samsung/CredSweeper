@@ -186,9 +186,9 @@ class TestUtils(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp_dir:
             file_name = os.path.join(tmp_dir, "test_file.zip")
             Path(file_name).touch()
-            assert os.path.exists(file_name)
+            self.assertTrue(os.path.exists(file_name))
             new_name = f"{file_name}:ZIP:dummy.txt"
-            assert not os.path.exists(new_name)
+            self.assertFalse(os.path.exists(new_name))
 
     @given(strategies.binary())
     def test_get_shannon_entropy_hypothesis_n(self, data):
@@ -219,30 +219,30 @@ class TestUtils(unittest.TestCase):
 
     def test_util_read_file_n(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
-            assert os.path.isdir(tmp_dir)
+            self.assertTrue(os.path.isdir(tmp_dir))
             file_path = os.path.join(tmp_dir, 'test_util_read_file_p.tmp')
             # required binary write mode
             with open(file_path, "wb") as tmp_file:
                 tmp_file.write(AZ_DATA)
-            assert os.path.isfile(file_path)
+            self.assertTrue(os.path.isfile(file_path))
             # CP1026 incompatible with ASCII but encodes something
             test_result = Util.read_file(file_path, [1, 'fake', 'undefined', 'utf_16', 'utf_32', 'CP1026'])
-            assert 1 == len(test_result)
-            assert len(AZ_STRING) == len(test_result[0])
-            assert AZ_STRING != test_result[0]
+            self.assertEqual(len(test_result), 1)
+            self.assertEqual(len(test_result[0]), len(AZ_STRING))
+            self.assertNotEqual(test_result[0], AZ_STRING)
 
     def test_util_read_file_p(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
-            assert os.path.isdir(tmp_dir)
+            self.assertTrue(os.path.isdir(tmp_dir))
             file_path = os.path.join(tmp_dir, 'test_util_read_file_p.tmp')
             # required binary write mode
             with open(file_path, "wb") as tmp_file:
                 tmp_file.write(AZ_DATA)
-            assert os.path.isfile(file_path)
+            self.assertTrue(os.path.isfile(file_path))
             # windows might accept oem
             test_result = Util.read_file(file_path, ['oem', 'utf_8'])
-            assert 1 == len(test_result)
-            assert AZ_STRING == test_result[0]
+            self.assertEqual(len(test_result), 1)
+            self.assertEqual(test_result[0], AZ_STRING)
 
     def test_util_read_utf8_bin_p(self):
         IOOOOOOO = int('10000000', 2)
@@ -285,15 +285,15 @@ class TestUtils(unittest.TestCase):
             n -= 1
 
         with tempfile.TemporaryDirectory() as tmp_dir:
-            assert os.path.isdir(tmp_dir)
+            self.assertTrue(os.path.isdir(tmp_dir))
             file_path = os.path.join(tmp_dir, 'test_util_read_utf8_bin_p.tmp')
             with open(file_path, "wb") as tmp_file:
                 tmp_file.write(bin_text)
-            assert os.path.isfile(file_path)
+            self.assertTrue(os.path.isfile(file_path))
             read_lines = Util.read_file(file_path)
             decoded_lines = Util.decode_bytes(bin_text)
-            assert 0 < len(read_lines)
-            assert decoded_lines == read_lines
+            self.assertGreater(len(read_lines), 0)
+            self.assertEqual(read_lines, decoded_lines)
 
     def test_util_read_utf16le_bin_p(self):
         bin_text = bytearray()
@@ -319,15 +319,15 @@ class TestUtils(unittest.TestCase):
                 bin_char.append(0x00)
 
         with tempfile.TemporaryDirectory() as tmp_dir:
-            assert os.path.isdir(tmp_dir)
+            self.assertTrue(os.path.isdir(tmp_dir))
             file_path = os.path.join(tmp_dir, 'test_util_read_utf16le_bin_p.tmp')
             with open(file_path, "wb") as tmp_file:
                 tmp_file.write(bin_text)
-            assert os.path.isfile(file_path)
+            self.assertTrue(os.path.isfile(file_path))
             read_lines = Util.read_file(file_path)
             test_lines = Util.decode_bytes(bin_text)
-            assert 0 < len(read_lines)
-            assert read_lines == test_lines
+            self.assertGreater(len(read_lines), 0)
+            self.assertEqual(test_lines, read_lines)
 
     def test_util_read_utf16le_txt_p(self):
         unicode_text = ''
@@ -349,16 +349,16 @@ class TestUtils(unittest.TestCase):
                 unicode_text += '\n'
 
         with tempfile.TemporaryDirectory() as tmp_dir:
-            assert os.path.isdir(tmp_dir)
+            self.assertTrue(os.path.isdir(tmp_dir))
             file_path = os.path.join(tmp_dir, 'test_util_read_utf16le_bin_p.tmp')
             with open(file_path, "wb") as tmp_file:
                 tmp_file.write(bytes([0xff, 0xfe]))  # BOM LE
                 tmp_file.write(unicode_text.encode('utf-16-le'))
-            assert os.path.isfile(file_path)
+            self.assertTrue(os.path.isfile(file_path))
             read_lines = Util.read_file(file_path)
             test_lines = Util.decode_bytes(bytes([0xff, 0xfe]) + unicode_text.encode('utf-16-le'))
-            assert 0 < len(read_lines)
-            assert read_lines == test_lines
+            self.assertGreater(len(read_lines), 0)
+            self.assertEqual(test_lines, read_lines)
 
     def test_util_read_utf16be_txt_p(self):
         unicode_text = ''
@@ -380,17 +380,17 @@ class TestUtils(unittest.TestCase):
                 unicode_text += '\n'
 
         with tempfile.TemporaryDirectory() as tmp_dir:
-            assert os.path.isdir(tmp_dir)
+            self.assertTrue(os.path.isdir(tmp_dir))
             file_path = os.path.join(tmp_dir, 'test_util_read_utf16le_bin_p.tmp')
             with open(file_path, "wb") as tmp_file:
                 tmp_file.write(bytes([0xfe, 0xff]))  # BOM BE
                 tmp_file.write(unicode_text.encode('utf-16-be'))
-            assert os.path.isfile(file_path)
+            self.assertTrue(os.path.isfile(file_path))
             read_lines = Util.read_file(file_path, ['utf-16-be', 'undefined'])
             test_bytes = bytes([0xfe, 0xff]) + unicode_text.encode('utf-16-be')
             test_lines = Util.decode_bytes(test_bytes, ['utf-16-be', 'undefined'])
-            assert 0 < len(read_lines)
-            assert read_lines == test_lines
+            self.assertGreater(len(read_lines), 0)
+            self.assertEqual(test_lines, read_lines)
 
     def test_decode_text_n(self):
         self.assertIsNone(Util.decode_text(None))
