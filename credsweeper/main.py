@@ -10,7 +10,7 @@ from typing import Dict, Tuple, Sequence, Optional, List
 from git import Repo, Commit
 
 from credsweeper import __version__
-from credsweeper.app import APP_PATH, CredSweeper
+from credsweeper.app import CredSweeper
 from credsweeper.cli import parse_arguments
 from credsweeper.common.constants import DiffRowType
 from credsweeper.common.file_helpers import should_exclude_file, should_skip_file_size
@@ -20,6 +20,7 @@ from credsweeper.file_handler.byte_content_provider import ByteContentProvider
 from credsweeper.file_handler.files_provider import FilesProvider
 from credsweeper.file_handler.patches_provider import PatchesProvider
 from credsweeper.logger.logger import Logger
+from credsweeper.paths import DEFAULT_CONFIG_PATH, PACKAGE_ROOT, DEFAULT_LOG_CONFIG_PATH
 from credsweeper.progress import Progress
 from credsweeper.utils.util import Util
 
@@ -35,7 +36,7 @@ def check_integrity() -> int:
     Returns CRC32 of files in integer
     """
     crc32 = 0
-    for root, _dirs, files in os.walk(APP_PATH):
+    for root, _dirs, files in os.walk(PACKAGE_ROOT):
         for file_name in files:
             if Util.get_extension(file_name) in [".py", ".json", ".txt", ".yaml", ".onnx"]:
                 file_path = Path(root) / file_name
@@ -51,7 +52,7 @@ def get_credsweeper(args: Namespace) -> CredSweeper:
     else:
         denylist = []
     return CredSweeper(
-        rule_path=args.rule_path,
+        rules_path=args.rules_path,
         config_path=args.config_path,
         json_filename=args.json_filename,
         xlsx_filename=args.xlsx_filename,
@@ -223,7 +224,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parse_arguments(argv)
     if args.banner:
         print(f"CredSweeper {__version__} crc32:{check_integrity():08x}")
-    Logger.init_logging(args.log, args.log_config_path)
+    Logger.init_logging(args.log, Path(args.log_config_path) if args.log_config_path else DEFAULT_LOG_CONFIG_PATH)
     logger.debug("Init CredSweeper object with arguments: %s CWD: %s", args, os.getcwd())
     summary: Dict[str, int] = {}
     if args.path:
@@ -257,12 +258,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             result = EXIT_SUCCESS
     elif args.export_config:
         logger.info("Exporting default config to file: %s", args.export_config)
-        config_dict = Util.json_load(APP_PATH / "secret" / "config.json")
+        config_dict = Util.json_load(DEFAULT_CONFIG_PATH)
         Util.json_dump(config_dict, args.export_config)
         result = EXIT_SUCCESS
     elif args.export_log_config:
         logger.info("Exporting default logger config to file: %s", args.export_log_config)
-        config_dict = Util.yaml_load(APP_PATH / "secret" / "log.yaml")
+        config_dict = Util.yaml_load(DEFAULT_LOG_CONFIG_PATH)
         Util.yaml_dump(config_dict, args.export_log_config)
         result = EXIT_SUCCESS
     elif args.banner and 1 == len(argv):

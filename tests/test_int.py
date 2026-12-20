@@ -15,8 +15,9 @@ import psutil
 import pytest
 from git import Repo
 
-from credsweeper.app import APP_PATH
+from credsweeper import MlValidator
 from credsweeper.common.constants import RECURSIVE_SCAN_LIMITATION, ASCII, UTF_8
+from credsweeper.paths import PACKAGE_ROOT, DEFAULT_CONFIG_PATH
 from credsweeper.utils.util import Util
 from tests import SAMPLES_PATH, TESTS_PATH
 
@@ -59,7 +60,7 @@ class TestInt(TestCase):
             with subprocess.Popen(
                     preexec_fn=set_limits,  #
                     args=[sys.executable, "-m", "credsweeper", *args],  #
-                    cwd=APP_PATH.parent,  #
+                    cwd=PACKAGE_ROOT.parent,  #
                     stdout=subprocess.PIPE,  #
                     stderr=subprocess.PIPE,  #
             ) as proc:
@@ -67,7 +68,7 @@ class TestInt(TestCase):
         else:
             with subprocess.Popen(
                     args=[sys.executable, "-m", "credsweeper", *args],  #
-                    cwd=APP_PATH.parent,  #
+                    cwd=PACKAGE_ROOT.parent,  #
                     stdout=subprocess.PIPE,  #
                     stderr=subprocess.PIPE,  #
             ) as proc:
@@ -375,7 +376,7 @@ class TestInt(TestCase):
             "7",
             "--ml_config",
             # should be CRITICAL for wrong config
-            str(APP_PATH / "secret" / "config.json"),
+            str(DEFAULT_CONFIG_PATH),
             "--jobs",
             str(self.jobs),
             "--path",
@@ -458,7 +459,7 @@ class TestInt(TestCase):
             "7",
             "--ml_config",
             # should be CRITICAL for wrong config
-            str(APP_PATH / "secret" / "config.json"),
+            str(DEFAULT_CONFIG_PATH),
             "--jobs",
             str(self.jobs),
             "--path",
@@ -532,12 +533,12 @@ class TestInt(TestCase):
     def test_import_config_p(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             custom_config = os.path.join(tmp_dir, f"{__name__}.json")
-            shutil.copyfile(APP_PATH / "secret" / "config.json", custom_config)
+            shutil.copyfile(DEFAULT_CONFIG_PATH, custom_config)
             args = [
                 "--ml_threads_limit",
                 str(self.jobs), "--jobs",
                 str(self.jobs), "--config", custom_config, "--path",
-                str(APP_PATH), "--find-by-ext", "--log", "CRITICAL"
+                str(PACKAGE_ROOT), "--find-by-ext", "--log", "CRITICAL"
             ]
             _stdout, _stderr = self._m_credsweeper(args)
 
@@ -572,7 +573,7 @@ class TestInt(TestCase):
         # not existed file
         _stdout, _stderr = self._m_credsweeper(
             ["--config", "not_existed_file", "--path",
-             str(APP_PATH), "--log", "CRITICAL"])
+             str(PACKAGE_ROOT), "--log", "CRITICAL"])
 
         # workaround for GitHub Action
         if not all(x in _stderr for x in GITHUB_ONNX_WARNS):
@@ -586,7 +587,7 @@ class TestInt(TestCase):
                 f.write('{}')
             _stdout, _stderr = self._m_credsweeper(
                 ["--config", json_filename, "--path",
-                 str(APP_PATH), "--log", "CRITICAL"])
+                 str(PACKAGE_ROOT), "--log", "CRITICAL"])
 
             # workaround for GitHub Action
             if not all(x in _stderr for x in GITHUB_ONNX_WARNS):
@@ -603,8 +604,8 @@ class TestInt(TestCase):
             str(self.jobs), "--jobs",
             str(self.jobs), "--ml_threads_limit",
             str(self.jobs), "--log", "INFO", "--error", "--progress", "--path",
-            str(APP_PATH), "--ml_config",
-            str(APP_PATH / "secret" / "config.json")
+            str(PACKAGE_ROOT), "--ml_config",
+            str(DEFAULT_CONFIG_PATH)
         ])
         # tqdm produces progress in stderr
         self.assertIn("file/s", _stderr)
@@ -618,7 +619,7 @@ class TestInt(TestCase):
                 f.write('{}')
             _stdout, _stderr = self._m_credsweeper(
                 ["--ml_config", json_filename, "--path",
-                 str(APP_PATH), "--log", "CRITICAL"])
+                 str(PACKAGE_ROOT), "--log", "CRITICAL"])
 
             # workaround for GitHub Action
             if not all(x in _stderr for x in GITHUB_ONNX_WARNS):
@@ -636,8 +637,8 @@ class TestInt(TestCase):
             "--ml_threads_limit",
             str(self.jobs), "--jobs",
             str(self.jobs), "--log", "INFO", "--error", "--progress", "--path",
-            str(APP_PATH), "--ml_config",
-            str(APP_PATH / "ml_model" / "ml_config.json")
+            str(PACKAGE_ROOT), "--ml_config",
+            str(MlValidator._default_config)
         ])
         # tqdm produces progress in stderr
         self.assertIn("file/s", _stderr)
@@ -653,14 +654,14 @@ class TestInt(TestCase):
             self.fail(f"'Init ML validator' not found in {_stdout}")
         with tempfile.TemporaryDirectory() as tmp_dir:
             custom_ml_config = os.path.join(tmp_dir, f"{__name__}.json")
-            shutil.copyfile(APP_PATH / "ml_model" / "ml_config.json", custom_ml_config)
+            shutil.copyfile(MlValidator._default_config, custom_ml_config)
             custom_ml_model = os.path.join(tmp_dir, f"{__name__}.onnx")
-            shutil.copyfile(APP_PATH / "ml_model" / "ml_model.onnx", custom_ml_model)
+            shutil.copyfile(MlValidator._default_model, custom_ml_model)
             with open(custom_ml_config, "a") as f:
                 f.write("\n\n\n")
             args = [
                 "--ml_config", custom_ml_config, "--ml_model", custom_ml_model, "--path",
-                str(APP_PATH), "--log", "INFO", "--error"
+                str(PACKAGE_ROOT), "--log", "INFO", "--error"
             ]
             _stdout, _stderr = self._m_credsweeper(args)
 
@@ -724,7 +725,7 @@ CREATE TABLE "t a, t b, t c, t d, t e, t f, t g, t h, t i, t j, t k, t l, t m, t
 
     def test_timeout_p(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
-            config = Util.json_load(APP_PATH / "secret" / "config.json")
+            config = Util.json_load(DEFAULT_CONFIG_PATH)
             config["bruteforce_list"] = ["banana"] * 1_000_000
             custom_config = os.path.join(tmp_dir, f"{__name__}.json")
             Util.json_dump(config, custom_config)

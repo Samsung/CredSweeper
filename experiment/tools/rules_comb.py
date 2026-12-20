@@ -1,13 +1,13 @@
 import yaml
 
-from credsweeper.scanner.scanner import RULES_PATH
+from credsweeper.paths import DEFAULT_RULES_PATH
 
 
 def main():
-    with open(RULES_PATH, 'r', encoding='utf-8') as fi:
+    with open(DEFAULT_RULES_PATH, 'r', encoding='utf-8') as fi:
         rules = yaml.safe_load(fi)
 
-    with open(RULES_PATH, 'w', encoding='utf-8') as fo:
+    with open(DEFAULT_RULES_PATH, 'w', encoding='utf-8') as fo:
         for n, r in enumerate(rules):
             if n:
                 fo.write("\n")

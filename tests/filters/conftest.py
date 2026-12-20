@@ -5,7 +5,7 @@ import pytest
 from credsweeper.common.keyword_pattern import KeywordPattern
 from credsweeper.file_handler.analysis_target import AnalysisTarget
 from credsweeper.file_handler.descriptor import Descriptor
-from credsweeper.scanner.scanner import RULES_PATH
+from credsweeper.paths import DEFAULT_RULES_PATH
 from credsweeper.utils.util import Util
 
 success_line_list = [  #
@@ -29,7 +29,7 @@ def success_line(request) -> str:
 
 
 KEYWORD_PASSWORD_PATTERN = KeywordPattern.get_keyword_pattern(
-    list(x["values"][0] for x in Util.yaml_load(RULES_PATH) if "Password" == x["name"])[0])
+    list(x["values"][0] for x in Util.yaml_load(DEFAULT_RULES_PATH) if "Password" == x["name"])[0])
 
 LINE_VALUE_PATTERN = re.compile(r"^(?P<value>.*)$")
 

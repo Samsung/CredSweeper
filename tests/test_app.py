@@ -16,13 +16,14 @@ import deepdiff
 import psutil
 
 from credsweeper import Confidence
-from credsweeper.app import APP_PATH, CredSweeper
+from credsweeper.app import CredSweeper
 from credsweeper.common.constants import Severity, MIN_DATA_LEN, FIND_BY_EXT_RULE
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.file_handler.byte_content_provider import ByteContentProvider
 from credsweeper.file_handler.files_provider import FilesProvider
 from credsweeper.file_handler.string_content_provider import StringContentProvider
 from credsweeper.file_handler.text_content_provider import TextContentProvider
+from credsweeper.paths import DEFAULT_CONFIG_PATH
 from credsweeper.utils.util import Util
 from tests import SAMPLES_FILTERED_COUNT, SAMPLES_POST_CRED_COUNT, SAMPLES_PATH, TESTS_PATH, SAMPLES_IN_DEEP_1, \
     SAMPLES_IN_DEEP_3, SAMPLES_IN_DEEP_2, ZERO_ML_THRESHOLD, AZ_DATA, SAMPLE_HTML, SAMPLE_DOCX, SAMPLE_TAR, \
@@ -69,7 +70,7 @@ class TestMain(unittest.TestCase):
 
     def test_rules_dub_n(self) -> None:
         with self.assertRaisesRegex(RuntimeError, r"Wrong rules 'None' were read from 'NotExistedPath'"):
-            CredSweeper(ml_threads_limit=self.jobs, rule_path="NotExistedPath")
+            CredSweeper(ml_threads_limit=self.jobs, rules_path="NotExistedPath")
         with tempfile.TemporaryDirectory() as tmp_dir:
             test_rules_file = os.path.join(tmp_dir, "test_rules.yaml")
             dub_rules = [{
@@ -91,7 +92,7 @@ class TestMain(unittest.TestCase):
             }]
             Util.yaml_dump(dub_rules, test_rules_file)
             with self.assertRaisesRegex(RuntimeError, r"Duplicated rule name TestRuleNameDub"):
-                CredSweeper(ml_threads_limit=self.jobs, rule_path=test_rules_file)
+                CredSweeper(ml_threads_limit=self.jobs, rules_path=test_rules_file)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -116,7 +117,7 @@ class TestMain(unittest.TestCase):
                 "target": ["doc"],
             }]
             Util.yaml_dump(dub_rules, test_rules_file)
-            self.assertIsNotNone(CredSweeper(ml_threads_limit=self.jobs, rule_path=test_rules_file))
+            self.assertIsNotNone(CredSweeper(ml_threads_limit=self.jobs, rules_path=test_rules_file))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -188,7 +189,7 @@ class TestMain(unittest.TestCase):
 
     def test_find_by_ext_and_not_ignore_p(self) -> None:
         # checks only exact match (may be wrong for windows)
-        config_dict = Util.json_load(APP_PATH / "secret" / "config.json")
+        config_dict = Util.json_load(DEFAULT_CONFIG_PATH)
         self.assertTrue(config_dict)
         find_by_ext_list_items = config_dict["find_by_ext_list"]
         self.assertTrue(isinstance(find_by_ext_list_items, list))

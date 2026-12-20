@@ -7,6 +7,7 @@ import queue
 import signal
 import threading
 import time
+import warnings
 from logging.handlers import QueueHandler
 from multiprocessing.context import SpawnContext
 from pathlib import Path
@@ -15,11 +16,6 @@ from typing import Any, List, Optional, Union, Dict, Sequence, Tuple, Callable
 import pandas as pd
 from colorama import Style
 
-# Directory of credsweeper sources MUST be placed before imports to avoid circular import error
-APP_PATH = Path(__file__).resolve().parent
-
-from credsweeper.logger import TRACE
-from credsweeper.scanner.scanner import Scanner
 from credsweeper.common.constants import Severity, ThresholdPreset, DiffRowType, DEFAULT_ENCODING, Confidence, \
     FIND_BY_EXT_RULE
 from credsweeper.common.file_helpers import should_find_by_extension
@@ -28,9 +24,12 @@ from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_key import CandidateKey
 from credsweeper.credentials.credential_manager import CredentialManager
 from credsweeper.deep_scanner.deep_scanner import DeepScanner
-from credsweeper.file_handler.content_provider import ContentProvider
 from credsweeper.file_handler.abstract_provider import AbstractProvider
+from credsweeper.file_handler.content_provider import ContentProvider
+from credsweeper.logger import TRACE
 from credsweeper.ml_model.ml_validator import MlValidator
+from credsweeper.paths import DEFAULT_CONFIG_PATH, DEFAULT_RULES_PATH
+from credsweeper.scanner.scanner import Scanner
 from credsweeper.utils.util import Util
 
 logger = logging.getLogger(__name__)
@@ -50,10 +49,10 @@ class CredSweeper:
 
     def __init__(
             self,  #
-            rule_path: Union[None, str, Path] = None,  #
-            config_path: Optional[str] = None,  #
-            json_filename: Union[None, str, Path] = None,  #
-            xlsx_filename: Union[None, str, Path] = None,  #
+            rules_path: str | Path | None = None,  #
+            config_path: str | Path | None = None,  #
+            json_filename: str | Path | None = None,  #
+            xlsx_filename: str | Path | None = None,  #
             stdout: bool = False,  #
             color: bool = False,  #
             hashed: bool = False,  #
@@ -61,29 +60,30 @@ class CredSweeper:
             sort_output: bool = False,  #
             use_filters: bool = True,  #
             pool_count: int = 1,  #
-            ml_batch_size: Optional[int] = None,  #
+            ml_batch_size: int | None = None,  #
             ml_threshold: Union[int, float, ThresholdPreset] = ThresholdPreset.medium,  #
-            ml_config: Union[None, str, Path] = None,  #
-            ml_model: Union[None, str, Path] = None,  #
-            ml_providers: Optional[str] = None,  #
-            ml_threads_limit: Optional[int] = None,  #
+            ml_config: str | Path | None = None,  #
+            ml_model: str | Path | None = None,  #
+            ml_providers: str | None = None,  #
+            ml_threads_limit: int | None = None,  #
             find_by_ext: bool = False,  #
             pedantic: bool = False,  #
             depth: int = 0,  #
             doc: bool = False,  #
-            severity: Union[Severity, str] = Severity.INFO,  #
-            confidence: Union[Confidence, str] = Confidence.WEAK,  #
-            size_limit: Optional[str] = None,  #
-            time_limit: Optional[float] = None,  #
-            exclude_lines: Optional[List[str]] = None,  #
-            exclude_values: Optional[List[str]] = None,  #
+            severity: Severity | str = Severity.INFO,  #
+            confidence: Confidence | str = Confidence.WEAK,  #
+            size_limit: str | None = None,  #
+            time_limit: float | None = None,  #
+            exclude_lines: list[str] | None = None,  #
+            exclude_values: list[str] | None = None,  #
             thrifty: bool = False,  #
-            log_level: Optional[str] = None,  #
+            log_level: str | None = None,  #
+            rule_path: str | Path | None = None,  # deprecated alias of rules_path - todo: remove in next versions
     ) -> None:
         """Initialize Advanced credential scanner.
 
         Args:
-            rule_path: optional str variable, path of rule config file
+            rules_path: optional str variable, path of rules config file
                 validation was the grained candidate model on machine learning
             config_path: optional str variable, path of CredSweeper config file
                 default built-in config is used if None
@@ -122,7 +122,15 @@ class CredSweeper:
         if not (_confidence := Confidence.get(confidence)):
             raise RuntimeError(f"Confidence level provided: {confidence}"
                                f" -- must be one of: {' | '.join([i.value for i in Confidence])}")
-        config_dict = self._get_config_dict(config_path=config_path,
+        if rule_path is not None:
+            # todo: remove the warning in next versions
+            warnings.warn("'rule_path' is deprecated and will be removed, use 'rules_path'",
+                          DeprecationWarning,
+                          stacklevel=2)
+            if rules_path is not None:
+                raise TypeError("'rule_path' and 'rules_path' cannot be used together")
+            rules_path = rule_path
+        config_dict = self._get_config_dict(config_path=Path(config_path) if config_path else DEFAULT_CONFIG_PATH,
                                             use_filters=use_filters,
                                             find_by_ext=find_by_ext,
                                             pedantic=pedantic,
@@ -134,7 +142,7 @@ class CredSweeper:
                                             exclude_lines=exclude_lines,
                                             exclude_values=exclude_values)
         self.config = Config(config_dict)
-        self.scanner = Scanner(self.config, rule_path)
+        self.scanner = Scanner(self.config, Path(rules_path) if rules_path else DEFAULT_RULES_PATH)
         self.deep_scanner = DeepScanner(self.config, self.scanner)
         self.credential_manager = CredentialManager()
         self.json_filename: Union[None, str, Path] = json_filename
@@ -160,16 +168,8 @@ class CredSweeper:
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def _get_config_path(config_path: Optional[str]) -> Path:
-        if config_path:
-            return Path(config_path)
-        return APP_PATH / "secret" / "config.json"
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
     def _get_config_dict(
-            self,  #
-            config_path: Optional[str],  #
+            config_path: Path,  #
             use_filters: bool,  #
             find_by_ext: bool,  #
             pedantic: bool,  #
@@ -177,10 +177,11 @@ class CredSweeper:
             doc: bool,  #
             severity: Severity,  #
             confidence: Confidence,  #
-            size_limit: Optional[str],  #
-            exclude_lines: Optional[List[str]],  #
-            exclude_values: Optional[List[str]]) -> Dict[str, Any]:
-        config_dict = Util.json_load(self._get_config_path(config_path))
+            size_limit: str | None,  #
+            exclude_lines: list[str] | None,  #
+            exclude_values: list[str] | None,  #
+    ) -> Dict[str, Any]:
+        config_dict = Util.json_load(config_path)
         config_dict["use_filters"] = use_filters
         config_dict["find_by_ext"] = find_by_ext
         config_dict["size_limit"] = size_limit

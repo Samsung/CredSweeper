@@ -1,7 +1,7 @@
 import re
 from unittest import TestCase
 
-from credsweeper.app import APP_PATH
+from credsweeper import MlValidator
 from credsweeper.common.constants import Severity, MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate, LineData
 from credsweeper.ml_model.features.entropy_evaluation import EntropyEvaluation
@@ -30,7 +30,7 @@ class TestFeatures(TestCase):
     @staticmethod
     def init_feature_search_comment(comment: str) -> SearchInAttribute:
         feature = None
-        model_config = Util.json_load(APP_PATH / "ml_model" / "ml_config.json")
+        model_config = Util.json_load(MlValidator._default_config)
         for feat in model_config["features"]:
             if "SearchInAttribute" == feat["type"] and comment == feat.get("comment", ''):
                 assert feature is None, f"check duplication of '{comment}'"
@@ -41,7 +41,7 @@ class TestFeatures(TestCase):
 
     def setUp(self):
         self.maxDiff = None
-        self.model_config = Util.json_load(APP_PATH / "ml_model" / "ml_config.json")
+        self.model_config = Util.json_load(MlValidator._default_config)
         self.line_data = LineData(
             config=None,
             line=AZ_STRING,

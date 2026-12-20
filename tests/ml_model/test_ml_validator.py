@@ -5,13 +5,13 @@ from typing import Tuple
 
 import numpy as np
 
-from credsweeper.app import APP_PATH
 from credsweeper.common.constants import Severity, MAX_LINE_LENGTH, MIN_DATA_LEN, ThresholdPreset
 from credsweeper.config.config import Config
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_key import CandidateKey
 from credsweeper.credentials.line_data import LineData
 from credsweeper.ml_model.ml_validator import MlValidator
+from credsweeper.paths import DEFAULT_CONFIG_PATH
 from credsweeper.utils.util import Util
 from tests import AZ_STRING, ML_DELTA
 
@@ -22,8 +22,7 @@ class TestMlValidator(unittest.TestCase):
         self.maxDiff = None
         self.ml_validator = MlValidator(threshold=ThresholdPreset.medium)
         assert self.ml_validator is not None
-        file_name = APP_PATH / "secret" / "config.json"
-        config_dict = Util.json_load(file_name)
+        config_dict = Util.json_load(DEFAULT_CONFIG_PATH)
         config_dict["use_filters"] = True
         config_dict["find_by_ext"] = False
         config_dict["pedantic"] = False
@@ -31,6 +30,8 @@ class TestMlValidator(unittest.TestCase):
         config_dict["doc"] = False
         config_dict["find_by_ext_list"] = []
         config_dict["size_limit"] = None
+        config_dict["severity"] = "info"
+        config_dict["confidence"] = "weak"
         self.config = Config(config_dict)
 
     def validate(self, _candidate: Candidate) -> Tuple[bool, float]:

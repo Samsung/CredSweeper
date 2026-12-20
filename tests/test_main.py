@@ -16,7 +16,7 @@ import yaml
 
 from credsweeper.common.constants import UTF_8
 from credsweeper.main import main, EXIT_SUCCESS
-from credsweeper.scanner.scanner import RULES_PATH
+from credsweeper.paths import DEFAULT_RULES_PATH
 from credsweeper.utils.util import Util
 from tests import SAMPLES_FILTERED_COUNT, SAMPLES_POST_CRED_COUNT, SAMPLES_PATH, SAMPLES_IN_DEEP_3, AZ_STRING, \
     TESTS_PATH
@@ -321,7 +321,7 @@ class TestMain(unittest.TestCase):
             self.assertEqual(EXIT_SUCCESS, main(argv))
             report = Util.json_load(json_filename)
             report_set = set([i["rule"] for i in report])
-            rules = Util.yaml_load(RULES_PATH)
+            rules = Util.yaml_load(DEFAULT_RULES_PATH)
             rules_set = set([i["name"] for i in rules if "code" in i["target"]])
             self.assertSetEqual(rules_set, report_set)
             self.assertEqual(SAMPLES_FILTERED_COUNT, len(report))
@@ -343,7 +343,7 @@ class TestMain(unittest.TestCase):
             self.assertEqual(EXIT_SUCCESS, main(argv))
             report = Util.json_load(json_filename)
             report_set = set([i["rule"] for i in report])
-            rules = Util.yaml_load(RULES_PATH)
+            rules = Util.yaml_load(DEFAULT_RULES_PATH)
             # test rules integrity
             rules.sort(key=lambda x: x["name"])
             all_names = [x["name"] for x in rules]

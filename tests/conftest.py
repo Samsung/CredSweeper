@@ -4,11 +4,11 @@ from typing import Optional
 
 import pytest
 
-from credsweeper.app import APP_PATH
 from credsweeper.common.constants import Severity
 from credsweeper.config.config import Config
+from credsweeper.paths import DEFAULT_CONFIG_PATH, DEFAULT_RULES_PATH
 from credsweeper.rules.rule import Rule
-from credsweeper.scanner.scanner import Scanner, RULES_PATH
+from credsweeper.scanner.scanner import Scanner
 from credsweeper.utils.util import Util
 from tests import SAMPLES_PATH
 
@@ -31,8 +31,7 @@ def args() -> Namespace:
 
 @pytest.fixture
 def config() -> Config:
-    file_name = APP_PATH / "secret" / "config.json"
-    config_dict = Util.json_load(file_name)
+    config_dict = Util.json_load(DEFAULT_CONFIG_PATH)
 
     config_dict["use_filters"] = True
     config_dict["find_by_ext"] = False
@@ -44,13 +43,14 @@ def config() -> Config:
     config_dict["doc"] = False
     config_dict["find_by_ext_list"] = [".txt", ".inf"]
     config_dict["size_limit"] = None
-    config_dict["severity"] = Severity.INFO
+    config_dict["severity"] = "info"
+    config_dict["confidence"] = "weak"
     return Config(config_dict)
 
 
 @pytest.fixture
-def rule(rule_name: str, config: Config, rule_path: str) -> Optional[Rule]:
-    scanner = Scanner(config, rule_path)
+def rule(rule_name: str, config: Config) -> Optional[Rule]:
+    scanner = Scanner(config, DEFAULT_RULES_PATH)
     for rule, scanner in scanner.rules_scanners:
         if rule.rule_name == rule_name:
             return rule
@@ -58,20 +58,15 @@ def rule(rule_name: str, config: Config, rule_path: str) -> Optional[Rule]:
 
 
 @pytest.fixture
-def rule_path() -> str:
-    return str(RULES_PATH)
-
-
-@pytest.fixture
-def scanner(rule: Rule, config: Config, rule_path: str) -> Scanner:
-    scanner = Scanner(config, rule_path)
+def scanner(rule: Rule, config: Config) -> Scanner:
+    scanner = Scanner(config, DEFAULT_RULES_PATH)
     scanner.rules_scanners = [(rule, Scanner.get_scanner(rule))]
     return scanner
 
 
 @pytest.fixture
-def scanner_without_filters(rule: Rule, config: Config, rule_path: str):
+def scanner_without_filters(rule: Rule, config: Config):
     config.use_filters = False
-    scanner = Scanner(config, rule_path)
+    scanner = Scanner(config, DEFAULT_RULES_PATH)
     scanner.rules_scanners = [(rule, Scanner.get_scanner(rule))]
     return scanner

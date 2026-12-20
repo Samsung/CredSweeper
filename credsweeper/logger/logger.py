@@ -1,9 +1,7 @@
 import logging
 import logging.config
 from pathlib import Path
-from typing import Optional
 
-from credsweeper.app import APP_PATH
 from credsweeper.logger import TRACE, SILENCE
 from credsweeper.utils.util import Util
 
@@ -26,22 +24,20 @@ class Logger:
     }
 
     @staticmethod
-    def init_logging(log_level: str, file_path: Optional[str] = None) -> None:
+    def init_logging(log_level: str, log_config_path: Path) -> None:
         """Init logger.
 
-        Init logging with configuration from file 'credsweeper_path/secret/log.yaml'. For configure log level of
-            console output used 'log_level' args
+        Init logging with configuration from file. For configure log level of console output used 'log_level' args
 
         Args:
             log_level: log level for console output
-            file_path: path of custom log config
+            log_config_path: log config path
 
         """
         level = Logger.LEVELS.get(log_level.upper())
         if level is None:
             raise ValueError(f"log level given: {log_level} -- must be one of: {' | '.join(Logger.LEVELS.keys())}")
         logging.addLevelName(TRACE, "TRACE")
-        log_config_path = APP_PATH / "secret" / "log.yaml" if file_path is None else Path(file_path)
         logging_config = Util.yaml_load(log_config_path)
         if logging_config is None:
             raise RuntimeError("Logger init error - check config")
