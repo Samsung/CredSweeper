@@ -1,5 +1,5 @@
 import math
-from typing import Dict, Set
+from typing import Set
 
 import numpy as np
 
@@ -21,7 +21,7 @@ class EntropyEvaluation(Feature):
 
     # Max size of ML analyzed value is ML_HUNK but value may be bigger
     HUNK_SIZE = 4 * ML_HUNK
-    LOG2_CACHE: Dict[int, float] = {x: math.log2(x) for x in range(4, 4 * ML_HUNK + 1)}
+    LOG2_CACHE: dict[int, float] = {x: math.log2(x) for x in range(4, 4 * ML_HUNK + 1)}
     CHAR_SET: list[Set[str]] = [set(x.value) for x in Chars]
     RESULT_SIZE = 3 + len(Chars)
 

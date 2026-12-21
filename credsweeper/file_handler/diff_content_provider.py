@@ -1,7 +1,7 @@
 import logging
 from dataclasses import dataclass
 from functools import cached_property
-from typing import Generator, TypedDict, Union, Any, Dict, cast
+from typing import Generator, TypedDict, Union, Any, cast
 
 import whatthepatch
 from typing_extensions import deprecated
@@ -100,7 +100,7 @@ class DiffContentProvider(ContentProvider):
         return change_numbs, all_lines
 
     @staticmethod
-    def patch2files_diff(raw_patch: list[str], change_type: DiffRowType) -> Dict[str, list[DiffDict]]:
+    def patch2files_diff(raw_patch: list[str], change_type: DiffRowType) -> dict[str, list[DiffDict]]:
         """Generate files changes from patch for added or deleted filepaths.
 
         Args:
@@ -122,8 +122,8 @@ class DiffContentProvider(ContentProvider):
         if not raw_patch:
             return {}
 
-        added_files: Dict[str, list[DiffDict]] = {}
-        deleted_files: Dict[str, list[DiffDict]] = {}
+        added_files: dict[str, list[DiffDict]] = {}
+        deleted_files: dict[str, list[DiffDict]] = {}
         try:
             for patch in whatthepatch.parse_patch(raw_patch):
                 if patch.changes is None:

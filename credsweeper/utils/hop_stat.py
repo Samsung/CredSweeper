@@ -1,5 +1,4 @@
 import statistics
-from typing import Dict
 
 
 class HopStat:
@@ -62,7 +61,7 @@ class HopStat:
     })
 
     def __init__(self):
-        self.__hop_dict: Dict[tuple[str, str], int] = {}
+        self.__hop_dict: dict[tuple[str, str], int] = {}
         base = ''.join(x for x in HopStat.KEYBOARD)
         for a in (x for x in base if '\0' != x):
             for b in (x for x in base if '\0' != x):

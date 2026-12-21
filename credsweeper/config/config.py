@@ -1,5 +1,5 @@
 import re
-from typing import Dict, Set, Any
+from typing import Set, Any
 
 from humanfriendly import parse_size
 
@@ -10,7 +10,7 @@ from credsweeper.utils.util import Util
 class Config:
     """Class that contain configs that can be changed by user."""
 
-    def __init__(self, config: Dict[str, Any]) -> None:
+    def __init__(self, config: dict[str, Any]) -> None:
         self.exclude_path_pattern = re.compile(Util.get_regex_combine_or(config['exclude']['path_pattern']),
                                                flags=re.IGNORECASE)
         self.exclude_paths: list[str] = config["exclude"]["path"]

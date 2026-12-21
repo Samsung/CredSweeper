@@ -2,7 +2,7 @@ import contextlib
 import logging
 import re
 from functools import cached_property
-from typing import Dict, Union, Set
+from typing import Union, Set
 
 from credsweeper import filters
 from credsweeper.common.constants import RuleType, Severity, MAX_LINE_LENGTH, Confidence
@@ -55,7 +55,7 @@ class Rule:
 
     all_fields = mandatory_fields | {FILTER_TYPE, USE_ML, REQUIRED_SUBSTRINGS, REQUIRED_REGEX}
 
-    def __init__(self, config: Config, rule_dict: Dict) -> None:
+    def __init__(self, config: Config, rule_dict: dict) -> None:
         self.config = config
         self._verify_rule_config(rule_dict)
         # mandatory fields
@@ -87,7 +87,7 @@ class Rule:
         self.__required_regex = re.compile(required_regex) if required_regex else None
         self.__min_line_len = int(rule_dict.get(Rule.MIN_LINE_LEN, MAX_LINE_LENGTH))
 
-    def _malformed_rule_error(self, rule_dict: Dict, field: str):
+    def _malformed_rule_error(self, rule_dict: dict, field: str):
         raise ValueError(f"Malformed rule '{self.__rule_name}'."
                          f" field '{field}' has invalid value"
                          f" '{rule_dict.get(field)}'")
@@ -203,7 +203,7 @@ class Rule:
         return self.__use_ml
 
     @staticmethod
-    def _verify_rule_config(rule_config: Dict) -> None:
+    def _verify_rule_config(rule_config: dict) -> None:
         """Checks all mandatory fields and wrong names
 
         Args:

@@ -5,7 +5,7 @@ import sys
 import time
 from argparse import Namespace
 from pathlib import Path
-from typing import Dict, Sequence
+from typing import Sequence
 
 from git import Repo, Commit
 
@@ -226,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"CredSweeper {__version__} crc32:{check_integrity():08x}")
     Logger.init_logging(args.log, Path(args.log_config_path) if args.log_config_path else DEFAULT_LOG_CONFIG_PATH)
     logger.debug("Init CredSweeper object with arguments: %s CWD: %s", args, os.getcwd())
-    summary: Dict[str, int] = {}
+    summary: dict[str, int] = {}
     if args.path:
         logger.info("Run analyzer on path: %s", args.path)
         content_provider: AbstractProvider = FilesProvider(args.path, skip_ignored=args.skip_ignored)

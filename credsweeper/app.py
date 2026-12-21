@@ -11,7 +11,7 @@ import warnings
 from logging.handlers import QueueHandler
 from multiprocessing.context import SpawnContext
 from pathlib import Path
-from typing import Any, Union, Dict, Sequence, Callable
+from typing import Any, Union, Sequence, Callable
 
 import pandas as pd
 from colorama import Style
@@ -180,7 +180,7 @@ class CredSweeper:
             size_limit: str | None,  #
             exclude_lines: list[str] | None,  #
             exclude_values: list[str] | None,  #
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         config_dict = Util.json_load(config_path)
         config_dict["use_filters"] = use_filters
         config_dict["find_by_ext"] = find_by_ext
@@ -304,7 +304,7 @@ class CredSweeper:
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def _pool_initializer(log_queue: queue.Queue, log_config: Dict[str, int]) -> None:
+    def _pool_initializer(log_queue: queue.Queue, log_config: dict[str, int]) -> None:
         """Ignore SIGINT in child processes and mirror the parent's logging configuration."""
         signal.signal(signal.SIGINT, signal.SIG_IGN)
         logging.addLevelName(TRACE, "TRACE")

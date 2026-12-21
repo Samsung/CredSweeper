@@ -9,7 +9,7 @@ import re
 import string
 import warnings
 from pathlib import Path
-from typing import Any, Dict, Union
+from typing import Any, Union
 
 import numpy as np
 import yaml
@@ -79,7 +79,7 @@ class Util:
         return entropy
 
     # Precalculated data for speedup
-    MIN_DATA_ENTROPY: Dict[int, float] = {
+    MIN_DATA_ENTROPY: dict[int, float] = {
         16: 1.66973671780348,
         20: 2.07723544540831,
         32: 3.25392803184602,

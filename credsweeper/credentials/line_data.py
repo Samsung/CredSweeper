@@ -3,7 +3,7 @@ import hashlib
 import re
 import string
 from functools import cached_property
-from typing import Any, Dict
+from typing import Any
 
 from colorama import Fore, Style
 
@@ -438,7 +438,7 @@ class LineData:
     def __repr__(self):
         return self.to_str(subtext=True)
 
-    def to_json(self, hashed: bool, subtext: bool) -> Dict:
+    def to_json(self, hashed: bool, subtext: bool) -> dict:
         """Convert line data object to dictionary.
 
         Return:

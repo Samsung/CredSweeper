@@ -1,7 +1,7 @@
 import logging
 import re
 from pathlib import Path
-from typing import Type, Dict, Generator
+from typing import Type, Generator
 
 from credsweeper.common.constants import RuleType, MIN_VARIABLE_LENGTH, MIN_SEPARATOR_LENGTH, MIN_VALUE_LENGTH, \
     MAX_LINE_LENGTH, PEM_BEGIN_PATTERN, PPK_BEGIN_PATTERN
@@ -166,7 +166,7 @@ class Scanner:
                 continue
 
             # cached value to skip the same regex verifying
-            matched_regex: Dict[re.Pattern, bool] = {}
+            matched_regex: dict[re.Pattern, bool] = {}
 
             for rule, scanner in self.yield_rule_scanner(target_line_stripped_len, matched_pattern, matched_keyword,
                                                          matched_pem_key, matched_multi):
