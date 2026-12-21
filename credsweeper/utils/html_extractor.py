@@ -1,6 +1,6 @@
 import logging
 import warnings
-from typing import List, Optional, Callable, Tuple
+from typing import List, Optional, Callable
 
 from bs4 import XMLParsedAsHTMLWarning
 
@@ -20,7 +20,7 @@ class HtmlExtractor:
         # the size is used to limit extra memory consumption during html combination
         self.__html_lines_size = 0
 
-    def _check_multiline_cell(self, cell: Tag) -> Optional[Tuple[int, str]]:
+    def _check_multiline_cell(self, cell: Tag) -> Optional[tuple[int, str]]:
         """multiline cell will be analyzed as text or return single line from cell
         returns line number and one line for analysis
         If there are no text or the text will be analyzed as multiline - it returns None"""
@@ -45,7 +45,7 @@ class HtmlExtractor:
         return None
 
     @staticmethod
-    def render(html: BeautifulSoup) -> Tuple[List[int], List[str], int]:
+    def render(html: BeautifulSoup) -> tuple[List[int], List[str], int]:
         """simple parse as it is displayed to user and appends the lines"""
         line_numbers: List[int] = []
         lines: List[str] = []
@@ -216,7 +216,7 @@ class HtmlExtractor:
             depth: int,  #
             recursive_limit_size: int,  #
             keywords_required_substrings_check: Callable[[str], bool],  #
-    ) -> Optional[Tuple[List[str], List[int], int]]:
+    ) -> Optional[tuple[List[str], List[int], int]]:
         """Tries to read data as HTML
 
         Return:

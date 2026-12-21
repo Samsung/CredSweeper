@@ -1,7 +1,6 @@
 import contextlib
 from abc import abstractmethod
 from typing import Optional
-from typing import Tuple
 
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
@@ -32,7 +31,7 @@ class ValueTokenBaseCheck(Filter):
 
     @staticmethod
     @abstractmethod
-    def get_stat_range(size: int) -> Tuple[Tuple[float, float], Tuple[float, float]]:
+    def get_stat_range(size: int) -> tuple[tuple[float, float], tuple[float, float]]:
         """Returns minimal strength. Precalculated data is applied for speedup"""
         raise NotImplementedError
 

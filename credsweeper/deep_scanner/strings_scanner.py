@@ -1,6 +1,6 @@
 import logging
 from abc import ABC
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -22,7 +22,7 @@ class StringsScanner(AbstractScanner, ABC):
         return True
 
     @staticmethod
-    def get_enumerated_lines(data: bytes) -> List[Tuple[int, str]]:
+    def get_enumerated_lines(data: bytes) -> List[tuple[int, str]]:
         """Processes binary to found ASCII strings. Use offset instead line number."""
         enumerated_lines = []
         offset = -1

@@ -2,7 +2,7 @@ import io
 import logging
 import os
 from pathlib import Path
-from typing import List, Union, Tuple
+from typing import List, Union
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.config.config import Config
@@ -99,7 +99,7 @@ def get_files_to_scan(config: Config, path: Union[str, Path]) -> List[str]:
 
 def should_skip_by_size(
         config: Config,  #
-        reference: Union[str, Path, io.BytesIO, Tuple[Union[str, Path], io.BytesIO]],  #
+        reference: Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]],  #
 ) -> bool:
     """
     Checks whether the file must be skipped because of its size.

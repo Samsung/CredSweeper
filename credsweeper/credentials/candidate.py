@@ -1,7 +1,7 @@
 import copy
 import re
 from json.encoder import py_encode_basestring_ascii
-from typing import Any, Dict, List, Optional
+from typing import Any, List, Optional
 
 from credsweeper.common.constants import Severity, Confidence
 from credsweeper.config.config import Config
@@ -86,7 +86,7 @@ class Candidate:
     def __repr__(self):
         return self.to_str(subtext=True)
 
-    def to_json(self, hashed: bool, subtext: bool) -> Dict:
+    def to_json(self, hashed: bool, subtext: bool) -> dict:
         """Convert credential candidate object to dictionary.
 
         Return:

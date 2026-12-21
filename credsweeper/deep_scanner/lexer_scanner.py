@@ -1,6 +1,6 @@
 import logging
 from abc import ABC
-from typing import List, Optional, Tuple, cast
+from typing import List, Optional, cast
 
 from pygments.lexer import Lexer
 from pygments.lexers import guess_lexer_for_filename
@@ -92,7 +92,7 @@ class LexerScanner(AbstractScanner, ABC):
         return lexer
 
     @staticmethod
-    def get_lines_semicolon(text: str, lexer: Lexer) -> Tuple[List[str], List[int]]:
+    def get_lines_semicolon(text: str, lexer: Lexer) -> tuple[List[str], List[int]]:
         """Build logical source lines terminated by semicolons.
 
         Joins consecutive physical lines until a semicolon terminating the

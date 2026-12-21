@@ -1,5 +1,3 @@
-from typing import Tuple
-
 from credsweeper.credentials.line_data import LineData
 
 
@@ -14,7 +12,7 @@ class CandidateKey:
         self.line_num: int = line_data.line_num
         self.value_start: int = line_data.value_start
         self.value_end: int = line_data.value_end
-        self.key: Tuple[str, int, int, int] = (self.path, self.line_num, self.value_start, self.value_end)
+        self.key: tuple[str, int, int, int] = (self.path, self.line_num, self.value_start, self.value_end)
         self.__line = line_data.line
 
     def __hash__(self):

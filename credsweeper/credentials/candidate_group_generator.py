@@ -1,4 +1,4 @@
-from typing import Dict, List, Tuple
+from typing import List
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_key import CandidateKey
@@ -8,15 +8,15 @@ class CandidateGroupGenerator:
     """CandidateGroupGenerator"""
 
     def __init__(self) -> None:
-        self.grouped_candidates: Dict[CandidateKey, List[Candidate]] = {}
+        self.grouped_candidates: dict[CandidateKey, List[Candidate]] = {}
 
     @property
-    def grouped_candidates(self) -> Dict[CandidateKey, List[Candidate]]:
+    def grouped_candidates(self) -> dict[CandidateKey, List[Candidate]]:
         """property getter"""
         return self._grouped_candidates
 
     @grouped_candidates.setter
-    def grouped_candidates(self, grouped_candidates: Dict[CandidateKey, List[Candidate]]) -> None:
+    def grouped_candidates(self, grouped_candidates: dict[CandidateKey, List[Candidate]]) -> None:
         """property setter"""
         self._grouped_candidates = grouped_candidates
 
@@ -32,6 +32,6 @@ class CandidateGroupGenerator:
     def __len__(self) -> int:
         return len(self.grouped_candidates)
 
-    def items(self) -> List[Tuple[CandidateKey, List[Candidate]]]:
+    def items(self) -> List[tuple[CandidateKey, List[Candidate]]]:
         """getter"""
         return list(self.grouped_candidates.items())

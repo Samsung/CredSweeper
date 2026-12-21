@@ -1,7 +1,7 @@
 import logging
 import sqlite3
 from abc import ABC
-from typing import List, Optional, Tuple, Any, Generator
+from typing import List, Optional, Any, Generator
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
@@ -23,7 +23,7 @@ class Sqlite3Scanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def __walk(sqlite3db) -> Generator[Tuple[str, Any], None, None]:
+    def __walk(sqlite3db) -> Generator[tuple[str, Any], None, None]:
         sqlite3db.row_factory = sqlite3.Row
         cursor = sqlite3db.cursor()
         cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';")
@@ -37,7 +37,7 @@ class Sqlite3Scanner(AbstractScanner, ABC):
                 logger.log(TRACE, "Error reading table %s: %s", table_name, exc)
 
     @staticmethod
-    def walk_sqlite(data: bytes) -> Generator[Tuple[str, Any], None, None]:
+    def walk_sqlite(data: bytes) -> Generator[tuple[str, Any], None, None]:
         """Yields data from sqlite3 database"""
         with sqlite3.connect(":memory:") as sqlite3db:
             sqlite3db.deserialize(data)  # type: ignore

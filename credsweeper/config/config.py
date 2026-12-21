@@ -1,5 +1,5 @@
 import re
-from typing import Dict, List, Optional, Set, Any
+from typing import List, Optional, Any
 
 from humanfriendly import parse_size
 
@@ -10,18 +10,18 @@ from credsweeper.utils.util import Util
 class Config:
     """Class that contain configs that can be changed by user."""
 
-    def __init__(self, config: Dict[str, Any]) -> None:
+    def __init__(self, config: dict[str, Any]) -> None:
         self.exclude_path_pattern = re.compile(Util.get_regex_combine_or(config['exclude']['path_pattern']),
                                                flags=re.IGNORECASE)
         self.exclude_paths: List[str] = config["exclude"]["path"]
         self.exclude_containers: List[str] = config["exclude"]["containers"]
         self.exclude_documents: List[str] = config["exclude"]["documents"]
         self.exclude_extensions: List[str] = config["exclude"]["extension"]
-        self.exclude_lines: Set[str] = set(config["exclude"].get("lines") or [])
+        self.exclude_lines: set[str] = set(config["exclude"].get("lines") or [])
         self.exclude_patterns: List[re.Pattern] = [
             re.compile(pattern) for pattern in (config["exclude"].get("patterns") or [])
         ]
-        self.exclude_values: Set[str] = set(config["exclude"].get("values") or [])
+        self.exclude_values: set[str] = set(config["exclude"].get("values") or [])
         self.source_extensions: List[str] = config["source_ext"]
         self.source_quote_ext: List[str] = config["source_quote_ext"]
         self.find_by_ext_list: List[str] = config["find_by_ext_list"]

@@ -1,5 +1,5 @@
 import logging
-from typing import List, Dict, Tuple
+from typing import List
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_group_generator import CandidateGroupGenerator, CandidateKey
@@ -76,7 +76,7 @@ class CredentialManager:
 
         Returns: number of removed duplicates
         """
-        candidates_dict: Dict[Tuple[str, str, str, int, int, int, int, int, int, int], Candidate] = {}
+        candidates_dict: dict[tuple[str, str, str, int, int, int, int, int, int, int], Candidate] = {}
         before = len(self.candidates)
         for i in self.candidates:
             ld = i.line_data_list[0]

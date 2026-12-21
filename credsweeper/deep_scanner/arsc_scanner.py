@@ -2,7 +2,7 @@ import logging
 import struct
 from abc import ABC
 from enum import IntEnum
-from typing import Iterator, List, Optional, Tuple
+from typing import Iterator, List, Optional
 
 from credsweeper.common.constants import MIN_DATA_LEN, UTF_16_LE
 from credsweeper.credentials.candidate import Candidate
@@ -97,7 +97,7 @@ class ArscScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def walk_arsc(data: bytes) -> Iterator[Tuple[int, int, str, bytes]]:
+    def walk_arsc(data: bytes) -> Iterator[tuple[int, int, str, bytes]]:
         """Walks over .arsc chunks and yields (offset, type, name, payload).
 
         Containers are expanded and not yielded.
@@ -105,7 +105,7 @@ class ArscScanner(AbstractScanner, ABC):
         Binary-only chunks (TABLE_TYPE, TABLE_TYPE_SPEC) are skipped.
         """
 
-        def walk(start: int, end: int, pkg: Optional[dict] = None) -> Iterator[Tuple[int, int, str, bytes]]:
+        def walk(start: int, end: int, pkg: Optional[dict] = None) -> Iterator[tuple[int, int, str, bytes]]:
             pos = start
             while pos < end:
                 if pos + ArscScanner.CHUNK_HEADER.size > end:

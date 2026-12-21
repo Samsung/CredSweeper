@@ -1,4 +1,4 @@
-from typing import Optional, Tuple, List
+from typing import Optional, List
 
 from credsweeper.common import static_keyword_checklist
 from credsweeper.config.config import Config
@@ -11,7 +11,7 @@ class ValueDictionaryKeywordCheck(Filter):
     """Check that no word from dictionary present in the candidate value."""
 
     def __init__(self, config: Optional[Config] = None) -> None:
-        self.keywords: List[Tuple[str, str, str, int]] = [(x, x.capitalize(), x.upper(), len(x))
+        self.keywords: List[tuple[str, str, str, int]] = [(x, x.capitalize(), x.upper(), len(x))
                                                           for x in static_keyword_checklist.keyword_list]
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

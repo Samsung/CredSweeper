@@ -1,12 +1,12 @@
 from functools import cached_property
 from pathlib import Path
-from typing import Set, List
+from typing import List
 
 
 class KeywordChecklist:
     """KeywordsChecklist contains words 3 or more letters length"""
-    __keyword_set: Set[str]
-    __morpheme_set: Set[str]
+    __keyword_set: set[str]
+    __morpheme_set: set[str]
     _dir_path = Path(__file__).parent
     _keyword_path = _dir_path / "keyword_checklist.txt"
     _morpheme_path = _dir_path / "morpheme_checklist.txt"
@@ -21,7 +21,7 @@ class KeywordChecklist:
         self.__morpheme_set = set(self._morpheme_path.read_text().split())
 
     @cached_property
-    def keyword_set(self) -> Set[str]:
+    def keyword_set(self) -> set[str]:
         """Get set with keywords"""
         return self.__keyword_set
 
@@ -36,7 +36,7 @@ class KeywordChecklist:
         return len(self.__keyword_set)
 
     @cached_property
-    def morpheme_set(self) -> Set[str]:
+    def morpheme_set(self) -> set[str]:
         """Get extended set with keywords.
 
         Return:

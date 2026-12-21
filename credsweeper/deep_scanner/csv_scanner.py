@@ -3,7 +3,7 @@ import io
 import logging
 import re
 from abc import ABC
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Any
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate
@@ -37,7 +37,7 @@ class CsvScanner(AbstractScanner, ABC):
         return False
 
     @classmethod
-    def get_structure(cls, text: str) -> Optional[List[Dict[str, Any]]]:
+    def get_structure(cls, text: str) -> Optional[List[dict[str, Any]]]:
         """Reads a text as CSV standard with guessed dialect"""
         # windows style \r\n
         first_line_end = text.find('\r', 0, MAX_LINE_LENGTH)
