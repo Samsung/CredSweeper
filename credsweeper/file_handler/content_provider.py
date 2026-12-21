@@ -1,7 +1,7 @@
 import logging
 from abc import ABC, abstractmethod
 from functools import cached_property
-from typing import List, Optional, Generator
+from typing import Generator
 
 from typing_extensions import deprecated
 
@@ -82,7 +82,8 @@ class ContentProvider(ABC):
             self,  #
             min_len: int,
             lines: list[str],  #
-            line_nums: list[int] | None = None) -> Generator[AnalysisTarget, None, None]:
+            line_nums: list[int] | None = None,  #
+    ) -> Generator[AnalysisTarget, None, None]:
         """Creates list of targets with multiline concatenation"""
         lines_range = range(len(lines))
         if line_nums is None or len(line_nums) != len(lines):

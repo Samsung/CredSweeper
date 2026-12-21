@@ -5,7 +5,7 @@ import sys
 import time
 from argparse import Namespace
 from pathlib import Path
-from typing import Dict, Tuple, Sequence, Optional, List
+from typing import Dict, Tuple, Sequence
 
 from git import Repo, Commit
 

@@ -1,7 +1,6 @@
 import binascii
 import contextlib
 import struct
-from typing import Optional
 
 from credsweeper.common.constants import ASCII
 from credsweeper.config.config import Config

@@ -1,7 +1,7 @@
 import logging
 import sqlite3
 from abc import ABC
-from typing import List, Optional, Tuple, Any, Generator
+from typing import Tuple, Any, Generator
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner

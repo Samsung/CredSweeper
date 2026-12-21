@@ -1,7 +1,7 @@
 import logging
 import struct
 from abc import ABC
-from typing import List, Optional, Generator, Tuple
+from typing import Generator, Tuple
 
 from credsweeper.common.constants import UTF_8, MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -76,8 +76,7 @@ class CpioScanner(AbstractScanner, ABC):
         return data_start, name, content, data_end
 
     @staticmethod
-    def _read_binary(data: bytes, offset: int, limit: int,
-                     header: struct.Struct) -> Tuple[int, str, bytes | None, int]:
+    def _read_binary(data: bytes, offset: int, limit: int, header: struct.Struct) -> Tuple[int, str, bytes | None, int]:
         (__magic, __dev, __ino, __mode, __uid, __gid, __nlink, __rdev, __mtimehigh, __mtimelow, namesize, filesizehigh,
          filesizelow) = header.unpack_from(data, offset)
 

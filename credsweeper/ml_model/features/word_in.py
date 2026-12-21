@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from typing import List, Any, Set, Union
+from typing import Any, Set, Union
 
 import numpy as np
 

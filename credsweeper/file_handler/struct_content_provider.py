@@ -1,6 +1,6 @@
 import logging
 from functools import cached_property
-from typing import Optional, Any, Generator
+from typing import Any, Generator
 
 from credsweeper.file_handler.analysis_target import AnalysisTarget
 from credsweeper.file_handler.content_provider import ContentProvider

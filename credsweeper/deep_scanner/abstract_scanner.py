@@ -9,7 +9,7 @@ from collections.abc import Sized
 from gzip import GzipFile
 from lzma import LZMAFile
 from types import CodeType, EllipsisType
-from typing import List, Optional, Tuple, Any, Generator, Union
+from typing import Tuple, Any, Generator, Union
 
 from credsweeper.common.constants import RECURSIVE_SCAN_LIMITATION, MIN_DATA_LEN, DEFAULT_ENCODING, UTF_8, \
     MIN_VALUE_LENGTH, FIND_BY_EXT_RULE

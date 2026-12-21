@@ -1,5 +1,4 @@
 from difflib import SequenceMatcher
-from typing import Optional
 
 from credsweeper.common.constants import MIN_VALUE_LENGTH
 from credsweeper.config.config import Config

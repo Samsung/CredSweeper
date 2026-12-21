@@ -1,7 +1,7 @@
 import logging
 import struct
 from abc import ABC
-from typing import List, Optional, Generator, Tuple
+from typing import Generator, Tuple
 
 from credsweeper.common.constants import LATIN_1, UTF_8
 from credsweeper.credentials.candidate import Candidate

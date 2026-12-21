@@ -1,5 +1,4 @@
 import contextlib
-from typing import Optional
 
 import bech32
 

@@ -1,7 +1,6 @@
 import io
 import logging
 from abc import ABC
-from typing import List, Optional
 from zipfile import BadZipFile
 
 from credsweeper.credentials.candidate import Candidate

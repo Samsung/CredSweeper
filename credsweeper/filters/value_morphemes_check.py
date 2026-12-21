@@ -1,5 +1,3 @@
-from typing import Optional
-
 from credsweeper.common import static_keyword_checklist
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.config.config import Config

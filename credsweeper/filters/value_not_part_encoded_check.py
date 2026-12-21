@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from credsweeper.common import static_keyword_checklist
 from credsweeper.config.config import Config

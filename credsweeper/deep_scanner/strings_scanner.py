@@ -1,6 +1,6 @@
 import logging
 from abc import ABC
-from typing import List, Optional, Tuple
+from typing import Tuple
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate

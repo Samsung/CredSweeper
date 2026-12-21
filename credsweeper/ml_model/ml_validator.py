@@ -2,7 +2,7 @@ import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import List, Tuple, Union, Optional, Dict, Callable
+from typing import Tuple, Union, Dict, Callable
 
 import numpy as np
 from onnxruntime import InferenceSession, SessionOptions

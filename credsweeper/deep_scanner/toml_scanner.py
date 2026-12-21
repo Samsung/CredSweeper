@@ -1,7 +1,6 @@
 import logging
 import tomllib
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate

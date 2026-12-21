@@ -11,7 +11,7 @@ import warnings
 from logging.handlers import QueueHandler
 from multiprocessing.context import SpawnContext
 from pathlib import Path
-from typing import Any, List, Optional, Union, Dict, Sequence, Tuple, Callable
+from typing import Any, Union, Dict, Sequence, Tuple, Callable
 
 import pandas as pd
 from colorama import Style

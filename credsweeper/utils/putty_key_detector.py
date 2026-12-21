@@ -1,6 +1,5 @@
 import logging
 import re
-from typing import List
 
 from credsweeper.common.constants import PPK_BEGIN_PATTERN
 from credsweeper.credentials.line_data import LineData

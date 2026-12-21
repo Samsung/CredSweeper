@@ -1,5 +1,5 @@
 import math
-from typing import Dict, List, Set
+from typing import Dict, Set
 
 import numpy as np
 

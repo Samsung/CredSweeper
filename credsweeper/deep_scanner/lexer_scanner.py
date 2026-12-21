@@ -1,6 +1,6 @@
 import logging
 from abc import ABC
-from typing import List, Optional, Tuple, cast
+from typing import Tuple, cast
 
 from pygments.lexer import Lexer
 from pygments.lexers import guess_lexer_for_filename

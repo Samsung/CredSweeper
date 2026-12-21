@@ -1,7 +1,6 @@
 import base64
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import Severity, Confidence
 from credsweeper.credentials.candidate import Candidate

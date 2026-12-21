@@ -1,5 +1,5 @@
 import logging
-from typing import List, Any, Tuple, Sequence
+from typing import Any, Tuple, Sequence
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.config.config import Config

@@ -2,7 +2,6 @@ import io
 import logging
 import plistlib
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner

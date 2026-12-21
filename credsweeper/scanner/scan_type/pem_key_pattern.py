@@ -1,5 +1,4 @@
 import logging
-from typing import List
 
 from credsweeper.common.constants import RuleType, PEM_BEGIN_PATTERN, PPK_BEGIN_PATTERN
 from credsweeper.config.config import Config

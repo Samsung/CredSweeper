@@ -1,7 +1,6 @@
 import logging
 import re
 from abc import ABC, abstractmethod
-from typing import List
 
 from credsweeper.common.constants import RuleType, MIN_DATA_LEN
 from credsweeper.config.config import Config

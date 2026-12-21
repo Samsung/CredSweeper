@@ -2,7 +2,7 @@ import logging
 import struct
 from abc import ABC
 from enum import IntEnum
-from typing import Iterator, List, Optional, Tuple
+from typing import Iterator, Tuple
 
 from credsweeper.common.constants import MIN_DATA_LEN, UTF_16_LE
 from credsweeper.credentials.candidate import Candidate

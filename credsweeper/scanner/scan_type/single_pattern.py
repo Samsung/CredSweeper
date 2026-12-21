@@ -1,5 +1,3 @@
-from typing import List
-
 from credsweeper.common.constants import RuleType
 from credsweeper.config.config import Config
 from credsweeper.credentials.candidate import Candidate

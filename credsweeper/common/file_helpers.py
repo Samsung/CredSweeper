@@ -2,7 +2,7 @@ import io
 import logging
 import os
 from pathlib import Path
-from typing import List, Union, Tuple
+from typing import Union, Tuple
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.config.config import Config

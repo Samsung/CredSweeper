@@ -1,5 +1,4 @@
 from abc import ABC
-from typing import List
 
 from credsweeper.common.constants import GroupType
 from credsweeper.config.config import Config

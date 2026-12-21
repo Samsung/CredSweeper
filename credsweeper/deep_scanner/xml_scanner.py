@@ -1,7 +1,7 @@
 import logging
 import re
 from abc import ABC
-from typing import List, Optional, Tuple
+from typing import Tuple
 
 from lxml import etree
 

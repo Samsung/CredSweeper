@@ -1,5 +1,4 @@
 import contextlib
-from typing import Optional
 
 from credsweeper.common.constants import DEFAULT_PATTERN_LEN, UTF_8
 from credsweeper.config.config import Config

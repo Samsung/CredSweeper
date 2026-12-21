@@ -3,7 +3,7 @@ import hashlib
 import re
 import string
 from functools import cached_property
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, Tuple
 
 from colorama import Fore, Style
 

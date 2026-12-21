@@ -4,7 +4,6 @@ import logging
 import warnings
 from abc import ABC
 from json import JSONDecodeError
-from typing import List, Optional
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate

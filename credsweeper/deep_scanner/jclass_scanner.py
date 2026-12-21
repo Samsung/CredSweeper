@@ -2,7 +2,6 @@ import io
 import logging
 import struct
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import UTF_8
 from credsweeper.credentials.candidate import Candidate

@@ -1,7 +1,7 @@
 import contextlib
 import logging
 from argparse import BooleanOptionalAction, Namespace, ArgumentParser, ArgumentTypeError
-from typing import Any, Union, List
+from typing import Any, Union
 
 from credsweeper import __version__, Confidence
 from credsweeper.common.constants import ML_HUNK, ThresholdPreset, Severity, RuleType

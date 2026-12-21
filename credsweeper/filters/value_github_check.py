@@ -1,6 +1,5 @@
 import binascii
 import contextlib
-from typing import Optional
 
 import base62
 

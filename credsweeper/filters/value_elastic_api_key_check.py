@@ -1,5 +1,4 @@
 import contextlib
-from typing import Optional
 
 from credsweeper.common.constants import Chars
 from credsweeper.config.config import Config

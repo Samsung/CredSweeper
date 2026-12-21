@@ -1,7 +1,6 @@
 import io
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from pdfminer.high_level import extract_pages
 from pdfminer.layout import LAParams, LTText, LTItem

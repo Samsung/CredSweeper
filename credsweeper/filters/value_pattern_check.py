@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from credsweeper.common.constants import DEFAULT_PATTERN_LEN, MAX_LINE_LENGTH, MIN_DATA_LEN
 from credsweeper.config.config import Config

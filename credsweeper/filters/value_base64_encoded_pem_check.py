@@ -1,5 +1,4 @@
 import logging
-from typing import Optional
 
 from credsweeper.common.constants import ASCII, PEM_BEGIN_PATTERN, MAX_LINE_LENGTH, PEM_END_PATTERN
 from credsweeper.config.config import Config

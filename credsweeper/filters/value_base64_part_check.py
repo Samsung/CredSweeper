@@ -2,7 +2,6 @@ import contextlib
 import re
 import statistics
 from itertools import takewhile
-from typing import Optional
 
 from credsweeper.common.constants import Chars
 from credsweeper.config.config import Config

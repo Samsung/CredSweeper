@@ -1,6 +1,6 @@
 import logging
 from functools import cached_property
-from typing import List, Optional, Generator
+from typing import Generator
 
 from typing_extensions import deprecated
 

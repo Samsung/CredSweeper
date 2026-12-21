@@ -1,4 +1,4 @@
-from typing import Optional, Tuple, List
+from typing import Tuple
 
 from credsweeper.common import static_keyword_checklist
 from credsweeper.config.config import Config

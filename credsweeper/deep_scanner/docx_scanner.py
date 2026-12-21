@@ -1,7 +1,6 @@
 import io
 import logging
 from abc import ABC
-from typing import List, Optional
 
 import docx
 from docx.document import Document

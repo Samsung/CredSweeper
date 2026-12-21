@@ -1,7 +1,7 @@
 import io
 import logging
 from abc import ABC
-from typing import List, Optional, Generator, Tuple
+from typing import Generator, Tuple
 from zipfile import ZipFile, BadZipFile
 
 from credsweeper.common.file_helpers import should_exclude_file

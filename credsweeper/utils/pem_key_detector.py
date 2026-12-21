@@ -2,7 +2,6 @@ import contextlib
 import logging
 import re
 import string
-from typing import List
 
 from credsweeper.common.constants import PEM_BEGIN_PATTERN, PEM_END_PATTERN, Chars, MAX_LINE_LENGTH
 from credsweeper.config.config import Config

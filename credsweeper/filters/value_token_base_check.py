@@ -1,6 +1,5 @@
 import contextlib
 from abc import abstractmethod
-from typing import Optional
 from typing import Tuple
 
 from credsweeper.config.config import Config

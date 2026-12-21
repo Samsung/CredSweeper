@@ -1,7 +1,6 @@
 import io
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from pptx import Presentation
 

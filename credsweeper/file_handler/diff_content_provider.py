@@ -1,7 +1,7 @@
 import logging
 from dataclasses import dataclass
 from functools import cached_property
-from typing import List, Tuple, Generator, TypedDict, Optional, Union, Any, Dict, cast
+from typing import Tuple, Generator, TypedDict, Union, Any, Dict, cast
 
 import whatthepatch
 from typing_extensions import deprecated

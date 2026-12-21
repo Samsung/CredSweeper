@@ -1,5 +1,5 @@
 import logging
-from typing import List, Dict, Tuple
+from typing import Dict, Tuple
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_group_generator import CandidateGroupGenerator, CandidateKey

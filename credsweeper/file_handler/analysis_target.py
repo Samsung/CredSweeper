@@ -1,5 +1,4 @@
 from functools import cached_property
-from typing import List, Optional
 
 from credsweeper.file_handler.descriptor import Descriptor
 

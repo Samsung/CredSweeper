@@ -1,7 +1,7 @@
 import io
 import logging
 from pathlib import Path
-from typing import List, Union, Tuple, Sequence
+from typing import Union, Tuple, Sequence
 
 from credsweeper.common.constants import DiffRowType
 from credsweeper.common.file_helpers import should_skip_by_size

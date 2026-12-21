@@ -1,5 +1,3 @@
-from typing import Optional
-
 from credsweeper.common.constants import MIN_VALUE_LENGTH, MAX_LINE_LENGTH
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData

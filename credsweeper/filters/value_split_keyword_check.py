@@ -1,4 +1,3 @@
-from typing import Optional
 from typing import Union
 
 from credsweeper.common import static_keyword_checklist

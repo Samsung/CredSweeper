@@ -1,6 +1,5 @@
 import binascii
 import contextlib
-from typing import Optional
 
 from credsweeper.common.constants import LATIN_1, ASCII
 from credsweeper.config.config import Config

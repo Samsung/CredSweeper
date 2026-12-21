@@ -1,5 +1,4 @@
 from abc import abstractmethod, ABC
-from typing import Optional
 
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData

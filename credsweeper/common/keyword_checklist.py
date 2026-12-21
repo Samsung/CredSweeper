@@ -1,6 +1,6 @@
 from functools import cached_property
 from pathlib import Path
-from typing import Set, List
+from typing import Set
 
 
 class KeywordChecklist:

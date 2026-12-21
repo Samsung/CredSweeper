@@ -1,6 +1,5 @@
 import logging
 from abc import ABC
-from typing import List, Optional
 
 import lz4.block
 import lz4.frame

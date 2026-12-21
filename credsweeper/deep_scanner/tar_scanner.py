@@ -3,7 +3,6 @@ import io
 import logging
 import tarfile
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.file_helpers import should_exclude_file
 from credsweeper.credentials.candidate import Candidate

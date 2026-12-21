@@ -2,7 +2,7 @@ import contextlib
 import logging
 import re
 from functools import cached_property
-from typing import Dict, List, Optional, Union, Set
+from typing import Dict, Union, Set
 
 from credsweeper import filters
 from credsweeper.common.constants import RuleType, Severity, MAX_LINE_LENGTH, Confidence

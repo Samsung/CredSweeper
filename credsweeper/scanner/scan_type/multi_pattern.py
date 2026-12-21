@@ -1,6 +1,5 @@
 import copy
 import re
-from typing import List
 
 from credsweeper.common.constants import RuleType, MAX_LINE_LENGTH
 from credsweeper.config.config import Config

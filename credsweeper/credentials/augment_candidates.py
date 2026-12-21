@@ -1,5 +1,3 @@
-from typing import List
-
 from credsweeper.credentials.candidate import Candidate
 
 

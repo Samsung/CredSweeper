@@ -1,7 +1,7 @@
 import io
 import logging
 from pathlib import Path
-from typing import List, Optional, Union, Tuple, Sequence
+from typing import Union, Tuple, Sequence
 
 from git import Repo, InvalidGitRepositoryError, NoSuchPathError
 

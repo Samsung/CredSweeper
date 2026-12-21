@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from credsweeper.common.constants import ML_HUNK
 from credsweeper.config.config import Config

@@ -1,7 +1,7 @@
 import logging
 import sys
 from abc import ABC
-from typing import List, Optional, Mapping
+from typing import Mapping
 
 if (3, 14) <= sys.version_info:
     from compression import zstd  # pylint: disable=E0401

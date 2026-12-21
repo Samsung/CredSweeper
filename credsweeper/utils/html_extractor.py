@@ -1,6 +1,6 @@
 import logging
 import warnings
-from typing import List, Optional, Callable, Tuple
+from typing import Callable, Tuple
 
 from bs4 import XMLParsedAsHTMLWarning
 
@@ -216,7 +216,7 @@ class HtmlExtractor:
             depth: int,  #
             recursive_limit_size: int,  #
             keywords_required_substrings_check: Callable[[str], bool],  #
-    ) -> Optional[Tuple[list[str], list[int], int]]:
+    ) -> Tuple[list[str], list[int], int] | None:
         """Tries to read data as HTML
 
         Return:
