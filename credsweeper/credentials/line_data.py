@@ -58,7 +58,7 @@ class LineData:
             file_type: str,  #
             info: str,  #
             pattern: re.Pattern,  #
-            match_obj: Optional[re.Match] = None) -> None:
+            match_obj: re.Match | None = None) -> None:
         self.config = config
         self.line: str = line
         self.line_pos: int = line_pos
@@ -101,7 +101,7 @@ class LineData:
             return True
         return False
 
-    def initialize(self, match_obj: Optional[re.Match] = None) -> None:
+    def initialize(self, match_obj: re.Match | None = None) -> None:
         """Apply regex to the candidate line and set internal fields based on match."""
         if not isinstance(match_obj, re.Match) and isinstance(self.pattern, re.Pattern):
             match_obj = self.pattern.search(self.line, endpos=MAX_LINE_LENGTH)

@@ -229,7 +229,7 @@ class Rule:
         return self.__has_required_substrings
 
     @cached_property
-    def required_regex(self) -> Optional[re.Pattern]:
+    def required_regex(self) -> re.Pattern | None:
         """required_regex getter"""
         return self.__required_regex
 

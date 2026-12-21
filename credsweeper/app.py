@@ -161,8 +161,8 @@ class CredSweeper:
         self.thrifty = thrifty
         self.time_limit = time_limit
         self.log_level = log_level
-        self.__log_queue: Optional[queue.Queue] = None
-        self.__progress_queue: Optional[queue.Queue] = None
+        self.__log_queue: queue.Queue | None = None
+        self.__progress_queue: queue.Queue | None = None
         self.__ml_validator: MlValidator | None = None
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
