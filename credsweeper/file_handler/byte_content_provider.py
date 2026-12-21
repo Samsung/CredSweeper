@@ -22,9 +22,9 @@ class ByteContentProvider(ContentProvider):
     def __init__(
             self,  #
             content: bytes,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             content: The bytes are transformed to an array of lines with split by new line character.
@@ -35,7 +35,7 @@ class ByteContentProvider(ContentProvider):
         self.__lines: Optional[List[str]] = None
 
     @cached_property
-    def data(self) -> Optional[bytes]:
+    def data(self) -> bytes | None:
         """data RO getter for ByteContentProvider"""
         return self.__data
 

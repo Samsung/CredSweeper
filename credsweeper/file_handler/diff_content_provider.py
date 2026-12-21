@@ -16,8 +16,8 @@ logger = logging.getLogger(__name__)
 DiffDict = TypedDict(
     "DiffDict",
     {
-        "old": Optional[int],  #
-        "new": Optional[int],  #
+        "old": int | None,  #
+        "new": int | None,  #
         "line": Union[str, bytes],  # bytes are possibly since whatthepatch v1.0.4
         "hunk": Any  # not used
     })
@@ -150,8 +150,8 @@ class DiffContentProvider(ContentProvider):
 
     @staticmethod
     def preprocess_diff_rows(
-            added_line_number: Optional[int],  #
-            deleted_line_number: Optional[int],  #
+            added_line_number: int | None,  #
+            deleted_line_number: int | None,  #
             line: str) -> List[DiffRowData]:
         """Auxiliary function to extend diff changes.
 

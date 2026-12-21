@@ -24,16 +24,16 @@ class TextContentProvider(ContentProvider):
 
     def __init__(self,
                  file_path: Union[str, Path, Tuple[Union[str, Path], io.BytesIO]],
-                 file_type: Optional[str] = None,
-                 info: Optional[str] = None) -> None:
+                 file_type: str | None = None,
+                 info: str | None = None) -> None:
         _path = str(file_path[0]) if isinstance(file_path, tuple) else str(file_path)
         self.__io = file_path[1] if isinstance(file_path, tuple) else None
-        self.__data: Optional[bytes] = None
+        self.__data: bytes | None = None
         self.__lines: Optional[List[str]] = None
         super().__init__(file_path=_path, file_type=file_type, info=info)
 
     @cached_property
-    def data(self) -> Optional[bytes]:
+    def data(self) -> bytes | None:
         """data RO getter for TextContentProvider"""
         if self.__data is None:
             if isinstance(self.__io, io.BytesIO) and self.__io:

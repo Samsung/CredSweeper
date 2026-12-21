@@ -336,7 +336,7 @@ class AbstractScanner(ABC):
     def scan(self,
              content_provider: ContentProvider,
              depth: int,
-             recursive_limit_size: Optional[int] = None) -> List[Candidate]:
+             recursive_limit_size: int | None = None) -> List[Candidate]:
         """Initial scan method to launch recursive scan. Skips ByteScanner to prevent extra scan
 
             Args:
@@ -347,7 +347,7 @@ class AbstractScanner(ABC):
         if not isinstance(recursive_limit_size, int):
             recursive_limit_size = RECURSIVE_SCAN_LIMITATION
         candidates: List[Candidate] = []
-        data: Optional[bytes] = None
+        data: bytes | None = None
         if isinstance(content_provider, (TextContentProvider, ByteContentProvider)):
             # Feature to scan files which might be containers
             data = content_provider.data

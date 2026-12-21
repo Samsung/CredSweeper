@@ -198,7 +198,7 @@ class Util:
         return []
 
     @staticmethod
-    def decode_text(content: Optional[bytes], encodings: Optional[List[str]] = None) -> Optional[str]:
+    def decode_text(content: bytes | None, encodings: Optional[List[str]] = None) -> str | None:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"
@@ -253,7 +253,7 @@ class Util:
         return text.replace("\r\n", '\n').replace('\r', '\n').split('\n')
 
     @staticmethod
-    def decode_bytes(content: Optional[bytes], encodings: Optional[List[str]] = None) -> List[str]:
+    def decode_bytes(content: bytes | None, encodings: Optional[List[str]] = None) -> List[str]:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"
@@ -305,7 +305,7 @@ class Util:
         return -1
 
     @staticmethod
-    def read_data(path: Union[str, Path]) -> Optional[bytes]:
+    def read_data(path: Union[str, Path]) -> bytes | None:
         """Read the file bytes as is.
 
         Try to read the data of the file.
@@ -432,7 +432,7 @@ class Util:
         return decoded
 
     @staticmethod
-    def load_pk(data: bytes, password: Optional[bytes] = None) -> Optional[PrivateKeyTypes]:
+    def load_pk(data: bytes, password: bytes | None = None) -> PrivateKeyTypes | None:
         """Try to load private key from PKCS1, PKCS8 and PKCS12 formats"""
         with contextlib.suppress(Exception):
             # PKCS1, PKCS8 probes

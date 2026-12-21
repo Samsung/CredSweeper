@@ -16,7 +16,7 @@ class ValueJsonWebKeyCheck(Filter):
     https://datatracker.ietf.org/doc/html/rfc7518
     """
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         pass
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

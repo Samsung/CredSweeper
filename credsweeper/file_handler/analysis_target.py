@@ -13,8 +13,8 @@ class AnalysisTarget:
         lines: List[str],
         line_nums: List[int],
         descriptor: Descriptor,
-        line: Optional[str] = None,
-        offset: Optional[int] = None,
+        line: str | None = None,
+        offset: int | None = None,
     ):
         self.__line_pos = line_pos
         self.__lines = lines
@@ -24,7 +24,7 @@ class AnalysisTarget:
         self.__offset = offset
 
     @cached_property
-    def offset(self) -> Optional[int]:
+    def offset(self) -> int | None:
         """cached value"""
         # when the offset is not None - it means that original line was split into chunks
         return self.__offset
@@ -89,17 +89,17 @@ class AnalysisTarget:
         return self.__line_nums
 
     @cached_property
-    def file_path(self) -> Optional[str]:
+    def file_path(self) -> str | None:
         """cached value"""
         return self.__descriptor.path
 
     @cached_property
-    def file_type(self) -> Optional[str]:
+    def file_type(self) -> str | None:
         """cached value"""
         return self.__descriptor.extension
 
     @cached_property
-    def info(self) -> Optional[str]:
+    def info(self) -> str | None:
         """cached value"""
         return self.__descriptor.info
 

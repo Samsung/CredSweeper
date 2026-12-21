@@ -14,9 +14,9 @@ class StructContentProvider(ContentProvider):
     def __init__(
             self,  #
             struct: Any,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             struct: Various structure (string, dictionary, list)

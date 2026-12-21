@@ -25,7 +25,7 @@ class ValuePatternCheck(Filter):
 
     MAX_PATTERN_LENGTH = int(MAX_LINE_LENGTH).bit_length()
 
-    def __init__(self, config: Optional[Config] = None, pattern_len: Optional[int] = None):
+    def __init__(self, config: Config | None = None, pattern_len: int | None = None):
         """Create ValuePatternCheck with a specific pattern_len to check.
 
         Args:

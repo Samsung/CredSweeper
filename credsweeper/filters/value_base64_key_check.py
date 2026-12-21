@@ -13,7 +13,7 @@ class ValueBase64KeyCheck(Filter):
 
     EXTRA_TRANS_TABLE = str.maketrans('', '', "\",'\\")
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         self.config = config
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

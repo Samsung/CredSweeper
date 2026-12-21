@@ -19,9 +19,9 @@ class ContentProvider(ABC):
 
     def __init__(
             self,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             file_path: optional string. Might be specified if you know the file name where data were taken from.
@@ -69,7 +69,7 @@ class ContentProvider(ABC):
 
     @cached_property
     @abstractmethod
-    def data(self) -> Optional[bytes]:
+    def data(self) -> bytes | None:
         """abstract data getter"""
         raise NotImplementedError(__name__)
 

@@ -33,7 +33,7 @@ class EncoderScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def decode(text: str) -> Optional[bytes]:
+    def decode(text: str) -> bytes | None:
         """Decodes base64 text with cleaning whitespaces. Returns None when the decoding fails"""
         with contextlib.suppress(Exception):
             return Util.decode_base64(text=Util.PEM_CLEANING_PATTERN.sub(r'', text).replace('\\', ''),

@@ -10,7 +10,7 @@ class Filter(ABC):
     """Base class for all filters that operates on 'line_data' objects."""
 
     @abstractmethod
-    def __init__(self, config: Optional[Config], *args):
+    def __init__(self, config: Config | None, *args):
         """Config is optional for a filter"""
         raise NotImplementedError()
 

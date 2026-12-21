@@ -163,7 +163,7 @@ class CredSweeper:
         self.log_level = log_level
         self.__log_queue: Optional[queue.Queue] = None
         self.__progress_queue: Optional[queue.Queue] = None
-        self.__ml_validator: Optional[MlValidator] = None
+        self.__ml_validator: MlValidator | None = None
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -505,7 +505,7 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def export_results(self, change_type: Optional[DiffRowType] = None) -> None:
+    def export_results(self, change_type: DiffRowType | None = None) -> None:
         """
         Save credential candidates to json file or print them to a console.
 

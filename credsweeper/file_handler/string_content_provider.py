@@ -15,9 +15,9 @@ class StringContentProvider(ContentProvider):
             self,  #
             lines: List[str],  #
             line_numbers: Optional[List[int]] = None,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             lines: text lines to be processed

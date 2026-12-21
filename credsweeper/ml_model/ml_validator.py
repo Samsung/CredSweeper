@@ -34,8 +34,8 @@ class MlValidator:
             threshold: Union[float, ThresholdPreset],  #
             ml_config: Union[None, str, Path] = None,  #
             ml_model: Union[None, str, Path] = None,  #
-            ml_providers: Optional[str] = None,  #
-            ml_threads_limit: Optional[int] = None,  #
+            ml_providers: str | None = None,  #
+            ml_threads_limit: int | None = None,  #
     ) -> None:
         """Init
 
@@ -47,7 +47,7 @@ class MlValidator:
             ml_threads_limit: throttling prevention limits
         """
         self.__ml_threads_limit = ml_threads_limit
-        self.__session: Optional[InferenceSession] = None
+        self.__session: InferenceSession | None = None
 
         if ml_config:
             ml_config_path = Path(ml_config)

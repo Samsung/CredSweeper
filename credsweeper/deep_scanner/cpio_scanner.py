@@ -25,7 +25,7 @@ class CpioScanner(AbstractScanner, ABC):
     ASCII_HEADER = struct.Struct("6s8s8s8s8s8s8s8s8s8s8s8s8s8s")
 
     @staticmethod
-    def _read_ascii(data: bytes, offset: int, limit: int) -> Tuple[int, str, Optional[bytes], int]:
+    def _read_ascii(data: bytes, offset: int, limit: int) -> Tuple[int, str, bytes | None, int]:
         (__magic, __ino, __mode, __uid, __gid, __nlink, __mtime, _filesize, __devmajor, __devminor, __rdevmajor,
          __rdevminor, _namesize, __check) = CpioScanner.ASCII_HEADER.unpack_from(data, offset)
 
@@ -52,7 +52,7 @@ class CpioScanner(AbstractScanner, ABC):
     ODC_HEADER = struct.Struct("=6s6s6s6s6s6s6s6s11s6s11s")
 
     @staticmethod
-    def _read_odc(data: bytes, offset: int, limit: int) -> Tuple[int, str, Optional[bytes], int]:
+    def _read_odc(data: bytes, offset: int, limit: int) -> Tuple[int, str, bytes | None, int]:
         (__magic, __dev, __ino, __mode, __uid, __gid, __nlink, __rdev, __mtime, _namesize,
          _filesize) = CpioScanner.ODC_HEADER.unpack_from(data, offset)
 
@@ -77,7 +77,7 @@ class CpioScanner(AbstractScanner, ABC):
 
     @staticmethod
     def _read_binary(data: bytes, offset: int, limit: int,
-                     header: struct.Struct) -> Tuple[int, str, Optional[bytes], int]:
+                     header: struct.Struct) -> Tuple[int, str, bytes | None, int]:
         (__magic, __dev, __ino, __mode, __uid, __gid, __nlink, __rdev, __mtimehigh, __mtimelow, namesize, filesizehigh,
          filesizelow) = header.unpack_from(data, offset)
 
@@ -103,13 +103,13 @@ class CpioScanner(AbstractScanner, ABC):
     BIN_LE_HEADER = struct.Struct("<2sHHHHHHHHHHHH")
 
     @staticmethod
-    def _read_binary_le(data: bytes, offset: int, limit: int) -> Tuple[int, str, Optional[bytes], int]:
+    def _read_binary_le(data: bytes, offset: int, limit: int) -> Tuple[int, str, bytes | None, int]:
         return CpioScanner._read_binary(data, offset, limit, CpioScanner.BIN_LE_HEADER)
 
     BIN_BE_HEADER = struct.Struct(">2sHHHHHHHHHHHH")
 
     @staticmethod
-    def _read_binary_be(data: bytes, offset: int, limit: int) -> Tuple[int, str, Optional[bytes], int]:
+    def _read_binary_be(data: bytes, offset: int, limit: int) -> Tuple[int, str, bytes | None, int]:
         return CpioScanner._read_binary(data, offset, limit, CpioScanner.BIN_BE_HEADER)
 
     @staticmethod

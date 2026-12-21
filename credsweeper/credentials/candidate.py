@@ -30,7 +30,7 @@ class Candidate:
                  patterns: List[re.Pattern],
                  rule_name: str,
                  severity: Severity,
-                 config: Optional[Config] = None,
+                 config: Config | None = None,
                  use_ml: bool = False,
                  confidence: Confidence = Confidence.MODERATE) -> None:
         self.line_data_list = line_data_list
@@ -42,7 +42,7 @@ class Candidate:
         self.confidence = confidence
         # None - ML is not applicable or not processed yet; float - the ml decision above ml_threshold
         # Note: -1.0 is possible too for some activation functions in ml model, so let avoid negative values
-        self.ml_probability: Optional[float] = None
+        self.ml_probability: float | None = None
 
     def compare(self, other: 'Candidate') -> bool:
         """Comparison method - checks only result of final cred"""

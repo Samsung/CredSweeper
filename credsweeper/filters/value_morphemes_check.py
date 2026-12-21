@@ -15,7 +15,7 @@ class ValueMorphemesCheck(Filter):
     # one morpheme is very likely to be random generated even for 3 symbols
     MAX_MORPHEMES_LIMIT = max(1, THRESHOLDS_X3 - 4)
 
-    def __init__(self, config: Optional[Config] = None, threshold: Optional[int] = None) -> None:
+    def __init__(self, config: Config | None = None, threshold: int | None = None) -> None:
         # threshold - minimum morphemes number in a value
         if threshold is None:
             # use dynamic thresholds

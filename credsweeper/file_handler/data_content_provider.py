@@ -18,9 +18,9 @@ class DataContentProvider(ContentProvider):
     def __init__(
             self,  #
             data: bytes,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             data: byte sequence to be stored for deep analysis
@@ -28,11 +28,11 @@ class DataContentProvider(ContentProvider):
         """
         super().__init__(file_path=file_path, file_type=file_type, info=info)
         self.__data = data
-        self.__text: Optional[str] = None
+        self.__text: str | None = None
         self.__lines: Optional[List[str]] = None
 
     @cached_property
-    def data(self) -> Optional[bytes]:
+    def data(self) -> bytes | None:
         """data RO getter for DataContentProvider and the property is used in deep scan"""
         return self.__data
 

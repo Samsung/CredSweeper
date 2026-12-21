@@ -19,7 +19,7 @@ class FilesProvider(AbstractProvider):
 
     def __init__(self,
                  paths: Sequence[Union[str, Path, io.BytesIO, Tuple[Union[str, Path], io.BytesIO]]],
-                 skip_ignored: Optional[bool] = None) -> None:
+                 skip_ignored: bool | None = None) -> None:
         """Initialize Files Text Provider for files from 'paths'.
 
         Args:

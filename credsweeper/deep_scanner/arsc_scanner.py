@@ -105,7 +105,7 @@ class ArscScanner(AbstractScanner, ABC):
         Binary-only chunks (TABLE_TYPE, TABLE_TYPE_SPEC) are skipped.
         """
 
-        def walk(start: int, end: int, pkg: Optional[dict] = None) -> Iterator[Tuple[int, int, str, bytes]]:
+        def walk(start: int, end: int, pkg: dict | None = None) -> Iterator[Tuple[int, int, str, bytes]]:
             pos = start
             while pos < end:
                 if pos + ArscScanner.CHUNK_HEADER.size > end:
