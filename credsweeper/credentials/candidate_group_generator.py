@@ -1,4 +1,4 @@
-from typing import Dict, Tuple
+from typing import Dict
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_key import CandidateKey
@@ -32,6 +32,6 @@ class CandidateGroupGenerator:
     def __len__(self) -> int:
         return len(self.grouped_candidates)
 
-    def items(self) -> list[Tuple[CandidateKey, list[Candidate]]]:
+    def items(self) -> list[tuple[CandidateKey, list[Candidate]]]:
         """getter"""
         return list(self.grouped_candidates.items())

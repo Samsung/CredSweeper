@@ -9,7 +9,7 @@ from collections.abc import Sized
 from gzip import GzipFile
 from lzma import LZMAFile
 from types import CodeType, EllipsisType
-from typing import Tuple, Any, Generator, Union
+from typing import Any, Generator, Union
 
 from credsweeper.common.constants import RECURSIVE_SCAN_LIMITATION, MIN_DATA_LEN, DEFAULT_ENCODING, UTF_8, \
     MIN_VALUE_LENGTH, FIND_BY_EXT_RULE
@@ -66,7 +66,7 @@ class AbstractScanner(ABC):
 
     @staticmethod
     @abstractmethod
-    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> Tuple[list[Any], list[Any]]:
+    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> tuple[list[Any], list[Any]]:
         """Returns possibly scan methods for the data depends on content and fallback scanners"""
         raise NotImplementedError(__name__)
 
@@ -120,7 +120,7 @@ class AbstractScanner(ABC):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def key_value_combination(structure: dict) -> Generator[Tuple[Any, Any], None, None]:
+    def key_value_combination(structure: dict) -> Generator[tuple[Any, Any], None, None]:
         """Combine items by `key` and `value` from a dictionary for augmentation
         {..., "key": "api_key", "value": "XXXXXXX", ...} -> ("api_key", "XXXXXXX")
 
@@ -162,7 +162,7 @@ class AbstractScanner(ABC):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def structure_processing(structure: Any, parent_key: str = '') -> Generator[Tuple[Any, Any], None, None]:
+    def structure_processing(structure: Any, parent_key: str = '') -> Generator[tuple[Any, Any], None, None]:
         """Yields pair `key, value` from given structure if applicable"""
         if isinstance(structure, dict):
             # transform dictionary to list

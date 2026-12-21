@@ -11,7 +11,7 @@ import warnings
 from logging.handlers import QueueHandler
 from multiprocessing.context import SpawnContext
 from pathlib import Path
-from typing import Any, Union, Dict, Sequence, Tuple, Callable
+from typing import Any, Union, Dict, Sequence, Callable
 
 import pandas as pd
 from colorama import Style
@@ -474,7 +474,7 @@ class CredSweeper:
             logger.debug("Grouping %s candidates", len(self.credential_manager.candidates))
             new_cred_list: list[Candidate] = []
             cred_groups = self.credential_manager.group_credentials()
-            ml_cred_groups: list[Tuple[CandidateKey, list[Candidate]]] = []
+            ml_cred_groups: list[tuple[CandidateKey, list[Candidate]]] = []
             for group_key, group_candidates in cred_groups.items():
                 # Analyze with ML if any candidate in group require ML
                 for candidate in group_candidates:

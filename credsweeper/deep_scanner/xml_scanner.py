@@ -1,7 +1,6 @@
 import logging
 import re
 from abc import ABC
-from typing import Tuple
 
 from lxml import etree
 
@@ -54,7 +53,7 @@ class XmlScanner(AbstractScanner, ABC):
                     structure.append(text)
         return structure
 
-    def represent_xml_as_text(self, lines: list[str]) -> Tuple[list[str], list[int]]:
+    def represent_xml_as_text(self, lines: list[str]) -> tuple[list[str], list[int]]:
         """Parse XML to structure with possible tag combination"""
         structure: list[str] = []
         line_numbers: list[int] = []

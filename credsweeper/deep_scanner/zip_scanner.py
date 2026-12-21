@@ -1,7 +1,7 @@
 import io
 import logging
 from abc import ABC
-from typing import Generator, Tuple
+from typing import Generator
 from zipfile import ZipFile, BadZipFile
 
 from credsweeper.common.file_helpers import should_exclude_file
@@ -60,7 +60,7 @@ class ZipScanner(AbstractScanner, ABC):
             stream: io.BytesIO,  #
             limit: int = -1,  #
             config: Config | None = None,  #
-    ) -> Generator[Tuple[str, bytes], None, None]:
+    ) -> Generator[tuple[str, bytes], None, None]:
         """Extracts valuable data from ZIP archive with limit check and config defined filter"""
         with ZipFile(stream) as zf:
             for zfl in zf.infolist():

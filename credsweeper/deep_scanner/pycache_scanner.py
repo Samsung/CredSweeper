@@ -1,7 +1,7 @@
 import logging
 import struct
 from abc import ABC
-from typing import Generator, Tuple
+from typing import Generator
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -30,7 +30,7 @@ class PycacheScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def walk_pycache(data: bytes, limit: int) -> Generator[Tuple[int, bytes], None, None]:
+    def walk_pycache(data: bytes, limit: int) -> Generator[tuple[int, bytes], None, None]:
         """Yields (offset, bytes) from python cache file"""
         # skip header
         offset = 16

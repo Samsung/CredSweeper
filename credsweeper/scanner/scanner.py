@@ -1,7 +1,7 @@
 import logging
 import re
 from pathlib import Path
-from typing import Type, Tuple, Dict, Generator
+from typing import Type, Dict, Generator
 
 from credsweeper.common.constants import RuleType, MIN_VARIABLE_LENGTH, MIN_SEPARATOR_LENGTH, MIN_VALUE_LENGTH, \
     MAX_LINE_LENGTH, PEM_BEGIN_PATTERN, PPK_BEGIN_PATTERN
@@ -28,11 +28,11 @@ class Scanner:
         min_pattern_len: minimal length specified in all pattern rules
         min_keyword_len: minimal possible length for a string to be matched by any keyword rule
         min_len: Smallest between min_pattern_len and min_keyword_len
-        TargetGroup: Type for list[Tuple[AnalysisTarget, str, int]]
+        TargetGroup: Type for list[tuple[AnalysisTarget, str, int]]
 
     """
 
-    TargetGroup = list[Tuple[AnalysisTarget, str, int]]
+    TargetGroup = list[tuple[AnalysisTarget, str, int]]
 
     def __init__(self, config: Config, rules_path: Path) -> None:
         self.config = config
@@ -41,7 +41,7 @@ class Scanner:
         self.min_pattern_len = MAX_LINE_LENGTH
         self.min_pem_key_len = MAX_LINE_LENGTH
         self.min_multi_len = MAX_LINE_LENGTH
-        self.rules_scanners: list[Tuple[Rule, Type[ScanType]]] = []
+        self.rules_scanners: list[tuple[Rule, Type[ScanType]]] = []
         self._set_rules_scanners(rules_path)
         self.min_len = min(self.min_pattern_len, self.min_keyword_len, self.min_pem_key_len, self.min_multi_len,
                            MIN_VARIABLE_LENGTH + MIN_SEPARATOR_LENGTH + MIN_VALUE_LENGTH)
@@ -107,7 +107,7 @@ class Scanner:
             matched_pattern: bool,  #
             matched_keyword: bool,  #
             matched_pem_key: bool,  #
-            matched_multi: bool) -> Generator[Tuple[Rule, Type[ScanType]], None, None]:
+            matched_multi: bool) -> Generator[tuple[Rule, Type[ScanType]], None, None]:
         """returns generator for rules and according scanner"""
         for rule, scanner in self.rules_scanners:
             if line_len >= rule.min_line_len \

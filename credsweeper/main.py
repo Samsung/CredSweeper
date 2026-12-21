@@ -5,7 +5,7 @@ import sys
 import time
 from argparse import Namespace
 from pathlib import Path
-from typing import Dict, Tuple, Sequence
+from typing import Dict, Sequence
 
 from git import Repo, Commit
 
@@ -135,7 +135,7 @@ def get_commit_providers(commit: Commit, repo: Repo, config: Config) -> Sequence
     return list(result.values())
 
 
-def drill(args: Namespace) -> Tuple[int, int]:
+def drill(args: Namespace) -> tuple[int, int]:
     """Scan repository for branches and commits
 
     Args:

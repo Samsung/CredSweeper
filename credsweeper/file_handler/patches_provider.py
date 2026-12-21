@@ -1,7 +1,7 @@
 import io
 import logging
 from pathlib import Path
-from typing import Union, Tuple, Sequence
+from typing import Union, Sequence
 
 from credsweeper.common.constants import DiffRowType
 from credsweeper.common.file_helpers import should_skip_by_size
@@ -18,7 +18,7 @@ class PatchesProvider(AbstractProvider):
     """Provide data from a list of `.patch` files.
     """
 
-    def __init__(self, paths: Sequence[Union[str, Path, io.BytesIO, Tuple[Union[str, Path], io.BytesIO]]],
+    def __init__(self, paths: Sequence[Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]]],
                  change_type: DiffRowType) -> None:
         """Initialize Files Patch Provider for patch files from 'paths'.
 

@@ -9,7 +9,7 @@ import re
 import string
 import warnings
 from pathlib import Path
-from typing import Any, Dict, Tuple, Union
+from typing import Any, Dict, Union
 
 import numpy as np
 import yaml
@@ -328,7 +328,7 @@ class Util:
         return None
 
     @staticmethod
-    def get_xml_from_lines(xml_lines: list[str]) -> Tuple[list[str], list[int]]:
+    def get_xml_from_lines(xml_lines: list[str]) -> tuple[list[str], list[int]]:
         """Parse xml data from list of string and return List of str.
 
         Args:
@@ -466,7 +466,7 @@ class Util:
         return False
 
     @staticmethod
-    def get_chunks(line_len: int) -> list[Tuple[int, int]]:
+    def get_chunks(line_len: int) -> list[tuple[int, int]]:
         """Returns chunks positions for given line length"""
         # line length is over MAX_LINE_LENGTH already
         chunks = [(0, CHUNK_SIZE)]
@@ -529,7 +529,7 @@ class Util:
         return name
 
     @staticmethod
-    def read_varuint(data: bytes | bytearray, offset: int, limit: int) -> Tuple[int, int]:
+    def read_varuint(data: bytes | bytearray, offset: int, limit: int) -> tuple[int, int]:
         """Reads variable length unsigned integer from offset up to limit
 
         Returns: used bytes (-1 when overflow), the value

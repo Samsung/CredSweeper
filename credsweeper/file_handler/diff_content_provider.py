@@ -1,7 +1,7 @@
 import logging
 from dataclasses import dataclass
 from functools import cached_property
-from typing import Tuple, Generator, TypedDict, Union, Any, Dict, cast
+from typing import Generator, TypedDict, Union, Any, Dict, cast
 
 import whatthepatch
 from typing_extensions import deprecated
@@ -76,7 +76,7 @@ class DiffContentProvider(ContentProvider):
             delattr(self, "diff")
 
     @staticmethod
-    def parse_lines_data(change_type: DiffRowType, lines_data: list[DiffRowData]) -> Tuple[list[int], list[str]]:
+    def parse_lines_data(change_type: DiffRowType, lines_data: list[DiffRowData]) -> tuple[list[int], list[str]]:
         """Parse diff lines data.
 
         Return list of line numbers with change type "self.change_type" and list of all lines in file

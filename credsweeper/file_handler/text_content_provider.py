@@ -2,7 +2,7 @@ import io
 import logging
 from functools import cached_property
 from pathlib import Path
-from typing import Union, Tuple, Generator
+from typing import Union, Generator
 
 from typing_extensions import deprecated
 
@@ -23,7 +23,7 @@ class TextContentProvider(ContentProvider):
     """
 
     def __init__(self,
-                 file_path: Union[str, Path, Tuple[Union[str, Path], io.BytesIO]],
+                 file_path: Union[str, Path, tuple[Union[str, Path], io.BytesIO]],
                  file_type: str | None = None,
                  info: str | None = None) -> None:
         _path = str(file_path[0]) if isinstance(file_path, tuple) else str(file_path)

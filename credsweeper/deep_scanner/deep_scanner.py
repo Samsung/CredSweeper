@@ -1,5 +1,5 @@
 import logging
-from typing import Any, Tuple, Sequence
+from typing import Any, Sequence
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.config.config import Config
@@ -149,7 +149,7 @@ class DeepScanner(
         return None
 
     @staticmethod
-    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> Tuple[list[Any], list[Any]]:
+    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> tuple[list[Any], list[Any]]:
         """Returns possibly scan methods for the data depends on content and fallback scanners"""
         deep_scanners: list[Any] = []
         fallback_scanners: list[Any] = []

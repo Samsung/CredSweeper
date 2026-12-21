@@ -2,7 +2,7 @@ import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import Tuple, Union, Dict, Callable
+from typing import Union, Dict, Callable
 
 import numpy as np
 from onnxruntime import InferenceSession, SessionOptions
@@ -211,7 +211,7 @@ class MlValidator:
                 feature_array = feature_array | new_feature
         return feature_array
 
-    def get_group_features(self, candidates: list[Candidate]) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    def get_group_features(self, candidates: list[Candidate]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """
         `np.newaxis` used to add new dimension if front, so input will be treated as a batch
         """
@@ -254,10 +254,10 @@ class MlValidator:
 
     def validate_groups(
         self,
-        group_list: list[Tuple[CandidateKey, list[Candidate]]],
+        group_list: list[tuple[CandidateKey, list[Candidate]]],
         batch_size: int,
         progress_callback: Callable[[str, int, int], None] | None,
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Use ml model on list of candidate groups.
 
         Args:

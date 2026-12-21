@@ -1,7 +1,7 @@
 import logging
 import struct
 from abc import ABC
-from typing import Generator, Tuple
+from typing import Generator
 
 import brotli
 
@@ -24,7 +24,7 @@ class GritScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def walk_pak(data: bytes, limit: int) -> Generator[Tuple[int, int, bytes], None, None]:
+    def walk_pak(data: bytes, limit: int) -> Generator[tuple[int, int, bytes], None, None]:
         """Processes sequence of PAK archive and yields offset, resource id and data"""
         version = struct.unpack_from("<I", data, offset=0)[0]
         if 4 == version:

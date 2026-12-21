@@ -1,7 +1,7 @@
 import logging
 import struct
 from abc import ABC
-from typing import Generator, Tuple
+from typing import Generator
 
 from credsweeper.common.constants import LATIN_1, UTF_8
 from credsweeper.credentials.candidate import Candidate
@@ -22,7 +22,7 @@ class PngScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def yield_png_chunks(data: bytes) -> Generator[Tuple[int, str, bytes], None, None]:
+    def yield_png_chunks(data: bytes) -> Generator[tuple[int, str, bytes], None, None]:
         """Processes PNG chunks and yields offset, type and data"""
         offset = 8  # b"\x89PNG\r\n\x1a\n"
         data_limit = len(data) - 12
