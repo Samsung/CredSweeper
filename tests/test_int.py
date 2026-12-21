@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import AnyStr, Tuple
+from typing import AnyStr
 from unittest import TestCase
 
 import psutil
@@ -44,7 +44,7 @@ class TestInt(TestCase):
             self.jobs = int(os.cpu_count())
 
     @staticmethod
-    def _m_credsweeper(args) -> Tuple[str, str]:
+    def _m_credsweeper(args) -> tuple[str, str]:
         if "Linux" == platform.system():
 
             def set_limits():
