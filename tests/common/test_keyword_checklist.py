@@ -21,7 +21,7 @@ class TestKeywordChecklist(TestCase):
 
     def test_keyword_set_n(self):
         # checks whether the keywords are unique, in lower case and not shorter than 3 symbols
-        keyword_checklist_bytes = Util.read_data(KeywordChecklist.KEYWORD_PATH)
+        keyword_checklist_bytes = Util.read_data(KeywordChecklist._keyword_path)
         keyword_set = set(keyword_checklist_bytes.decode().split())
         new_set = set()
         wrong_items = []
@@ -32,7 +32,7 @@ class TestKeywordChecklist(TestCase):
                 wrong_items.append(i)
         if wrong_items:
             # writes correct checklist to output file - it must be applied
-            with open(KeywordChecklist.KEYWORD_PATH, "w") as f:
+            with open(KeywordChecklist._keyword_path, "w") as f:
                 # use alphabet sorting to keep constant order and reduce git diff
                 text = '\n'.join(sorted(list(new_set)))
                 f.write(text)
@@ -41,7 +41,7 @@ class TestKeywordChecklist(TestCase):
 
     def test_morpheme_set_n(self):
         # check whether the morphemes are optimized and updates the file with optimized list
-        morpheme_checklist_data = Util.read_data(KeywordChecklist.MORPHEME_PATH)
+        morpheme_checklist_data = Util.read_data(KeywordChecklist._morpheme_path)
         original_morpheme_list = morpheme_checklist_data.decode().split()
         original_morpheme_list_len = len(original_morpheme_list)
         morpheme_set = set(original_morpheme_list)
@@ -70,7 +70,7 @@ class TestKeywordChecklist(TestCase):
             is_optimized = 0 == len(morphemes_to_remove_set)
         diff = original_morpheme_list_len - len(optimized_morpheme_list)
         if diff:
-            with open(KeywordChecklist.MORPHEME_PATH, "w") as f:
+            with open(KeywordChecklist._morpheme_path, "w") as f:
                 # use alphabet sorting to keep constant order and reduce git diff
                 text = '\n'.join(sorted(optimized_morpheme_list))
                 f.write(text)

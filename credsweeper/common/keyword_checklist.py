@@ -1,24 +1,24 @@
 from functools import cached_property
+from pathlib import Path
 from typing import Set, List
-
-from credsweeper.app import APP_PATH
 
 
 class KeywordChecklist:
     """KeywordsChecklist contains words 3 or more letters length"""
     __keyword_set: Set[str]
     __morpheme_set: Set[str]
-    KEYWORD_PATH = APP_PATH / "common" / "keyword_checklist.txt"
-    MORPHEME_PATH = APP_PATH / "common" / "morpheme_checklist.txt"
+    _dir_path = Path(__file__).parent
+    _keyword_path = _dir_path / "keyword_checklist.txt"
+    _morpheme_path = _dir_path / "morpheme_checklist.txt"
 
     def __init__(self) -> None:
         # used suggested text read style. split() is preferred because it strips 0x0A on end the file
-        self.__keyword_list = self.KEYWORD_PATH.read_text().split()
+        self.__keyword_list = self._keyword_path.read_text().split()
         self.__keyword_list.sort(key=str.__len__, reverse=True)
-        self.__keyword_set = set(self.KEYWORD_PATH.read_text().split())
+        self.__keyword_set = set(self._keyword_path.read_text().split())
         # The list of morphemes can be combined to form words.
         # The value is considered a variable if at least two exist.
-        self.__morpheme_set = set(self.MORPHEME_PATH.read_text().split())
+        self.__morpheme_set = set(self._morpheme_path.read_text().split())
 
     @cached_property
     def keyword_set(self) -> Set[str]:

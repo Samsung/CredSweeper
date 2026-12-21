@@ -35,8 +35,8 @@ class Config:
         self.pedantic: bool = bool(config["pedantic"])
         self.depth: int = int(config["depth"])
         self.doc: bool = config["doc"]
-        self.severity: Severity = Severity.get(config.get("severity"))
-        self.confidence: Confidence = Confidence.get(config.get("confidence"))
+        self.severity: Severity = Severity.get(config["severity"])
+        self.confidence: Confidence = Confidence.get(config["confidence"])
 
         self.max_url_cred_value_length: int = int(config["max_url_cred_value_length"])
         self.max_password_value_length: int = int(config["max_password_value_length"])

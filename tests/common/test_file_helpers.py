@@ -45,6 +45,8 @@ class TestFileHelpers(unittest.TestCase):
             "candidate_output": [],
             "max_password_value_length": 0,
             "max_url_cred_value_length": 0,
+            "severity": "info",
+            "confidence": "weak",
         }
         self.config = Config(config_dict)
 

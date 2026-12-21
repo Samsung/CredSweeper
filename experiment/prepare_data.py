@@ -1,4 +1,3 @@
-import binascii
 import contextlib
 import hashlib
 import os
@@ -7,8 +6,10 @@ import sys
 from pathlib import Path
 
 from constants import RESULTS_DIR
+
 from credsweeper.common.constants import UTF_8
-from credsweeper.scanner.scanner import RULES_PATH
+from credsweeper.paths import DEFAULT_RULES_PATH
+
 from credsweeper.utils.util import Util
 from experiment.constants import THIS_DIR
 
@@ -69,7 +70,7 @@ def prepare_train_data(cred_data_location: str, jobs: int, doc_target: bool):
     print("Start train data preparation...", flush=True)
 
     # use current rules
-    rules = Util.yaml_load(RULES_PATH)
+    rules = Util.yaml_load(DEFAULT_RULES_PATH)
     target = "doc" if doc_target else "code"
     new_rules = [x for x in rules if x.get("use_ml") and target in x["target"]]
     train_rules_config_path = RESULTS_DIR / "train_config.yaml"

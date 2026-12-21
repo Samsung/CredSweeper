@@ -1,10 +1,10 @@
 import unittest
 
-from credsweeper.app import APP_PATH
 from credsweeper.common.constants import MAX_LINE_LENGTH, Severity
 from credsweeper.config.config import Config
 from credsweeper.deep_scanner.deep_scanner import DeepScanner
 from credsweeper.file_handler.struct_content_provider import StructContentProvider
+from credsweeper.paths import DEFAULT_CONFIG_PATH, DEFAULT_RULES_PATH
 from credsweeper.scanner.scanner import Scanner
 from credsweeper.utils.util import Util
 
@@ -14,16 +14,17 @@ class TestStructScanner(unittest.TestCase):
     def setUp(self):
         self.maxDiff = None
         # default config
-        config = Util.json_load(APP_PATH / "secret" / "config.json")
+        config = Util.json_load(DEFAULT_CONFIG_PATH)
         config["pedantic"] = False
         config["depth"] = 0
         config["doc"] = False
         config["use_filters"] = True
         config["find_by_ext"] = False
         config["size_limit"] = None
-        config["severity"] = Severity.LOW
+        config["severity"] = "info"
+        config["confidence"] = "weak"
         self.config = Config(config)
-        self.scanner = DeepScanner(config=self.config, scanner=Scanner(self.config, None))
+        self.scanner = DeepScanner(config=self.config, scanner=Scanner(self.config, DEFAULT_RULES_PATH))
 
     def test_scan_n(self):
         provider = StructContentProvider(None)

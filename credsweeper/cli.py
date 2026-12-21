@@ -127,7 +127,7 @@ def parse_arguments(argv: List[str]) -> Namespace:
                         f"severity:{[i.value for i in Severity]} "
                         f"type:{[i.value for i in RuleType]}",
                         default=None,
-                        dest="rule_path",
+                        dest="rules_path",
                         metavar="PATH")
     parser.add_argument("--severity",
                         help=f"set minimum level for rules to apply {[i.value for i in Severity]}"
