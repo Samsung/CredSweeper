@@ -3,7 +3,7 @@ import os
 import pathlib
 from copy import deepcopy
 from functools import cache
-from typing import Tuple, Dict, Set, Any
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -12,7 +12,7 @@ from colorama import Fore, Style, Back
 from credsweeper.utils.util import Util
 
 # path, line_number, val_start, val_end
-Identifier = Tuple[str, int, int, int]
+Identifier = tuple[str, int, int, int]
 
 
 def transform_to_meta_path(file_path: pathlib.Path):
@@ -29,7 +29,7 @@ def transform_to_meta_path(file_path: pathlib.Path):
     return meta_path
 
 
-def read_detected_data(file_path: pathlib.Path) -> Dict[Identifier, Dict]:
+def read_detected_data(file_path: pathlib.Path) -> dict[Identifier, dict]:
     print(f"Reading detections from {file_path}", flush=True)
     detections = Util.json_load(file_path)
     assert detections, "Something went wrong reading detections"
@@ -60,7 +60,7 @@ def read_detected_data(file_path: pathlib.Path) -> Dict[Identifier, Dict]:
     return detected_lines
 
 
-def read_metadata(meta_dir: str) -> Dict[Identifier, Dict]:
+def read_metadata(meta_dir: str) -> dict[Identifier, dict]:
     print(f"Reading meta from {meta_dir}", flush=True)
     meta_lines = {}
     j = 0
@@ -123,7 +123,7 @@ def read_metadata(meta_dir: str) -> Dict[Identifier, Dict]:
     return meta_lines
 
 
-def get_colored_line(line_data: Dict[str, Any]) -> str:
+def get_colored_line(line_data: dict[str, Any]) -> str:
     val_start = int(line_data['value_start'])
     val_end = int(line_data['value_end'])
     colored_line = line_data['line'][:val_start] \
@@ -152,7 +152,7 @@ def get_colored_line(line_data: Dict[str, Any]) -> str:
     return f"{colored_sub_line}{Style.RESET_ALL}"
 
 
-def join_label(detected_data: Dict[Identifier, Dict], meta_data: Dict[Identifier, Dict],
+def join_label(detected_data: dict[Identifier, dict], meta_data: dict[Identifier, dict],
                cred_data_location: str) -> pd.DataFrame:
 
     @cache
@@ -161,7 +161,7 @@ def join_label(detected_data: Dict[Identifier, Dict], meta_data: Dict[Identifier
 
     positive_lines = {(x[0], x[1]): y for x, y in meta_data.items() if 'T' == y["GroundTruth"]}
     values = []
-    detected_rules: Set[str] = set()
+    detected_rules: set[str] = set()
     for index, line_data in detected_data.items():
         for i in line_data["RuleName"]:
             detected_rules.add(i)

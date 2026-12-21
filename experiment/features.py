@@ -1,5 +1,4 @@
 import pathlib
-from typing import Tuple, Union
 
 import numpy as np
 import pandas as pd
@@ -62,8 +61,10 @@ def get_candidates(line_data: dict):
     return candidates
 
 
-def get_features(line_data: Union[dict, pd.Series],
-                 ml_validator: MlValidator) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def get_features(
+        line_data: dict | pd.Series,  #
+        ml_validator: MlValidator,  #
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Get features from a single detection using CredSweeper.MlValidator module"""
 
     candidates = get_candidates(line_data)
@@ -91,7 +92,7 @@ def get_features(line_data: Union[dict, pd.Series],
     return line_input, variable_input, value_input, extracted_features
 
 
-def prepare_data(df: pd.DataFrame, ml_config: pathlib.Path) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def prepare_data(df: pd.DataFrame, ml_config: pathlib.Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Get features from a DataFrame detection using CredSweeper.MlValidator module"""
 
     # MLValidator uses the train config

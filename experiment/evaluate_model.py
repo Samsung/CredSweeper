@@ -1,11 +1,9 @@
-from typing import List
-
 import numpy as np
 from keras import Model  # type: ignore
 from sklearn.metrics import f1_score, precision_score, recall_score, log_loss, accuracy_score
 
 
-def evaluate_model(thresholds: dict, keras_model: Model, x_data: List[np.ndarray], y_label: np.ndarray):
+def evaluate_model(thresholds: dict, keras_model: Model, x_data: list[np.ndarray], y_label: np.ndarray):
     """Evaluate Keras model with printing scores
 
     Args:
