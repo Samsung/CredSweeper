@@ -61,9 +61,10 @@ def get_candidates(line_data: dict):
     return candidates
 
 
-def get_features(line_data: dict | pd.Series,  #
-                 ml_validator: MlValidator,  #
-                 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def get_features(
+        line_data: dict | pd.Series,  #
+        ml_validator: MlValidator,  #
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Get features from a single detection using CredSweeper.MlValidator module"""
 
     candidates = get_candidates(line_data)
