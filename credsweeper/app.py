@@ -236,7 +236,7 @@ class CredSweeper:
     def run(
             self,  #
             content_provider: AbstractProvider,  #
-            progress_callback: Optional[Callable[[str, int, int], None]] = None,  #
+            progress_callback: Callable[[str, int, int], None] | None = None,  #
     ) -> int:
         """Run an analysis of 'content_provider' object.
 
@@ -262,7 +262,7 @@ class CredSweeper:
     def scan(
             self,  #
             content_providers: Sequence[ContentProvider],  #
-            progress_callback: Optional[Callable[[str, int, int], None]],  #
+            progress_callback: Callable[[str, int, int], None] | None,  #
     ) -> None:
         """Run scanning of files from an argument "content_providers".
 
@@ -281,7 +281,7 @@ class CredSweeper:
     def single_job_scan(
             self,  #
             content_providers: Sequence[ContentProvider],  #
-            progress_callback: Optional[Callable[[str, int, int], None]],  #
+            progress_callback: Callable[[str, int, int], None] | None,  #
     ) -> None:
         """Performs scan in main thread"""
         logger.info("Scan for %s providers", len(content_providers))
@@ -321,7 +321,7 @@ class CredSweeper:
     def multi_jobs_scan(
             self,  #
             content_providers: Sequence[ContentProvider],  #
-            progress_callback: Optional[Callable[[str, int, int], None]],  #
+            progress_callback: Callable[[str, int, int], None] | None,  #
     ) -> None:
         """Performs scan with multiple jobs"""
         len_providers = len(content_providers)
@@ -466,7 +466,7 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def post_processing(self, progress_callback: Optional[Callable[[str, int, int], None]]) -> None:
+    def post_processing(self, progress_callback: Callable[[str, int, int], None] | None) -> None:
         """Machine learning validation for received credential candidates."""
         if purged := self.credential_manager.purge_duplicates():
             logger.debug("Purged %s duplicates", purged)

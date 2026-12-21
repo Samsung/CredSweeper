@@ -256,7 +256,7 @@ class MlValidator:
         self,
         group_list: list[Tuple[CandidateKey, list[Candidate]]],
         batch_size: int,
-        progress_callback: Optional[Callable[[str, int, int], None]],
+        progress_callback: Callable[[str, int, int], None] | None,
     ) -> Tuple[np.ndarray, np.ndarray]:
         """Use ml model on list of candidate groups.
 
