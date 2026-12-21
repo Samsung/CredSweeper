@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from .common import BaseTestRule
@@ -15,7 +13,7 @@ class TestJwt(BaseTestRule):
         "G9uZyBsb25nIGxvbmcgbG9uZyBsb25nIGxvbmcgbG9uZyBsb25nIGxvbmcgbG9uZyBsb25nIGxvbmcgbG9uZyBsb25nIGxvbmcgbG9uZ"
         "yBsb25nIGxvbmcgbG9uZyBsb25nIGxvbmcgbG9uZyBqd3QgdG9rZW4ifQ.4pWgA4mthx4FPPh1AZQY0luTKTQ7VOj6PGwwiANvtqg'"
     ]])
-    def lines(self, request) -> List[str]:
+    def lines(self, request) -> list[str]:
         return request.param
 
     @pytest.fixture

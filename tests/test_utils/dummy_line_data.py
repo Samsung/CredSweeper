@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
@@ -25,7 +24,7 @@ def config() -> Config:
 def get_line_data(test_config: Config = config(),
                   file_path: str = "",
                   line: str = "",
-                  pattern: Optional[re.Pattern] = None) -> LineData:
+                  pattern: re.Pattern | None = None) -> LineData:
     pattern = re.compile(pattern) if pattern else re.compile(LINE_VALUE_PATTERN)
     line_data = LineData(test_config, line, 0, 1, file_path, Util.get_extension(file_path), "info", pattern)
     assert line_data.value  # most important member for filters

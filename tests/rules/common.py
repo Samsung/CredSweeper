@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from credsweeper.file_handler.string_content_provider import StringContentProvider
@@ -15,7 +13,7 @@ class BaseTestRule:
 
     @pytest.mark.parametrize("lines",
                              [[""], ["String secret = new String('p****');"], ["SZa6TWGF2XuWdl7c2s2xB1iSlnZJLbvH"]])
-    def test_scan_n(self, file_path: pytest.fixture, lines: List[str], scanner: pytest.fixture) -> None:
+    def test_scan_n(self, file_path: pytest.fixture, lines: list[str], scanner: pytest.fixture) -> None:
         provider = StringContentProvider(lines, file_path=file_path)
         scan_result = scanner.scan(provider)
         assert len(scan_result) == 0, scan_result[0]

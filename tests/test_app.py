@@ -9,7 +9,7 @@ import threading
 import unittest
 import uuid
 from pathlib import Path
-from typing import List, Any, Dict
+from typing import Any
 from unittest.mock import patch, call, ANY, MagicMock
 
 import deepdiff
@@ -762,7 +762,7 @@ class TestMain(unittest.TestCase):
     def data_scan(self, cfg: dict) -> None:
         # the test modifies data/xxx.json with actual result - it discloses impact of changes obviously
         # use git diff to review the changes
-        def prepare(report: List[Dict[str, Any]]):
+        def prepare(report: list[dict[str, Any]]):
             for x in report:
                 # round ml_probability for macos
                 ml_probability = x["ml_probability"]
