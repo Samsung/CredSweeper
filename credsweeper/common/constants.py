@@ -1,7 +1,6 @@
 import string
 import typing
 from enum import Enum
-from typing import Union
 
 
 class Severity(Enum):
@@ -24,7 +23,7 @@ class Severity(Enum):
         return False
 
     @staticmethod
-    def get(severity: Union[str, "Severity"]) -> "Severity" | None:
+    def get(severity: str | "Severity") -> "Severity" | None:
         """returns Severity value from string or None"""
         if isinstance(severity, Severity):
             return severity
@@ -49,7 +48,7 @@ class Confidence(Enum):
         return False
 
     @staticmethod
-    def get(confidence: Union[str, "Confidence"]) -> "Confidence" | None:
+    def get(confidence: str | "Confidence") -> "Confidence" | None:
         """returns Confidence value from string or None"""
         if isinstance(confidence, Confidence):
             return confidence

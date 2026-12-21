@@ -1,5 +1,3 @@
-from typing import Union
-
 from credsweeper.common import static_keyword_checklist
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
@@ -24,7 +22,7 @@ class ValueSplitKeywordCheck(Filter):
             True, if need to filter candidate and False if left
 
         """
-        words: Union[set, list] = line_data.value.lower().split()
+        words: set | list = line_data.value.lower().split()
         keyword_set = static_keyword_checklist.keyword_set
         for word in words:
             if word in keyword_set:

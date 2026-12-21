@@ -1,7 +1,7 @@
 import io
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Union, Sequence
+from typing import Sequence
 
 from credsweeper.config.config import Config
 from credsweeper.file_handler.content_provider import ContentProvider
@@ -10,7 +10,7 @@ from credsweeper.file_handler.content_provider import ContentProvider
 class AbstractProvider(ABC):
     """Base class for all files provider objects."""
 
-    def __init__(self, paths: Sequence[Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]]]) -> None:
+    def __init__(self, paths: Sequence[str | Path | io.BytesIO | tuple[str | Path, io.BytesIO]]) -> None:
         """Initialize Files Provider object for 'paths'.
 
         Args:
@@ -20,12 +20,12 @@ class AbstractProvider(ABC):
         self.paths = paths
 
     @property
-    def paths(self) -> Sequence[Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]]]:
+    def paths(self) -> Sequence[str | Path | io.BytesIO | tuple[str | Path, io.BytesIO]]:
         """paths getter"""
         return self.__paths
 
     @paths.setter
-    def paths(self, paths: Sequence[Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]]]) -> None:
+    def paths(self, paths: Sequence[str | Path | io.BytesIO | tuple[str | Path, io.BytesIO]]) -> None:
         """paths setter"""
         self.__paths = paths
 

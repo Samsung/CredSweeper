@@ -11,7 +11,7 @@ import warnings
 from logging.handlers import QueueHandler
 from multiprocessing.context import SpawnContext
 from pathlib import Path
-from typing import Any, Union, Sequence, Callable
+from typing import Any, Sequence, Callable
 
 import pandas as pd
 from colorama import Style
@@ -61,7 +61,7 @@ class CredSweeper:
             use_filters: bool = True,  #
             pool_count: int = 1,  #
             ml_batch_size: int | None = None,  #
-            ml_threshold: Union[int, float, ThresholdPreset] = ThresholdPreset.medium,  #
+            ml_threshold: int | float | ThresholdPreset = ThresholdPreset.medium,  #
             ml_config: str | Path | None = None,  #
             ml_model: str | Path | None = None,  #
             ml_providers: str | None = None,  #
@@ -145,8 +145,8 @@ class CredSweeper:
         self.scanner = Scanner(self.config, Path(rules_path) if rules_path else DEFAULT_RULES_PATH)
         self.deep_scanner = DeepScanner(self.config, self.scanner)
         self.credential_manager = CredentialManager()
-        self.json_filename: Union[None, str, Path] = json_filename
-        self.xlsx_filename: Union[None, str, Path] = xlsx_filename
+        self.json_filename: str | Path | None = json_filename
+        self.xlsx_filename: str | Path | None = xlsx_filename
         self.stdout = stdout
         self.color = color
         self.hashed = hashed
@@ -581,7 +581,7 @@ class CredSweeper:
     def scan_time_limit(file_scan, provider: ContentProvider, time_limit: float) -> list[Candidate]:
         """Run file scan with a time limit."""
         start_time = time.perf_counter()
-        _queue: queue.Queue[Union[Exception, list[Candidate]]] = queue.Queue()
+        _queue: queue.Queue[Exception | list[Candidate]] = queue.Queue()
 
         def time_limited_thread(_provider):
             try:

@@ -1,7 +1,7 @@
 import contextlib
 import logging
 from argparse import BooleanOptionalAction, Namespace, ArgumentParser, ArgumentTypeError
-from typing import Any, Union
+from typing import Any
 
 from credsweeper import __version__, Confidence
 from credsweeper.common.constants import ML_HUNK, ThresholdPreset, Severity, RuleType
@@ -29,7 +29,7 @@ def positive_float(value: Any) -> float:
     raise ArgumentTypeError(f"{value} must be positive")
 
 
-def threshold_or_float_or_zero(arg: str) -> Union[int, float, ThresholdPreset]:
+def threshold_or_float_or_zero(arg: str) -> int | float | ThresholdPreset:
     """Return ThresholdPreset or a float from the input string
 
     Args:

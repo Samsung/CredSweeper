@@ -1,7 +1,7 @@
 import io
 import logging
 from pathlib import Path
-from typing import Union, Sequence
+from typing import Sequence
 
 from git import Repo, InvalidGitRepositoryError, NoSuchPathError
 
@@ -18,7 +18,7 @@ class FilesProvider(AbstractProvider):
     """Provider of plain os files to be analyzed."""
 
     def __init__(self,
-                 paths: Sequence[Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]]],
+                 paths: Sequence[str | Path | io.BytesIO | tuple[str | Path, io.BytesIO]],
                  skip_ignored: bool | None = None) -> None:
         """Initialize Files Text Provider for files from 'paths'.
 

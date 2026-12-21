@@ -9,7 +9,7 @@ import re
 import string
 import warnings
 from pathlib import Path
-from typing import Any, Union
+from typing import Any
 
 import numpy as np
 import yaml
@@ -68,7 +68,7 @@ class Util:
         return result
 
     @staticmethod
-    def get_shannon_entropy(data: Union[str, bytes]) -> float:
+    def get_shannon_entropy(data: str | bytes) -> float:
         """Borrowed from http://blog.dkbza.org/2007/05/scanning-data-for-entropy-anomalies.html."""
         if not data:
             return 0.0
@@ -178,7 +178,7 @@ class Util:
         return result
 
     @staticmethod
-    def read_file(path: Union[str, Path], encodings: list[str] | None = None) -> list[str]:
+    def read_file(path: str | Path, encodings: list[str] | None = None) -> list[str]:
         """Read the file content using different encodings.
 
         Try to read the contents of the file according to the list of encodings "encodings" as soon as reading
@@ -305,7 +305,7 @@ class Util:
         return -1
 
     @staticmethod
-    def read_data(path: Union[str, Path]) -> bytes | None:
+    def read_data(path: str | Path) -> bytes | None:
         """Read the file bytes as is.
 
         Try to read the data of the file.
@@ -371,7 +371,7 @@ class Util:
         return str(element_attr).strip()
 
     @staticmethod
-    def json_load(file_path: Union[str, Path], encoding=DEFAULT_ENCODING) -> Any:
+    def json_load(file_path: str | Path, encoding=DEFAULT_ENCODING) -> Any:
         """Load dictionary from JSON file"""
         try:
             with open(file_path, "r", encoding=encoding) as f:
@@ -382,7 +382,7 @@ class Util:
         return None
 
     @staticmethod
-    def json_dump(obj: Any, file_path: Union[str, Path], encoding=DEFAULT_ENCODING, indent=4) -> None:
+    def json_dump(obj: Any, file_path: str | Path, encoding=DEFAULT_ENCODING, indent=4) -> None:
         """Write dictionary to JSON file"""
         try:
             with open(file_path, "w", encoding=encoding) as f:
@@ -392,7 +392,7 @@ class Util:
             logging.error("Failed to write: %s %s:%s", file_path, type(exc), exc)
 
     @staticmethod
-    def yaml_load(file_path: Union[str, Path], encoding=DEFAULT_ENCODING) -> Any:
+    def yaml_load(file_path: str | Path, encoding=DEFAULT_ENCODING) -> Any:
         """Load dictionary from YAML file"""
         try:
             with open(file_path, "r", encoding=encoding) as f:
@@ -403,7 +403,7 @@ class Util:
         return None
 
     @staticmethod
-    def yaml_dump(obj: Any, file_path: Union[str, Path], encoding=DEFAULT_ENCODING) -> None:
+    def yaml_dump(obj: Any, file_path: str | Path, encoding=DEFAULT_ENCODING) -> None:
         """Write dictionary to YAML file"""
         try:
             with open(file_path, "w", encoding=encoding) as f:

@@ -1,7 +1,7 @@
 import logging
 from dataclasses import dataclass
 from functools import cached_property
-from typing import Generator, TypedDict, Union, Any, cast
+from typing import Generator, TypedDict, Any, cast
 
 import whatthepatch
 from typing_extensions import deprecated
@@ -18,7 +18,7 @@ DiffDict = TypedDict(
     {
         "old": int | None,  #
         "new": int | None,  #
-        "line": Union[str, bytes],  # bytes are possibly since whatthepatch v1.0.4
+        "line": str | bytes,  # bytes are possibly since whatthepatch v1.0.4
         "hunk": Any  # not used
     })
 

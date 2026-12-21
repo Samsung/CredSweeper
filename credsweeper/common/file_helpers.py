@@ -2,7 +2,6 @@ import io
 import logging
 import os
 from pathlib import Path
-from typing import Union
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.config.config import Config
@@ -60,7 +59,7 @@ def should_exclude_file(config: Config, path: str) -> bool:
     return False
 
 
-def get_files_to_scan(config: Config, path: Union[str, Path]) -> list[str]:
+def get_files_to_scan(config: Config, path: str | Path) -> list[str]:
     """
     Collects paths of files that should be scanned.
 
@@ -99,7 +98,7 @@ def get_files_to_scan(config: Config, path: Union[str, Path]) -> list[str]:
 
 def should_skip_by_size(
         config: Config,  #
-        reference: Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]],  #
+        reference: str | Path | io.BytesIO | tuple[str | Path, io.BytesIO],  #
 ) -> bool:
     """
     Checks whether the file must be skipped because of its size.
@@ -129,7 +128,7 @@ def should_skip_by_size(
     return should_skip_file_size(config, file_size, path)
 
 
-def should_skip_file_size(config: Config, file_size: int, name: Union[str, Path, io.BytesIO]) -> bool:
+def should_skip_file_size(config: Config, file_size: int, name: str | Path | io.BytesIO) -> bool:
     """Checks whether the file of the known size is smaller than MIN_DATA_LEN or larger than config.size_limit"""
     if MIN_DATA_LEN > file_size:
         logger.debug("Size (%s) of the file '%s' is too small", file_size, name)

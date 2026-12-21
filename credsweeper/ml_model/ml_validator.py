@@ -2,7 +2,7 @@ import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import Union, Callable
+from typing import Callable
 
 import numpy as np
 from onnxruntime import InferenceSession, SessionOptions
@@ -31,9 +31,9 @@ class MlValidator:
 
     def __init__(
             self,  #
-            threshold: Union[float, ThresholdPreset],  #
-            ml_config: Union[None, str, Path] = None,  #
-            ml_model: Union[None, str, Path] = None,  #
+            threshold: float | ThresholdPreset,  #
+            ml_config: str | Path | None = None,  #
+            ml_model: str | Path | None = None,  #
             ml_providers: str | None = None,  #
             ml_threads_limit: int | None = None,  #
     ) -> None:

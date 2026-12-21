@@ -2,7 +2,6 @@ import contextlib
 import logging
 import re
 from functools import cached_property
-from typing import Union
 
 from credsweeper import filters
 from credsweeper.common.constants import RuleType, Severity, MAX_LINE_LENGTH, Confidence
@@ -118,7 +117,7 @@ class Rule:
         return self.__filters
 
     @staticmethod
-    def _get_arg(arg: str) -> Union[int, float, str]:
+    def _get_arg(arg: str) -> int | float | str:
         """Transform given string value to int, then float. In worst case - returns str"""
         with contextlib.suppress(Exception):
             return int(arg)
@@ -126,7 +125,7 @@ class Rule:
             return float(arg)
         return str(arg)
 
-    def _init_filters(self, filter_type: Union[None, str, list[str]]) -> list[Filter]:
+    def _init_filters(self, filter_type: str | list[str] | None) -> list[Filter]:
         """
             filter_type: str - applies Group of filter
                          list - creates specific set of Filters

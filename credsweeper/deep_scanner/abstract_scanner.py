@@ -9,7 +9,7 @@ from collections.abc import Sized
 from gzip import GzipFile
 from lzma import LZMAFile
 from types import CodeType, EllipsisType
-from typing import Any, Generator, Union
+from typing import Any, Generator
 
 from credsweeper.common.constants import RECURSIVE_SCAN_LIMITATION, MIN_DATA_LEN, DEFAULT_ENCODING, UTF_8, \
     MIN_VALUE_LENGTH, FIND_BY_EXT_RULE
@@ -377,7 +377,7 @@ class AbstractScanner(ABC):
         """Decompressed data exceeds configured limit"""
 
     @staticmethod
-    def read_compressed_with_limit(file: Union[LZMAFile, GzipFile, BZ2File], limit: int) -> bytes:
+    def read_compressed_with_limit(file: LZMAFile | GzipFile | BZ2File, limit: int) -> bytes:
         """Reads data with check limit for single compressed file"""
         size = file.seek(0, io.SEEK_END)
         if limit < size:
