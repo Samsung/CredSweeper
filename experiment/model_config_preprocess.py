@@ -1,7 +1,7 @@
 import json
 import mimetypes
 import pathlib
-from typing import Dict, Any
+from typing import Any
 
 import pandas as pd
 
@@ -102,7 +102,7 @@ def update_rule_name(ml_config_path: pathlib.Path, df_all: pd.DataFrame):
         print(config_rules_set, " matches ", data_rules_set, flush=True)
 
 
-def get_thresholds(ml_config_path: pathlib.Path) -> Dict[str, float]:
+def get_thresholds(ml_config_path: pathlib.Path) -> dict[str, float]:
     model_config = load_model_config(ml_config_path)
     thresholds = model_config["thresholds"]
     assert isinstance(thresholds, dict), thresholds
@@ -115,7 +115,7 @@ def model_config_preprocess(
     doc_target: bool,
     ml_config_path: pathlib.Path,
     cred_data_location: str,
-) -> Dict[str, float]:
+) -> dict[str, float]:
     # use default model for preprocessing
     ml_config_path.write_bytes(MlValidator._default_config.read_bytes())
     allowed_extensions_path = pathlib.Path(cred_data_location) / "allowed_extensions.json"

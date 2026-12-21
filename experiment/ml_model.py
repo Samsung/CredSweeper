@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any
 
 import keras_tuner as kt
 from tensorflow.keras.layers import Dense, LSTM, Bidirectional, Input, Concatenate, Dropout
@@ -35,7 +35,7 @@ class MlModel(kt.HyperModel):
         else:
             raise ValueError(f"'{param_name}' was not defined during init and tuner is used")
 
-    def build(self, hp: Optional[Any]) -> Model:
+    def build(self, hp: Any) -> Model:
         """Get keras model with string and feature input and single binary out"""
         line_lstm_dropout_rate = self.get_hyperparam("line_lstm_dropout_rate", hp)
         variable_lstm_dropout_rate = self.get_hyperparam("variable_lstm_dropout_rate", hp)
