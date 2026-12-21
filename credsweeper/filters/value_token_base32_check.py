@@ -1,5 +1,3 @@
-from typing import Tuple
-
 from credsweeper.filters.value_token_base_check import ValueTokenBaseCheck
 
 
@@ -21,7 +19,7 @@ class ValueTokenBase32Check(ValueTokenBaseCheck):
     }
 
     @staticmethod
-    def get_stat_range(size: int) -> Tuple[Tuple[float, float], Tuple[float, float]]:
+    def get_stat_range(size: int) -> tuple[tuple[float, float], tuple[float, float]]:
         """Returns minimal, maximal for hop and deviation. Precalculated data is applied for speedup"""
         if result := ValueTokenBase32Check.RANGE_DICT.get(size):
             ppf = ValueTokenBaseCheck.get_ppf(size)

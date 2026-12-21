@@ -2,7 +2,7 @@ import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import List, Tuple, Union, Optional, Dict, Callable
+from typing import List, Union, Optional, Callable
 
 import numpy as np
 from onnxruntime import InferenceSession, SessionOptions
@@ -171,7 +171,7 @@ class MlValidator:
 
     def _call_model(self, line_input: np.ndarray, variable_input: np.ndarray, value_input: np.ndarray,
                     feature_input: np.ndarray) -> np.ndarray:
-        input_feed: Dict[str, np.ndarray] = {
+        input_feed: dict[str, np.ndarray] = {
             "line_input": line_input.astype(np.float32),
             "variable_input": variable_input.astype(np.float32),
             "value_input": value_input.astype(np.float32),
@@ -211,7 +211,7 @@ class MlValidator:
                 feature_array = feature_array | new_feature
         return feature_array
 
-    def get_group_features(self, candidates: List[Candidate]) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    def get_group_features(self, candidates: List[Candidate]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """
         `np.newaxis` used to add new dimension if front, so input will be treated as a batch
         """
@@ -254,10 +254,10 @@ class MlValidator:
 
     def validate_groups(
         self,
-        group_list: List[Tuple[CandidateKey, List[Candidate]]],
+        group_list: List[tuple[CandidateKey, List[Candidate]]],
         batch_size: int,
         progress_callback: Optional[Callable[[str, int, int], None]],
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Use ml model on list of candidate groups.
 
         Args:

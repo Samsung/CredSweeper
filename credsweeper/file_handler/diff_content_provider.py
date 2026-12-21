@@ -1,7 +1,7 @@
 import logging
 from dataclasses import dataclass
 from functools import cached_property
-from typing import List, Tuple, Generator, TypedDict, Optional, Union, Any, Dict, cast
+from typing import List, Generator, TypedDict, Optional, Union, Any, cast
 
 import whatthepatch
 from typing_extensions import deprecated
@@ -76,7 +76,7 @@ class DiffContentProvider(ContentProvider):
             delattr(self, "diff")
 
     @staticmethod
-    def parse_lines_data(change_type: DiffRowType, lines_data: List[DiffRowData]) -> Tuple[List[int], List[str]]:
+    def parse_lines_data(change_type: DiffRowType, lines_data: List[DiffRowData]) -> tuple[List[int], List[str]]:
         """Parse diff lines data.
 
         Return list of line numbers with change type "self.change_type" and list of all lines in file
@@ -100,7 +100,7 @@ class DiffContentProvider(ContentProvider):
         return change_numbs, all_lines
 
     @staticmethod
-    def patch2files_diff(raw_patch: List[str], change_type: DiffRowType) -> Dict[str, List[DiffDict]]:
+    def patch2files_diff(raw_patch: List[str], change_type: DiffRowType) -> dict[str, List[DiffDict]]:
         """Generate files changes from patch for added or deleted filepaths.
 
         Args:
@@ -122,8 +122,8 @@ class DiffContentProvider(ContentProvider):
         if not raw_patch:
             return {}
 
-        added_files: Dict[str, List[DiffDict]] = {}
-        deleted_files: Dict[str, List[DiffDict]] = {}
+        added_files: dict[str, List[DiffDict]] = {}
+        deleted_files: dict[str, List[DiffDict]] = {}
         try:
             for patch in whatthepatch.parse_patch(raw_patch):
                 if patch.changes is None:

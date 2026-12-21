@@ -2,7 +2,7 @@ import logging
 import struct
 import zlib
 from abc import ABC
-from typing import List, Optional, Generator, Tuple
+from typing import List, Optional, Generator
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -64,7 +64,7 @@ class DexScanner(AbstractScanner, ABC):
         return bytes(utf16)
 
     @staticmethod
-    def walk_dex(data: bytes) -> Generator[Tuple[int, bytes], None, None]:
+    def walk_dex(data: bytes) -> Generator[tuple[int, bytes], None, None]:
         """Processes sequence of DEX file and yields offset and bytes from strings"""
         data_len = len(data)
         if 0x70 > data_len:

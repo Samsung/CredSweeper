@@ -1,6 +1,6 @@
 import logging
 from abc import ABC
-from typing import List, Optional, Generator, Tuple
+from typing import List, Optional, Generator
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -22,7 +22,7 @@ class ProtobufScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def read_wire(data: bytes | bytearray, offset: int) -> Tuple[int, int]:
+    def read_wire(data: bytes | bytearray, offset: int) -> tuple[int, int]:
         """Reads wire to detect sizes
 
         Returns: size of wire type (with primitives types), size of data (length-delimited)
@@ -68,7 +68,7 @@ class ProtobufScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def walk_protobuf(data: bytes, offset: int, limit: int) -> Generator[Tuple[int, bytes], None, None]:
+    def walk_protobuf(data: bytes, offset: int, limit: int) -> Generator[tuple[int, bytes], None, None]:
         """Processes sequence of protobuf and yields offset and data recursive"""
         while offset < limit:
             n, s = ProtobufScanner.read_wire(data, offset)

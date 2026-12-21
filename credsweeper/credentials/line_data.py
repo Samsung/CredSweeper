@@ -3,7 +3,7 @@ import hashlib
 import re
 import string
 from functools import cached_property
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Optional
 
 from colorama import Fore, Style
 
@@ -113,7 +113,7 @@ class LineData:
                 return _match_obj.group(group)
             return None
 
-        def get_span_from_match_obj(_match_obj: re.Match, group: str) -> Tuple[int, int]:
+        def get_span_from_match_obj(_match_obj: re.Match, group: str) -> tuple[int, int]:
             with contextlib.suppress(Exception):
                 span = _match_obj.span(group)
                 return span[0], span[1]
@@ -438,7 +438,7 @@ class LineData:
     def __repr__(self):
         return self.to_str(subtext=True)
 
-    def to_json(self, hashed: bool, subtext: bool) -> Dict:
+    def to_json(self, hashed: bool, subtext: bool) -> dict:
         """Convert line data object to dictionary.
 
         Return:
