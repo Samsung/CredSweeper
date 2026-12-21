@@ -32,7 +32,7 @@ class TomlScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to scan each row as structure with column name in key"""
         try:
             if toml_data := tomllib.loads(data_provider.text):

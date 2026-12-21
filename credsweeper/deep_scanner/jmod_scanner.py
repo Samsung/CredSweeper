@@ -27,7 +27,7 @@ class JmodScanner(ZipScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data from ZIP after prefix"""
         try:
             candidates = []

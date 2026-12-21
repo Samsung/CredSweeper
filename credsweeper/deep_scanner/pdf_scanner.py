@@ -33,7 +33,7 @@ class PdfScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to scan PDF elements recursively and the whole text on page as strings"""
         # PyPDF2 - https://github.com/py-pdf/pypdf/issues/1328 text in table is merged without spaces
         # pdfminer.six - splits text in table to many lines. Allows to walk through elements

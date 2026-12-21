@@ -20,7 +20,7 @@ class HtmlExtractor:
         # the size is used to limit extra memory consumption during html combination
         self.__html_lines_size = 0
 
-    def _check_multiline_cell(self, cell: Tag) -> Optional[Tuple[int, str]]:
+    def _check_multiline_cell(self, cell: Tag) -> Tuple[int, str] | None:
         """multiline cell will be analyzed as text or return single line from cell
         returns line number and one line for analysis
         If there are no text or the text will be analyzed as multiline - it returns None"""
@@ -92,7 +92,7 @@ class HtmlExtractor:
         if HtmlExtractor._table_depth_reached(table, depth):
             logger.warning("Recursive depth limit was reached during HTML table combinations")
             return
-        table_header: Optional[list[str | None]] = None
+        table_header: list[str | None] | None = None
         rowspan_columns = []
         for tr in table.find_all("tr"):
             if recursive_limit_size < self.__html_lines_size:

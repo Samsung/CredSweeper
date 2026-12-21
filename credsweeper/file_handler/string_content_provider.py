@@ -14,7 +14,7 @@ class StringContentProvider(ContentProvider):
     def __init__(
             self,  #
             lines: list[str],  #
-            line_numbers: Optional[list[int]] = None,  #
+            line_numbers: list[int] | None = None,  #
             file_path: str | None = None,  #
             file_type: str | None = None,  #
             info: str | None = None) -> None:

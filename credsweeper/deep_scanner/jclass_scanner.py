@@ -63,7 +63,7 @@ class JclassScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data from binary"""
         try:
             stream = io.BytesIO(data_provider.data)

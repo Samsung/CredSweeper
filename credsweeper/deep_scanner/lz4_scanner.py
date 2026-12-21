@@ -116,7 +116,7 @@ class LZ4Scanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Inflate data from lz4 compressed and launches recursive_scan"""
         try:
             if decompressed := LZ4Scanner.decompress(recursive_limit_size, data_provider.data):

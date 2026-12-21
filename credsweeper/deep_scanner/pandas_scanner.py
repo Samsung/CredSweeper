@@ -25,7 +25,7 @@ class PandasScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to scan xlsx text elements for all slides"""
         try:
             candidates = []

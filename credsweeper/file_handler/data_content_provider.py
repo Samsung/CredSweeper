@@ -29,7 +29,7 @@ class DataContentProvider(ContentProvider):
         super().__init__(file_path=file_path, file_type=file_type, info=info)
         self.__data = data
         self.__text: str | None = None
-        self.__lines: Optional[list[str]] = None
+        self.__lines: list[str] | None = None
 
     @cached_property
     def data(self) -> bytes | None:

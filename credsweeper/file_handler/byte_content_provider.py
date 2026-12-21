@@ -32,7 +32,7 @@ class ByteContentProvider(ContentProvider):
         """
         super().__init__(file_path=file_path, file_type=file_type, info=info)
         self.__data = content
-        self.__lines: Optional[list[str]] = None
+        self.__lines: list[str] | None = None
 
     @cached_property
     def data(self) -> bytes | None:

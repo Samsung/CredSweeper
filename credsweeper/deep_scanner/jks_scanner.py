@@ -29,7 +29,7 @@ class JksScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to scan JKS to open with standard password"""
         for pw_probe in self.config.bruteforce_list:
             value = repr(pw_probe)

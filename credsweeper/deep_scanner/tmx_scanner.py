@@ -34,7 +34,7 @@ class TmxScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to represent data as xml text and scan as text lines"""
         try:
             lines = []

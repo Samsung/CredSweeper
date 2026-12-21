@@ -36,7 +36,7 @@ class RtfScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Scans data as RTF"""
         try:
             string_data_provider = StringContentProvider(lines=RtfScanner.get_lines(data_provider.text),

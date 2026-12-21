@@ -41,7 +41,7 @@ class CrxScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries cut-off header and use ZIP payload"""
         try:
             zip_data = CrxScanner.zip_extract(data_provider.data)

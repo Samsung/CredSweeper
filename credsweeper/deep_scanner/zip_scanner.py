@@ -80,7 +80,7 @@ class ZipScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts files one by one from zip archives and launches data_scan"""
         try:
             candidates = []

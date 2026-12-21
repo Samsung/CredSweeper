@@ -178,7 +178,7 @@ class Util:
         return result
 
     @staticmethod
-    def read_file(path: Union[str, Path], encodings: Optional[list[str]] = None) -> list[str]:
+    def read_file(path: Union[str, Path], encodings: list[str] | None = None) -> list[str]:
         """Read the file content using different encodings.
 
         Try to read the contents of the file according to the list of encodings "encodings" as soon as reading
@@ -198,7 +198,7 @@ class Util:
         return []
 
     @staticmethod
-    def decode_text(content: bytes | None, encodings: Optional[list[str]] = None) -> str | None:
+    def decode_text(content: bytes | None, encodings: list[str] | None = None) -> str | None:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"
@@ -253,7 +253,7 @@ class Util:
         return text.replace("\r\n", '\n').replace('\r', '\n').split('\n')
 
     @staticmethod
-    def decode_bytes(content: bytes | None, encodings: Optional[list[str]] = None) -> list[str]:
+    def decode_bytes(content: bytes | None, encodings: list[str] | None = None) -> list[str]:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"

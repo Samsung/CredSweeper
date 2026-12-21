@@ -60,7 +60,7 @@ class AbstractScanner(ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[list[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Abstract method to be defined in DeepScanner"""
         raise NotImplementedError(__name__)
 
