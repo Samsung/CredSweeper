@@ -1,5 +1,4 @@
 import os
-from typing import List
 
 import pytest
 
@@ -14,7 +13,7 @@ class TestByteContentProvider:
 
     @pytest.mark.parametrize("lines_as_bytes,lines",
                              [(b"line one\npassword='in_line_2'", ["line one", "password='in_line_2'"])])
-    def test_get_analysis_target_p(self, lines_as_bytes: bytes, lines: List[str]) -> None:
+    def test_get_analysis_target_p(self, lines_as_bytes: bytes, lines: list[str]) -> None:
         """Evaluate that lines data correctly extracted from file"""
         content_provider = ByteContentProvider(lines_as_bytes)
         analysis_targets = [x for x in content_provider.yield_analysis_target(0)]

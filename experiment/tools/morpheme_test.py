@@ -3,7 +3,6 @@ import signal
 import threading
 import time
 from multiprocessing import Pool
-from typing import Tuple, Dict
 
 from credsweeper.common import KeywordChecklist
 from credsweeper.common.constants import BASE64COMMON
@@ -29,7 +28,7 @@ def pool_initializer() -> None:
     signal.signal(signal.SIGINT, signal.SIG_IGN)
 
 
-def evaluate_avg(_args: Tuple[int, float, float]) -> Tuple[float, float]:
+def evaluate_avg(_args: tuple[int, float, float]) -> tuple[float, float]:
     min_avg = _args[1]
     max_dvt = _args[2]
     size = _args[0]
@@ -45,7 +44,7 @@ def evaluate_avg(_args: Tuple[int, float, float]) -> Tuple[float, float]:
 
 if __name__ == "__main__":
     random.seed()
-    stats: Dict[int, Tuple[float, float]] = {}
+    stats: dict[int, tuple[float, float]] = {}
     sizes = [4, 8, 16, 32, 40, 64, 70, 80, 90, 100, 128, 256, 512, 1024]
     try:
         for n in range(100):

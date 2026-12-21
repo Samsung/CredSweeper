@@ -1,6 +1,6 @@
 import string
-import typing
 from enum import Enum
+from typing import Union, NamedTuple
 
 
 class Severity(Enum):
@@ -23,7 +23,7 @@ class Severity(Enum):
         return False
 
     @staticmethod
-    def get(severity: str | "Severity") -> "Severity" | None:
+    def get(severity: Union[str, "Severity"]) -> Union["Severity", None]:
         """returns Severity value from string or None"""
         if isinstance(severity, Severity):
             return severity
@@ -48,7 +48,7 @@ class Confidence(Enum):
         return False
 
     @staticmethod
-    def get(confidence: str | "Confidence") -> "Confidence" | None:
+    def get(confidence: Union[str, "Confidence"]) -> Union["Confidence", None]:
         """returns Confidence value from string or None"""
         if isinstance(confidence, Confidence):
             return confidence
@@ -130,7 +130,7 @@ class DiffRowType(Enum):
     DELETED = "deleted"
 
 
-StartEnd = typing.NamedTuple("StartEnd", [("start", int), ("end", int)])
+StartEnd = NamedTuple("StartEnd", [("start", int), ("end", int)])
 
 MIN_VARIABLE_LENGTH = 1
 MIN_SEPARATOR_LENGTH = 1

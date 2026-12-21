@@ -4,7 +4,6 @@ import statistics
 import threading
 import time
 from multiprocessing import Pool
-from typing import Tuple, Dict
 
 from credsweeper.common.constants import Chars
 from credsweeper.utils.hop_stat import HopStat
@@ -18,7 +17,7 @@ def pool_initializer() -> None:
     signal.signal(signal.SIGINT, signal.SIG_IGN)
 
 
-def evaluate_avg(size) -> Tuple[Tuple[float, float], Tuple[float, float]]:
+def evaluate_avg(size) -> tuple[tuple[float, float], tuple[float, float]]:
     hops = []
     devs = []
     for i in range(ITERATIONS):
@@ -34,7 +33,7 @@ def evaluate_avg(size) -> Tuple[Tuple[float, float], Tuple[float, float]]:
 
 if __name__ == "__main__":
     try:
-        stats: Dict[int, Tuple[float, float]] = {}
+        stats: dict[int, tuple[float, float]] = {}
         sizes = [8, 10, 15, 16, 20, 24, 25, 32, 40, 50, 64]
         start_time = time.time()
 

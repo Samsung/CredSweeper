@@ -1,7 +1,6 @@
 import copy
 import re
 import unittest
-from typing import Tuple
 
 import numpy as np
 
@@ -34,7 +33,7 @@ class TestMlValidator(unittest.TestCase):
         config_dict["confidence"] = "weak"
         self.config = Config(config_dict)
 
-    def validate(self, _candidate: Candidate) -> Tuple[bool, float]:
+    def validate(self, _candidate: Candidate) -> tuple[bool, float]:
         """Validate single credential candidate."""
         candidate_key = CandidateKey(_candidate.line_data_list[0])
         sample_as_batch = [(candidate_key, [_candidate])]

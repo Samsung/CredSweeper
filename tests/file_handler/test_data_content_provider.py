@@ -3,7 +3,6 @@ import os
 import tempfile
 import unittest
 import zipfile
-from typing import List
 
 from credsweeper.app import CredSweeper
 from credsweeper.credentials.candidate import Candidate
@@ -67,7 +66,7 @@ class DataContentProviderTest(unittest.TestCase):
             content_provider = FilesProvider([SAMPLES_PATH])
             file_extractors = content_provider.get_scannable_files(cs.config)
             self.assertLess(1, len(file_extractors))
-            samples_scan_results: List[Candidate] = []
+            samples_scan_results: list[Candidate] = []
             for file_extractor in file_extractors:
                 samples_scan_results.extend(cs.file_scan(file_extractor))
             len_samples_scan_results = len(samples_scan_results)

@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from credsweeper.file_handler.string_content_provider import StringContentProvider
@@ -9,7 +7,7 @@ from .common import BaseTestCommentRule, BaseTestNoQuotesRule, BaseTestRule
 class TestToken(BaseTestRule):
 
     @pytest.fixture(params=[["gi_reo_gi_token = \"@@cacklecackle_gi_reo_gi@@\""]])
-    def lines(self, request) -> List[str]:
+    def lines(self, request) -> list[str]:
         return request.param
 
     @pytest.fixture
@@ -20,7 +18,7 @@ class TestToken(BaseTestRule):
 class TestTokenNoQuotes(BaseTestNoQuotesRule):
 
     @pytest.fixture(params=[["gi_reo_gi_token = @@cacklecackle_gi_reo_gi@@"]])
-    def lines(self, request) -> List[str]:
+    def lines(self, request) -> list[str]:
         return request.param
 
     @pytest.fixture
@@ -31,7 +29,7 @@ class TestTokenNoQuotes(BaseTestNoQuotesRule):
 class TestTokenComment(BaseTestCommentRule):
 
     @pytest.fixture(params=[["# gi_reo_gi_token = @@cacklecackle_gi_reo_gi@@"]])
-    def lines(self, request) -> List[str]:
+    def lines(self, request) -> list[str]:
         return request.param
 
     @pytest.fixture
@@ -42,7 +40,7 @@ class TestTokenComment(BaseTestCommentRule):
 class TestTokenWhitespaceBeforeQuote:
 
     @pytest.fixture
-    def lines(self) -> List[str]:
+    def lines(self) -> list[str]:
         lines = "    \"gi_reo_gi_token\": \"@@cacklecackle_gi_reo_gi@@\"".splitlines()
         return lines
 

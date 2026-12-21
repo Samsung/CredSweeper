@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from .common import BaseTestRule
@@ -21,7 +19,7 @@ class TestPyPiApiToken(BaseTestRule):
             "X0AAAYgNJxF-my_lC6DUayAYu3KhiASbVvQA8FLI7wo-OkXoLs"  #
         ]
     ])
-    def lines(self, request) -> List[str]:
+    def lines(self, request) -> list[str]:
         return request.param
 
     @pytest.fixture

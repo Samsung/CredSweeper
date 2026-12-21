@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from credsweeper.file_handler.string_content_provider import StringContentProvider
@@ -59,7 +57,7 @@ class TestPemKey(BaseTestRule):
             '"-----END RSA PRIVATE KEY-----"]'  #
         ]
     ])
-    def lines(self, request) -> List[str]:
+    def lines(self, request) -> list[str]:
         return request.param
 
     @pytest.fixture
@@ -79,7 +77,7 @@ class TestEmptyPemKey:
         ],
         ["-----BEGIN RSA PRIVATE KEY-----", "...", "-----END RSA PRIVATE KEY-----"],
     ])
-    def lines(self, request) -> List[str]:
+    def lines(self, request) -> list[str]:
         return request.param
 
     @pytest.fixture
