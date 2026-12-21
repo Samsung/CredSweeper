@@ -98,7 +98,7 @@ def confidence_levels(confidence_level: str) -> Confidence:
         f"Confidence level provided: {confidence_level} -- must be one of: {' | '.join([i.value for i in Confidence])}")
 
 
-def parse_arguments(argv: List[str]) -> Namespace:
+def parse_arguments(argv: list[str]) -> Namespace:
     """All CLI arguments are defined here"""
     parser = ArgumentParser(prog="python -m credsweeper")
     single_banner_argument = 1 == len(argv) and "--banner" == argv[0]

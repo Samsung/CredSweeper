@@ -27,7 +27,7 @@ class Bzip2Scanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Extracts data from bzip2 archive and launches data_scan"""
         try:
             if data_provider.file_type.endswith((".bz2", ".tb2", ".tbz")):

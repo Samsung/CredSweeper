@@ -11,7 +11,7 @@ class ValueDictionaryKeywordCheck(Filter):
     """Check that no word from dictionary present in the candidate value."""
 
     def __init__(self, config: Config | None = None) -> None:
-        self.keywords: List[Tuple[str, str, str, int]] = [(x, x.capitalize(), x.upper(), len(x))
+        self.keywords: list[Tuple[str, str, str, int]] = [(x, x.capitalize(), x.upper(), len(x))
                                                           for x in static_keyword_checklist.keyword_list]
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

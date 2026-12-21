@@ -3,7 +3,7 @@ from typing import List
 from credsweeper.credentials.candidate import Candidate
 
 
-def augment_candidates(candidates: List[Candidate], new_candidates: List[Candidate]):
+def augment_candidates(candidates: list[Candidate], new_candidates: list[Candidate]):
     """
     Augments candidates with new_candidates if value of line data is not present in the candidates
 

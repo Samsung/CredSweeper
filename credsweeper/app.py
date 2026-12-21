@@ -412,9 +412,9 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def files_scan(self, content_providers: Sequence[ContentProvider]) -> List[Candidate]:
+    def files_scan(self, content_providers: Sequence[ContentProvider]) -> list[Candidate]:
         """Auxiliary method for scan one sequence from pool in multiprocessing"""
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         for provider in content_providers:
             if self.__progress_queue:
                 self.__progress_queue.put(1)
@@ -430,7 +430,7 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def file_scan(self, content_provider: ContentProvider) -> List[Candidate]:
+    def file_scan(self, content_provider: ContentProvider) -> list[Candidate]:
         """Run scanning of file from 'file_provider'.
 
         Args:
@@ -440,7 +440,7 @@ class CredSweeper:
             list of credential candidates from scanned file
 
         """
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         start_time = time.perf_counter()
         logger.debug("Started scanning file: %s %s", content_provider.file_path, content_provider.info)
 
@@ -472,9 +472,9 @@ class CredSweeper:
             logger.debug("Purged %s duplicates", purged)
         if self._use_ml_validation():
             logger.debug("Grouping %s candidates", len(self.credential_manager.candidates))
-            new_cred_list: List[Candidate] = []
+            new_cred_list: list[Candidate] = []
             cred_groups = self.credential_manager.group_credentials()
-            ml_cred_groups: List[Tuple[CandidateKey, List[Candidate]]] = []
+            ml_cred_groups: list[Tuple[CandidateKey, list[Candidate]]] = []
             for group_key, group_candidates in cred_groups.items():
                 # Analyze with ML if any candidate in group require ML
                 for candidate in group_candidates:
@@ -578,10 +578,10 @@ class CredSweeper:
                 print(credential.to_str(hashed=self.hashed, subtext=self.subtext))
 
     @staticmethod
-    def scan_time_limit(file_scan, provider: ContentProvider, time_limit: float) -> List[Candidate]:
+    def scan_time_limit(file_scan, provider: ContentProvider, time_limit: float) -> list[Candidate]:
         """Run file scan with a time limit."""
         start_time = time.perf_counter()
-        _queue: queue.Queue[Union[Exception, List[Candidate]]] = queue.Queue()
+        _queue: queue.Queue[Union[Exception, list[Candidate]]] = queue.Queue()
 
         def time_limited_thread(_provider):
             try:

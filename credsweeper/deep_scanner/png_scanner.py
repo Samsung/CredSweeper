@@ -71,10 +71,10 @@ class PngScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Tries to scan each row as structure with column name in key"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for offset, chunk_type, data in PngScanner.yield_png_chunks(data_provider.data):
                 png_content_provider = DataContentProvider(data=data,
                                                            file_path=data_provider.file_path,

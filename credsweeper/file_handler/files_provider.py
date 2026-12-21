@@ -81,7 +81,7 @@ class FilesProvider(AbstractProvider):
             preprocessed file objects for analysis
 
         """
-        content_provider_list: List[ContentProvider] = []
+        content_provider_list: list[ContentProvider] = []
         for path in self.paths:
             if isinstance(path, (str, Path)):
                 all_files = get_files_to_scan(config, path)

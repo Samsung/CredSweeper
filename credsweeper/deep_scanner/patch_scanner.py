@@ -28,10 +28,10 @@ class PatchScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Tries to scan EML with text representation"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             # common limitation
             new_limit_size = recursive_limit_size - len(data_provider.data)
             # ADDED

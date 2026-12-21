@@ -214,7 +214,7 @@ def drill(args: Namespace) -> Tuple[int, int]:
     return total_credentials, total_commits
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: Optional[list[str]] = None) -> int:
     """Main function"""
     start_time = time.perf_counter()
     result = EXIT_FAILURE

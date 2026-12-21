@@ -75,10 +75,10 @@ class DocxScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Tries to scan DOCX text with splitting by lines"""
         try:
-            docx_lines: List[str] = []
+            docx_lines: list[str] = []
 
             doc = docx.Document(io.BytesIO(data_provider.data))
             for block in self._iter_block_items(doc):

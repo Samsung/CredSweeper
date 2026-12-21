@@ -11,7 +11,7 @@ class CredentialManager:
     """The manager allows you to store, add and delete separate credit candidates."""
 
     def __init__(self) -> None:
-        self.candidates: List[Candidate] = []
+        self.candidates: list[Candidate] = []
 
     def clear_credentials(self) -> None:
         """Clear credential candidates stored in the manager."""
@@ -26,7 +26,7 @@ class CredentialManager:
         """
         return len(self.candidates)
 
-    def get_credentials(self) -> List[Candidate]:
+    def get_credentials(self) -> list[Candidate]:
         """Get all credential candidates stored in the manager.
 
         Return:
@@ -35,7 +35,7 @@ class CredentialManager:
         """
         return self.candidates
 
-    def set_credentials(self, candidates: List[Candidate]) -> None:
+    def set_credentials(self, candidates: list[Candidate]) -> None:
         """Remove all current credentials candidates from the manager and add new credentials.
 
         Args:
@@ -62,7 +62,7 @@ class CredentialManager:
         """
         self.candidates.remove(candidate)
 
-    def extend_credentials(self, candidates: List[Candidate]) -> None:
+    def extend_credentials(self, candidates: list[Candidate]) -> None:
         """Add credential candidate to the manager.
 
         Args:

@@ -15,8 +15,8 @@ class HtmlExtractor:
     """Implements HTML convertion to read lines if possible"""
 
     def __init__(self):
-        self.__lines: List[str] = []
-        self.__line_numbers: List[int] = []
+        self.__lines: list[str] = []
+        self.__line_numbers: list[int] = []
         # the size is used to limit extra memory consumption during html combination
         self.__html_lines_size = 0
 
@@ -27,8 +27,8 @@ class HtmlExtractor:
         # use not stripped get_text, otherwise all format is cleaned
         cell_text = cell.get_text()
         cell_lines = cell_text.splitlines()
-        line_numbers: List[int] = []
-        stripped_lines: List[str] = []
+        line_numbers: list[int] = []
+        stripped_lines: list[str] = []
         for offset, line in enumerate(cell_lines):
             if stripped_line := line.strip():
                 line_numbers.append(cell.sourceline + offset)
@@ -45,10 +45,10 @@ class HtmlExtractor:
         return None
 
     @staticmethod
-    def render(html: BeautifulSoup) -> Tuple[List[int], List[str], int]:
+    def render(html: BeautifulSoup) -> Tuple[list[int], list[str], int]:
         """simple parse as it is displayed to user and appends the lines"""
-        line_numbers: List[int] = []
-        lines: List[str] = []
+        line_numbers: list[int] = []
+        lines: list[str] = []
         lines_size = 0
         # use dedicated variable to deal with yapf and flake
         tags_to_split = [
@@ -92,7 +92,7 @@ class HtmlExtractor:
         if HtmlExtractor._table_depth_reached(table, depth):
             logger.warning("Recursive depth limit was reached during HTML table combinations")
             return
-        table_header: Optional[List[str | None]] = None
+        table_header: Optional[list[str | None]] = None
         rowspan_columns = []
         for tr in table.find_all("tr"):
             if recursive_limit_size < self.__html_lines_size:
@@ -216,7 +216,7 @@ class HtmlExtractor:
             depth: int,  #
             recursive_limit_size: int,  #
             keywords_required_substrings_check: Callable[[str], bool],  #
-    ) -> Optional[Tuple[List[str], List[int], int]]:
+    ) -> Optional[Tuple[list[str], list[int], int]]:
         """Tries to read data as HTML
 
         Return:

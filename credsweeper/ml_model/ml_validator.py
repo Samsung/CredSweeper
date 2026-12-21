@@ -182,7 +182,7 @@ class MlValidator:
             return result[0]
         raise RuntimeError(f"Unexpected type {type(result[0])}")
 
-    def extract_common_features(self, candidates: List[Candidate]) -> np.ndarray:
+    def extract_common_features(self, candidates: list[Candidate]) -> np.ndarray:
         """Extract features that are guaranteed to be the same for all candidates on the same line with same value."""
         feature_array: np.ndarray = np.array([], dtype=np.float32)
         # Extract features from credential candidate
@@ -194,7 +194,7 @@ class MlValidator:
             feature_array = np.append(feature_array, new_feature)
         return feature_array
 
-    def extract_unique_features(self, candidates: List[Candidate]) -> np.ndarray:
+    def extract_unique_features(self, candidates: list[Candidate]) -> np.ndarray:
         """Extract features that can be different between candidates. Join them with or operator."""
         feature_array: np.ndarray = np.array([], dtype=np.int8)
         default_candidate = candidates[0]
@@ -211,7 +211,7 @@ class MlValidator:
                 feature_array = feature_array | new_feature
         return feature_array
 
-    def get_group_features(self, candidates: List[Candidate]) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    def get_group_features(self, candidates: list[Candidate]) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """
         `np.newaxis` used to add new dimension if front, so input will be treated as a batch
         """
@@ -233,7 +233,7 @@ class MlValidator:
         feature_array = self.extract_features(candidates)
         return line_input, variable_input, value_input, feature_array
 
-    def extract_features(self, candidates: List[Candidate]) -> np.ndarray:
+    def extract_features(self, candidates: list[Candidate]) -> np.ndarray:
         """extracts common and unique features from list of candidates"""
         common_features = self.extract_common_features(candidates)
         unique_features = self.extract_unique_features(candidates)
@@ -254,7 +254,7 @@ class MlValidator:
 
     def validate_groups(
         self,
-        group_list: List[Tuple[CandidateKey, List[Candidate]]],
+        group_list: list[Tuple[CandidateKey, list[Candidate]]],
         batch_size: int,
         progress_callback: Optional[Callable[[str, int, int], None]],
     ) -> Tuple[np.ndarray, np.ndarray]:

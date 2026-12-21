@@ -11,7 +11,7 @@ from credsweeper.ml_model.features.word_in import WordIn
 class WordInPath(WordIn):
     """Categorical feature that corresponds to words in path (POSIX, lowercase)"""
 
-    def __call__(self, candidates: List[Candidate]) -> np.ndarray:
+    def __call__(self, candidates: list[Candidate]) -> np.ndarray:
         # actually there must be one path because the candidates are grouped before
         if file_path := candidates[0].line_data_list[0].path:
             path = Path(file_path)

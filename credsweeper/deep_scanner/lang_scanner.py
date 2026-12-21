@@ -58,7 +58,7 @@ class LangScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Tries to represent data as markup language and scan as structure"""
 
         new_limit = recursive_limit_size - len(data_provider.data)

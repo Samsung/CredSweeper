@@ -25,10 +25,10 @@ class PickleScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Extracts arguments only for safe disassembled pickle"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for opcode_info, arg, pos in pickletools.genops(data_provider.data):
                 if arg is None or isinstance(arg, (int, float)):
                     # skip unsupported simple data

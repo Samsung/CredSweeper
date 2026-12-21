@@ -23,7 +23,7 @@ class MultiPattern(ScanType):
     MAX_SEARCH_MARGIN = 10
 
     @classmethod
-    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> List[Candidate]:
+    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> list[Candidate]:
         """Check if multiline credential present if the file within MAX_SEARCH_MARGIN range from current line_num.
 
         Args:
@@ -55,7 +55,7 @@ class MultiPattern(ScanType):
         return [x for x in candidates if 1 < len(x.line_data_list)]
 
     @classmethod
-    def get_line_positions(cls, line_pos: int, target: AnalysisTarget) -> List[int]:
+    def get_line_positions(cls, line_pos: int, target: AnalysisTarget) -> list[int]:
         """Returns list of line positions to be scanned for second part of multi-pattern rule in a priority order."""
         if 0 <= line_pos < target.lines_len:
             # the same line is first
@@ -96,7 +96,7 @@ class MultiPattern(ScanType):
 
     @classmethod
     def _scan(cls, config: Config, candidate: Candidate, candi_line_pos: int, target: AnalysisTarget,
-              pattern: re.Pattern, filters: List[Filter]) -> bool:
+              pattern: re.Pattern, filters: list[Filter]) -> bool:
         """Search for second pattern in multi-pattern rule.
 
         Automatically update candidate with detected line if any.

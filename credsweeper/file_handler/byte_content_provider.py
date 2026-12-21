@@ -32,7 +32,7 @@ class ByteContentProvider(ContentProvider):
         """
         super().__init__(file_path=file_path, file_type=file_type, info=info)
         self.__data = content
-        self.__lines: Optional[List[str]] = None
+        self.__lines: Optional[list[str]] = None
 
     @cached_property
     def data(self) -> bytes | None:
@@ -49,7 +49,7 @@ class ByteContentProvider(ContentProvider):
             delattr(self, "lines")
 
     @cached_property
-    def lines(self) -> List[str]:
+    def lines(self) -> list[str]:
         """lines RO getter for ByteContentProvider"""
         if self.__lines is None:
             text = Util.decode_text(self.__data)

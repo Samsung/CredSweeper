@@ -14,10 +14,10 @@ class FileExtension(WordIn):
 
     """
 
-    def __init__(self, extensions: List[str]) -> None:
+    def __init__(self, extensions: list[str]) -> None:
         super().__init__(words=extensions)
 
-    def __call__(self, candidates: List[Candidate]) -> np.ndarray:
+    def __call__(self, candidates: list[Candidate]) -> np.ndarray:
         extension_set = set(candidate.line_data_list[0].file_type.lower() for candidate in candidates)
         return self.word_in_(extension_set)
 

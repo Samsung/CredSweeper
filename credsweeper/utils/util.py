@@ -54,7 +54,7 @@ class Util:
         return extensions.lower() if lower else extensions
 
     @staticmethod
-    def get_regex_combine_or(re_strs: List[str]) -> str:
+    def get_regex_combine_or(re_strs: list[str]) -> str:
         """Routine combination for regex 'or'"""
         result = "(?:"
 
@@ -178,7 +178,7 @@ class Util:
         return result
 
     @staticmethod
-    def read_file(path: Union[str, Path], encodings: Optional[List[str]] = None) -> List[str]:
+    def read_file(path: Union[str, Path], encodings: Optional[list[str]] = None) -> list[str]:
         """Read the file content using different encodings.
 
         Try to read the contents of the file according to the list of encodings "encodings" as soon as reading
@@ -198,7 +198,7 @@ class Util:
         return []
 
     @staticmethod
-    def decode_text(content: bytes | None, encodings: Optional[List[str]] = None) -> str | None:
+    def decode_text(content: bytes | None, encodings: Optional[list[str]] = None) -> str | None:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"
@@ -248,12 +248,12 @@ class Util:
         return None
 
     @staticmethod
-    def split_text(text: str) -> List[str]:
+    def split_text(text: str) -> list[str]:
         """Splits a text into lines, handling all common line endings (e.g., LF, CRLF, CR)."""
         return text.replace("\r\n", '\n').replace('\r', '\n').split('\n')
 
     @staticmethod
-    def decode_bytes(content: bytes | None, encodings: Optional[List[str]] = None) -> List[str]:
+    def decode_bytes(content: bytes | None, encodings: Optional[list[str]] = None) -> list[str]:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"
@@ -328,7 +328,7 @@ class Util:
         return None
 
     @staticmethod
-    def get_xml_from_lines(xml_lines: List[str]) -> Tuple[List[str], List[int]]:
+    def get_xml_from_lines(xml_lines: list[str]) -> Tuple[list[str], list[int]]:
         """Parse xml data from list of string and return List of str.
 
         Args:
@@ -466,7 +466,7 @@ class Util:
         return False
 
     @staticmethod
-    def get_chunks(line_len: int) -> List[Tuple[int, int]]:
+    def get_chunks(line_len: int) -> list[Tuple[int, int]]:
         """Returns chunks positions for given line length"""
         # line length is over MAX_LINE_LENGTH already
         chunks = [(0, CHUNK_SIZE)]

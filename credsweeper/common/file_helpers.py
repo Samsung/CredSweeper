@@ -60,7 +60,7 @@ def should_exclude_file(config: Config, path: str) -> bool:
     return False
 
 
-def get_files_to_scan(config: Config, path: Union[str, Path]) -> List[str]:
+def get_files_to_scan(config: Config, path: Union[str, Path]) -> list[str]:
     """
     Collects paths of files that should be scanned.
 

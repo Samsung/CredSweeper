@@ -54,7 +54,7 @@ class DiffContentProvider(ContentProvider):
             self,  #
             file_path: str,  #
             change_type: DiffRowType,  #
-            diff: List[DiffDict]) -> None:
+            diff: list[DiffDict]) -> None:
         super().__init__(file_path=file_path, info=f"{file_path}:{change_type.value}")
         self.__change_type = change_type
         self.__diff = diff
@@ -65,7 +65,7 @@ class DiffContentProvider(ContentProvider):
         raise NotImplementedError(__name__)
 
     @cached_property
-    def diff(self) -> List[DiffDict]:
+    def diff(self) -> list[DiffDict]:
         """diff getter for DiffContentProvider"""
         return self.__diff
 
@@ -76,7 +76,7 @@ class DiffContentProvider(ContentProvider):
             delattr(self, "diff")
 
     @staticmethod
-    def parse_lines_data(change_type: DiffRowType, lines_data: List[DiffRowData]) -> Tuple[List[int], List[str]]:
+    def parse_lines_data(change_type: DiffRowType, lines_data: list[DiffRowData]) -> Tuple[list[int], list[str]]:
         """Parse diff lines data.
 
         Return list of line numbers with change type "self.change_type" and list of all lines in file
@@ -100,7 +100,7 @@ class DiffContentProvider(ContentProvider):
         return change_numbs, all_lines
 
     @staticmethod
-    def patch2files_diff(raw_patch: List[str], change_type: DiffRowType) -> Dict[str, List[DiffDict]]:
+    def patch2files_diff(raw_patch: list[str], change_type: DiffRowType) -> Dict[str, list[DiffDict]]:
         """Generate files changes from patch for added or deleted filepaths.
 
         Args:
@@ -122,14 +122,14 @@ class DiffContentProvider(ContentProvider):
         if not raw_patch:
             return {}
 
-        added_files: Dict[str, List[DiffDict]] = {}
-        deleted_files: Dict[str, List[DiffDict]] = {}
+        added_files: Dict[str, list[DiffDict]] = {}
+        deleted_files: Dict[str, list[DiffDict]] = {}
         try:
             for patch in whatthepatch.parse_patch(raw_patch):
                 if patch.changes is None:
                     logger.warning("Patch '%s' cannot be scanned", str(patch.header))
                     continue
-                changes: List[DiffDict] = []
+                changes: list[DiffDict] = []
                 for change in patch.changes:
                     change_dict = cast(DiffDict, change._asdict())
                     changes.append(change_dict)
@@ -152,7 +152,7 @@ class DiffContentProvider(ContentProvider):
     def preprocess_diff_rows(
             added_line_number: int | None,  #
             deleted_line_number: int | None,  #
-            line: str) -> List[DiffRowData]:
+            line: str) -> list[DiffRowData]:
         """Auxiliary function to extend diff changes.
 
         Args:
@@ -164,7 +164,7 @@ class DiffContentProvider(ContentProvider):
             diff rows data with as list of row change type, line number, row content
 
         """
-        rows_data: List[DiffRowData] = []
+        rows_data: list[DiffRowData] = []
         if isinstance(added_line_number, int):
             # indicates line was inserted
             rows_data.append(DiffRowData(DiffRowType.ADDED, added_line_number, line))
@@ -183,7 +183,7 @@ class DiffContentProvider(ContentProvider):
         return False
 
     @staticmethod
-    def preprocess_file_diff(changes: List[DiffDict]) -> List[DiffRowData]:
+    def preprocess_file_diff(changes: list[DiffDict]) -> list[DiffRowData]:
         """Generate changed file rows from diff data with changed lines (e.g. marked + or - in diff).
 
         Args:

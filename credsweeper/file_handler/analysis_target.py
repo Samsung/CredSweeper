@@ -10,8 +10,8 @@ class AnalysisTarget:
     def __init__(
         self,
         line_pos: int,
-        lines: List[str],
-        line_nums: List[int],
+        lines: list[str],
+        line_nums: list[int],
         descriptor: Descriptor,
         line: str | None = None,
         offset: int | None = None,
@@ -64,7 +64,7 @@ class AnalysisTarget:
         return self.line_lower.strip()
 
     @cached_property
-    def lines(self) -> List[str]:
+    def lines(self) -> list[str]:
         """cached value"""
         return self.__lines
 
@@ -84,7 +84,7 @@ class AnalysisTarget:
         return self.__line_nums[self.__line_pos]
 
     @cached_property
-    def line_nums(self) -> List[int]:
+    def line_nums(self) -> list[int]:
         """cached value"""
         return self.__line_nums
 

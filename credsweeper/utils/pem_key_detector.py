@@ -56,7 +56,7 @@ class PemKeyDetector:
             if barrier not in PemKeyDetector.BASE64_CHARS_SET:
                 self._barrier = barrier
 
-    def detect(self, first_line: LineData, target: AnalysisTarget) -> List[LineData]:
+    def detect(self, first_line: LineData, target: AnalysisTarget) -> list[LineData]:
         """Detects PEM key in single line and with iterative for next lines according
         https://www.rfc-editor.org/rfc/rfc7468
 
@@ -68,8 +68,8 @@ class PemKeyDetector:
             List of LineData with found PEM
 
         """
-        line_data_list: List[LineData] = []
-        key_data_list: List[str] = []
+        line_data_list: list[LineData] = []
+        key_data_list: list[str] = []
         # escaped key in one line with prefixes
         pem_end_limit = min(target.line_len, first_line.value_start + PemKeyDetector.MAX_PEM_LENGTH)
         first_line_end_pattern_start = target.line.find(PEM_END_PATTERN, first_line.value_start, pem_end_limit)
@@ -133,7 +133,7 @@ class PemKeyDetector:
         return []
 
     @staticmethod
-    def finalize(line_data_list: List[LineData], key_data_list: List[str], last_line: str) -> List[LineData]:
+    def finalize(line_data_list: list[LineData], key_data_list: list[str], last_line: str) -> list[LineData]:
         """Checks collected key_data according the key type"""
         if len(key_data_list) < len(line_data_list):
             PemKeyDetector.sanitize_line_data_list(line_data_list, key_data_list, last_line)
@@ -163,7 +163,7 @@ class PemKeyDetector:
         return []
 
     @staticmethod
-    def sanitize_line_data_list(line_data_list: List[LineData], key_data_list: List[str], last_line: str):
+    def sanitize_line_data_list(line_data_list: list[LineData], key_data_list: list[str], last_line: str):
         """Sanitize line_data_list to keep only valuable values"""
         for value in key_data_list:
             if 64 <= len(value):

@@ -29,7 +29,7 @@ class DataContentProvider(ContentProvider):
         super().__init__(file_path=file_path, file_type=file_type, info=info)
         self.__data = data
         self.__text: str | None = None
-        self.__lines: Optional[List[str]] = None
+        self.__lines: Optional[list[str]] = None
 
     @cached_property
     def data(self) -> bytes | None:
@@ -56,7 +56,7 @@ class DataContentProvider(ContentProvider):
         return self.__text
 
     @cached_property
-    def lines(self) -> List[str]:
+    def lines(self) -> list[str]:
         """lines RO getter for DataContentProvider"""
         if self.__lines is None:
             self.__lines = Util.split_text(self.text)

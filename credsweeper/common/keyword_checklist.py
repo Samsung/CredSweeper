@@ -26,7 +26,7 @@ class KeywordChecklist:
         return self.__keyword_set
 
     @cached_property
-    def keyword_list(self) -> List[str]:
+    def keyword_list(self) -> list[str]:
         """Get list with keywords in descended order of length"""
         return self.__keyword_list
 

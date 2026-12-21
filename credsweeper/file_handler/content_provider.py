@@ -81,8 +81,8 @@ class ContentProvider(ABC):
     def lines_to_targets(
             self,  #
             min_len: int,
-            lines: List[str],  #
-            line_nums: Optional[List[int]] = None) -> Generator[AnalysisTarget, None, None]:
+            lines: list[str],  #
+            line_nums: Optional[list[int]] = None) -> Generator[AnalysisTarget, None, None]:
         """Creates list of targets with multiline concatenation"""
         lines_range = range(len(lines))
         if line_nums is None or len(line_nums) != len(lines):

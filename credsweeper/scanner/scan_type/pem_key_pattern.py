@@ -17,7 +17,7 @@ class PemKeyPattern(ScanType):
     """Scanner detects single PEM private key in target from current line"""
 
     @classmethod
-    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> List[Candidate]:
+    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> list[Candidate]:
         """Check if target is a PEM key
 
         Args:

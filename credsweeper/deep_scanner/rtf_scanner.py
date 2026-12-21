@@ -26,7 +26,7 @@ class RtfScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def get_lines(text: str) -> List[str]:
+    def get_lines(text: str) -> list[str]:
         """Extracts text lines from RTF format"""
         rtf_text = striprtf.rtf_to_text(text)
         lines = Util.split_text(rtf_text)
@@ -36,7 +36,7 @@ class RtfScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Scans data as RTF"""
         try:
             string_data_provider = StringContentProvider(lines=RtfScanner.get_lines(data_provider.text),

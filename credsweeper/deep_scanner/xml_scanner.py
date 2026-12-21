@@ -40,9 +40,9 @@ class XmlScanner(AbstractScanner, ABC):
                     return True
         return False
 
-    def represent_xml_as_structure(self, lines: List[str]) -> List[str | dict]:
+    def represent_xml_as_structure(self, lines: list[str]) -> list[str | dict]:
         """Parse XML to structure with possible tag combination"""
-        structure: List[str | dict] = []
+        structure: list[str | dict] = []
         for element in etree.fromstringlist(lines).iter():
             if text := Util.extract_element_data(element, "text"):
                 if len(text) < DEFAULT_PATTERN_LEN:
@@ -54,10 +54,10 @@ class XmlScanner(AbstractScanner, ABC):
                     structure.append(text)
         return structure
 
-    def represent_xml_as_text(self, lines: List[str]) -> Tuple[List[str], List[int]]:
+    def represent_xml_as_text(self, lines: list[str]) -> Tuple[list[str], list[int]]:
         """Parse XML to structure with possible tag combination"""
-        structure: List[str] = []
-        line_numbers: List[int] = []
+        structure: list[str] = []
+        line_numbers: list[int] = []
         for element in etree.fromstringlist(lines).iter():
             if text := Util.extract_element_data(element, "text"):
                 if len(text) < DEFAULT_PATTERN_LEN:
@@ -76,7 +76,7 @@ class XmlScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Tries to represent data as XML text and scan as text lines"""
         try:
             if 0 == depth:

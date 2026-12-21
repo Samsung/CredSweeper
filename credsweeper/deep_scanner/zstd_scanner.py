@@ -93,7 +93,7 @@ class ZstdScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Decompress data from zstd archive and launch recursive_scan for the result"""
         try:
             if data_provider.file_type.endswith(".zst"):

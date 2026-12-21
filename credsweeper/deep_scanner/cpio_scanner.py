@@ -139,10 +139,10 @@ class CpioScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Extracts data file from .ar (cpioian) archive and launches data_scan"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for data_start, name, data in CpioScanner.walk_cpio(data_provider.data, recursive_limit_size):
                 cpio_content_provider = DataContentProvider(data=data,
                                                             file_path=data_provider.file_path,

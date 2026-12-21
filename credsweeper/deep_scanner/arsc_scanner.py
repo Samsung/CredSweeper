@@ -56,7 +56,7 @@ class ArscScanner(AbstractScanner, ABC):
         return txt.split('\0', maxsplit=1)[0]
 
     @staticmethod
-    def parse_string_pool(buf: bytes, pos: int) -> List[str]:
+    def parse_string_pool(buf: bytes, pos: int) -> list[str]:
         """Parses STRING_POOL chunk located at offset `pos`, returns list of strings."""
         _, hdr_size, _size = ArscScanner.CHUNK_HEADER.unpack_from(buf, pos)
         count, _styles, flags, strings_start, _ = struct.unpack_from("<IIIII", buf, pos + 8)
@@ -173,10 +173,10 @@ class ArscScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Extracts strings from .arsc and launches recursive scan for each"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for offset, ctype, name, data in ArscScanner.walk_arsc(data_provider.data):
                 arsc_content_provider = DataContentProvider(
                     data=data,

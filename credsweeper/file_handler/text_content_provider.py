@@ -29,7 +29,7 @@ class TextContentProvider(ContentProvider):
         _path = str(file_path[0]) if isinstance(file_path, tuple) else str(file_path)
         self.__io = file_path[1] if isinstance(file_path, tuple) else None
         self.__data: bytes | None = None
-        self.__lines: Optional[List[str]] = None
+        self.__lines: Optional[list[str]] = None
         super().__init__(file_path=_path, file_type=file_type, info=info)
 
     @cached_property
@@ -54,7 +54,7 @@ class TextContentProvider(ContentProvider):
             self.__io.close()
 
     @cached_property
-    def lines(self) -> Optional[List[str]]:
+    def lines(self) -> Optional[list[str]]:
         """lines getter for TextContentProvider"""
         if self.__lines is None:
             text = Util.decode_text(self.data)
@@ -76,8 +76,8 @@ class TextContentProvider(ContentProvider):
             list of analysis targets based on every row in file
 
         """
-        lines: Optional[List[str]] = None
-        line_nums: Optional[List[int]] = None
+        lines: Optional[list[str]] = None
+        line_nums: Optional[list[int]] = None
 
         if Util.get_extension(self.file_path) == ".xml":
             try:

@@ -149,10 +149,10 @@ class DeepScanner(
         return None
 
     @staticmethod
-    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> Tuple[List[Any], List[Any]]:
+    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> Tuple[list[Any], list[Any]]:
         """Returns possibly scan methods for the data depends on content and fallback scanners"""
-        deep_scanners: List[Any] = []
-        fallback_scanners: List[Any] = []
+        deep_scanners: list[Any] = []
+        fallback_scanners: list[Any] = []
         data = data_provider.data
         if not data or not isinstance(data, (bytes, bytearray)) or len(data) < MIN_DATA_LEN:
             # Guard clause: reject empty or invalid input data early

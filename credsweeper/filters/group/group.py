@@ -51,11 +51,11 @@ class Group(ABC):
             self.__filters = []
 
     @property
-    def filters(self) -> List[Filter]:
+    def filters(self) -> list[Filter]:
         """property getter"""
         return self.__filters
 
     @filters.setter
-    def filters(self, filters: List[Filter]) -> None:
+    def filters(self, filters: list[Filter]) -> None:
         """property setter"""
         self.__filters = filters

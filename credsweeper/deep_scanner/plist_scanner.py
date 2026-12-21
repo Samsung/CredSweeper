@@ -27,7 +27,7 @@ class PlistScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Extracts data file from property list data and scan like a structure"""
         try:
             structure = plistlib.load(io.BytesIO(data_provider.data))

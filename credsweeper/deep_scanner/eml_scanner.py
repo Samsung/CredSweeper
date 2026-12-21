@@ -31,10 +31,10 @@ class EmlScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> Optional[list[Candidate]]:
         """Tries to scan EML with text representation"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             msg = email.message_from_bytes(data_provider.data)
             for part in msg.walk():
                 content_type = part.get_content_type()
