@@ -1,10 +1,8 @@
 import datetime
 from argparse import Namespace
-from typing import Optional
 
 import pytest
 
-from credsweeper.common.constants import Severity
 from credsweeper.config.config import Config
 from credsweeper.paths import DEFAULT_CONFIG_PATH, DEFAULT_RULES_PATH
 from credsweeper.rules.rule import Rule
@@ -49,7 +47,7 @@ def config() -> Config:
 
 
 @pytest.fixture
-def rule(rule_name: str, config: Config) -> Optional[Rule]:
+def rule(rule_name: str, config: Config) -> Rule | None:
     scanner = Scanner(config, DEFAULT_RULES_PATH)
     for rule, scanner in scanner.rules_scanners:
         if rule.rule_name == rule_name:
