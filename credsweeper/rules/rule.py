@@ -2,7 +2,7 @@ import contextlib
 import logging
 import re
 from functools import cached_property
-from typing import Union, Set
+from typing import Union
 
 from credsweeper import filters
 from credsweeper.common.constants import RuleType, Severity, MAX_LINE_LENGTH, Confidence
@@ -219,7 +219,7 @@ class Rule:
             raise ValueError(f"Malformed rule config file. Extra fields: {extra_fields}.")
 
     @cached_property
-    def required_substrings(self) -> Set[str]:
+    def required_substrings(self) -> set[str]:
         """required_substrings getter"""
         return self.__required_substrings
 

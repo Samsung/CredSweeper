@@ -1,5 +1,5 @@
 import re
-from typing import Set, Any
+from typing import Any
 
 from humanfriendly import parse_size
 
@@ -17,11 +17,11 @@ class Config:
         self.exclude_containers: list[str] = config["exclude"]["containers"]
         self.exclude_documents: list[str] = config["exclude"]["documents"]
         self.exclude_extensions: list[str] = config["exclude"]["extension"]
-        self.exclude_lines: Set[str] = set(config["exclude"].get("lines") or [])
+        self.exclude_lines: set[str] = set(config["exclude"].get("lines") or [])
         self.exclude_patterns: list[re.Pattern] = [
             re.compile(pattern) for pattern in (config["exclude"].get("patterns") or [])
         ]
-        self.exclude_values: Set[str] = set(config["exclude"].get("values") or [])
+        self.exclude_values: set[str] = set(config["exclude"].get("values") or [])
         self.source_extensions: list[str] = config["source_ext"]
         self.source_quote_ext: list[str] = config["source_quote_ext"]
         self.find_by_ext_list: list[str] = config["find_by_ext_list"]
