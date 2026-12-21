@@ -1,6 +1,5 @@
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate
@@ -35,7 +34,7 @@ class HtmlScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to represent data as HTML text and scan as text lines"""
 
         try:

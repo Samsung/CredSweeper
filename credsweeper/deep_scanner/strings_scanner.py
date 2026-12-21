@@ -1,6 +1,5 @@
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -22,7 +21,7 @@ class StringsScanner(AbstractScanner, ABC):
         return True
 
     @staticmethod
-    def get_enumerated_lines(data: bytes) -> List[tuple[int, str]]:
+    def get_enumerated_lines(data: bytes) -> list[tuple[int, str]]:
         """Processes binary to found ASCII strings. Use offset instead line number."""
         enumerated_lines = []
         offset = -1
@@ -53,7 +52,7 @@ class StringsScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Scan binary files for ASCII strings"""
         if strings := StringsScanner.get_enumerated_lines(data_provider.data):
             string_data_provider = StringContentProvider(lines=[x[1] for x in strings],

@@ -1,7 +1,6 @@
 import logging
 import re
 from abc import ABC, abstractmethod
-from typing import List
 
 from credsweeper.common.constants import RuleType, MIN_DATA_LEN
 from credsweeper.config.config import Config
@@ -23,7 +22,7 @@ class ScanType(ABC):
 
     @classmethod
     @abstractmethod
-    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> List[Candidate]:
+    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> list[Candidate]:
         """Check if regex pattern defined in a rule is present in a line.
 
         Args:
@@ -39,7 +38,7 @@ class ScanType(ABC):
         raise NotImplementedError()
 
     @classmethod
-    def filtering(cls, target: AnalysisTarget, line_data: LineData, filters: List[Filter]) -> bool:
+    def filtering(cls, target: AnalysisTarget, line_data: LineData, filters: list[Filter]) -> bool:
         """Check if line data should be removed based on filters.
 
         If `use_filters` option is false, always return False
@@ -72,7 +71,7 @@ class ScanType(ABC):
             config: Config,  #
             target: AnalysisTarget,  #
             pattern: re.Pattern,  #
-            filters: List[Filter]) -> List[LineData]:
+            filters: list[Filter]) -> list[LineData]:
         """Check if regex pattern is present in line, and line should not be removed by filters.
 
         Args:
@@ -85,7 +84,7 @@ class ScanType(ABC):
             List of LineData objects if pattern a line and filters do not remove current line. Empty otherwise
 
         """
-        line_data_list: List[LineData] = []
+        line_data_list: list[LineData] = []
         # start - end positions for continuously searching for overlapping pattern
         offsets = [(0, target.line_len)]
 
@@ -146,7 +145,7 @@ class ScanType(ABC):
         return line_data_list
 
     @classmethod
-    def _get_candidates(cls, config: Config, rule: Rule, target: AnalysisTarget) -> List[Candidate]:
+    def _get_candidates(cls, config: Config, rule: Rule, target: AnalysisTarget) -> list[Candidate]:
         """Returns Candidate objects list.
 
         Args:
@@ -159,7 +158,7 @@ class ScanType(ABC):
             and filters defined in rule do not remove current line. Empty list - otherwise
 
         """
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         if config.exclude_lines and target.line_strip in config.exclude_lines:
             return candidates
         for exclude_pattern in config.exclude_patterns:

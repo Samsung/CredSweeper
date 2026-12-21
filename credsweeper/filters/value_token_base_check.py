@@ -1,6 +1,5 @@
 import contextlib
 from abc import abstractmethod
-from typing import Optional
 
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
@@ -26,7 +25,7 @@ class ValueTokenBaseCheck(Filter):
         64: 2.15981241,
     }
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         self.__hop_stat = HopStat()
 
     @staticmethod

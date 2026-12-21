@@ -1,9 +1,7 @@
 import logging
 import re
 from functools import cached_property
-from typing import List, Optional, Generator
-
-from typing_extensions import deprecated
+from typing import Generator
 
 from credsweeper.file_handler.analysis_target import AnalysisTarget
 from credsweeper.file_handler.content_provider import ContentProvider
@@ -12,7 +10,6 @@ from credsweeper.utils.util import Util
 logger = logging.getLogger(__name__)
 
 
-@deprecated("This class will be removed from the public exports and refactored in a future release.")
 class ByteContentProvider(ContentProvider):
     """Allow to scan byte sequence instead of extra reading a file"""
 
@@ -22,9 +19,9 @@ class ByteContentProvider(ContentProvider):
     def __init__(
             self,  #
             content: bytes,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             content: The bytes are transformed to an array of lines with split by new line character.
@@ -32,10 +29,10 @@ class ByteContentProvider(ContentProvider):
         """
         super().__init__(file_path=file_path, file_type=file_type, info=info)
         self.__data = content
-        self.__lines: Optional[List[str]] = None
+        self.__lines: list[str] | None = None
 
     @cached_property
-    def data(self) -> Optional[bytes]:
+    def data(self) -> bytes | None:
         """data RO getter for ByteContentProvider"""
         return self.__data
 
@@ -49,7 +46,7 @@ class ByteContentProvider(ContentProvider):
             delattr(self, "lines")
 
     @cached_property
-    def lines(self) -> List[str]:
+    def lines(self) -> list[str]:
         """lines RO getter for ByteContentProvider"""
         if self.__lines is None:
             text = Util.decode_text(self.__data)

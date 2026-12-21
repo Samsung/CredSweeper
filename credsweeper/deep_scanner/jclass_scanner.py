@@ -2,7 +2,6 @@ import io
 import logging
 import struct
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import UTF_8
 from credsweeper.credentials.candidate import Candidate
@@ -29,7 +28,7 @@ class JclassScanner(AbstractScanner, ABC):
         return int(struct.unpack(">H", stream.read(2))[0])
 
     @staticmethod
-    def get_utf8_constants(stream: io.BytesIO) -> List[str]:
+    def get_utf8_constants(stream: io.BytesIO) -> list[str]:
         """Extracts only Utf8 constants from java ClassFile"""
         result = []
         # actual number of items is one less!
@@ -63,7 +62,7 @@ class JclassScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data from binary"""
         try:
             stream = io.BytesIO(data_provider.data)

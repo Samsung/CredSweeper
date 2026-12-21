@@ -11,7 +11,7 @@ import warnings
 from logging.handlers import QueueHandler
 from multiprocessing.context import SpawnContext
 from pathlib import Path
-from typing import Any, List, Optional, Union, Sequence, Callable
+from typing import Any, Sequence, Callable
 
 import pandas as pd
 from colorama import Style
@@ -61,7 +61,7 @@ class CredSweeper:
             use_filters: bool = True,  #
             pool_count: int = 1,  #
             ml_batch_size: int | None = None,  #
-            ml_threshold: Union[int, float, ThresholdPreset] = ThresholdPreset.medium,  #
+            ml_threshold: int | float | ThresholdPreset = ThresholdPreset.medium,  #
             ml_config: str | Path | None = None,  #
             ml_model: str | Path | None = None,  #
             ml_providers: str | None = None,  #
@@ -145,8 +145,8 @@ class CredSweeper:
         self.scanner = Scanner(self.config, Path(rules_path) if rules_path else DEFAULT_RULES_PATH)
         self.deep_scanner = DeepScanner(self.config, self.scanner)
         self.credential_manager = CredentialManager()
-        self.json_filename: Union[None, str, Path] = json_filename
-        self.xlsx_filename: Union[None, str, Path] = xlsx_filename
+        self.json_filename: str | Path | None = json_filename
+        self.xlsx_filename: str | Path | None = xlsx_filename
         self.stdout = stdout
         self.color = color
         self.hashed = hashed
@@ -161,9 +161,9 @@ class CredSweeper:
         self.thrifty = thrifty
         self.time_limit = time_limit
         self.log_level = log_level
-        self.__log_queue: Optional[queue.Queue] = None
-        self.__progress_queue: Optional[queue.Queue] = None
-        self.__ml_validator: Optional[MlValidator] = None
+        self.__log_queue: queue.Queue | None = None
+        self.__progress_queue: queue.Queue | None = None
+        self.__ml_validator: MlValidator | None = None
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -236,7 +236,7 @@ class CredSweeper:
     def run(
             self,  #
             content_provider: AbstractProvider,  #
-            progress_callback: Optional[Callable[[str, int, int], None]] = None,  #
+            progress_callback: Callable[[str, int, int], None] | None = None,  #
     ) -> int:
         """Run an analysis of 'content_provider' object.
 
@@ -262,7 +262,7 @@ class CredSweeper:
     def scan(
             self,  #
             content_providers: Sequence[ContentProvider],  #
-            progress_callback: Optional[Callable[[str, int, int], None]],  #
+            progress_callback: Callable[[str, int, int], None] | None,  #
     ) -> None:
         """Run scanning of files from an argument "content_providers".
 
@@ -281,7 +281,7 @@ class CredSweeper:
     def single_job_scan(
             self,  #
             content_providers: Sequence[ContentProvider],  #
-            progress_callback: Optional[Callable[[str, int, int], None]],  #
+            progress_callback: Callable[[str, int, int], None] | None,  #
     ) -> None:
         """Performs scan in main thread"""
         logger.info("Scan for %s providers", len(content_providers))
@@ -321,7 +321,7 @@ class CredSweeper:
     def multi_jobs_scan(
             self,  #
             content_providers: Sequence[ContentProvider],  #
-            progress_callback: Optional[Callable[[str, int, int], None]],  #
+            progress_callback: Callable[[str, int, int], None] | None,  #
     ) -> None:
         """Performs scan with multiple jobs"""
         len_providers = len(content_providers)
@@ -412,9 +412,9 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def files_scan(self, content_providers: Sequence[ContentProvider]) -> List[Candidate]:
+    def files_scan(self, content_providers: Sequence[ContentProvider]) -> list[Candidate]:
         """Auxiliary method for scan one sequence from pool in multiprocessing"""
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         for provider in content_providers:
             if self.__progress_queue:
                 self.__progress_queue.put(1)
@@ -430,7 +430,7 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def file_scan(self, content_provider: ContentProvider) -> List[Candidate]:
+    def file_scan(self, content_provider: ContentProvider) -> list[Candidate]:
         """Run scanning of file from 'file_provider'.
 
         Args:
@@ -440,7 +440,7 @@ class CredSweeper:
             list of credential candidates from scanned file
 
         """
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         start_time = time.perf_counter()
         logger.debug("Started scanning file: %s %s", content_provider.file_path, content_provider.info)
 
@@ -466,15 +466,15 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def post_processing(self, progress_callback: Optional[Callable[[str, int, int], None]]) -> None:
+    def post_processing(self, progress_callback: Callable[[str, int, int], None] | None) -> None:
         """Machine learning validation for received credential candidates."""
         if purged := self.credential_manager.purge_duplicates():
             logger.debug("Purged %s duplicates", purged)
         if self._use_ml_validation():
             logger.debug("Grouping %s candidates", len(self.credential_manager.candidates))
-            new_cred_list: List[Candidate] = []
+            new_cred_list: list[Candidate] = []
             cred_groups = self.credential_manager.group_credentials()
-            ml_cred_groups: List[tuple[CandidateKey, List[Candidate]]] = []
+            ml_cred_groups: list[tuple[CandidateKey, list[Candidate]]] = []
             for group_key, group_candidates in cred_groups.items():
                 # Analyze with ML if any candidate in group require ML
                 for candidate in group_candidates:
@@ -505,7 +505,7 @@ class CredSweeper:
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def export_results(self, change_type: Optional[DiffRowType] = None) -> None:
+    def export_results(self, change_type: DiffRowType | None = None) -> None:
         """
         Save credential candidates to json file or print them to a console.
 
@@ -578,10 +578,10 @@ class CredSweeper:
                 print(credential.to_str(hashed=self.hashed, subtext=self.subtext))
 
     @staticmethod
-    def scan_time_limit(file_scan, provider: ContentProvider, time_limit: float) -> List[Candidate]:
+    def scan_time_limit(file_scan, provider: ContentProvider, time_limit: float) -> list[Candidate]:
         """Run file scan with a time limit."""
         start_time = time.perf_counter()
-        _queue: queue.Queue[Union[Exception, List[Candidate]]] = queue.Queue()
+        _queue: queue.Queue[Exception | list[Candidate]] = queue.Queue()
 
         def time_limited_thread(_provider):
             try:

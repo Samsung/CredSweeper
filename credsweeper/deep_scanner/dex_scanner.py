@@ -2,7 +2,7 @@ import logging
 import struct
 import zlib
 from abc import ABC
-from typing import List, Optional, Generator
+from typing import Generator
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -102,7 +102,7 @@ class DexScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data from binary"""
         try:
             candidates = []

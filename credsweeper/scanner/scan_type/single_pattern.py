@@ -1,5 +1,3 @@
-from typing import List
-
 from credsweeper.common.constants import RuleType
 from credsweeper.config.config import Config
 from credsweeper.credentials.candidate import Candidate
@@ -12,7 +10,7 @@ class SinglePattern(ScanType):
     """Check if single line rule present in the line."""
 
     @classmethod
-    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> List[Candidate]:
+    def run(cls, config: Config, rule: Rule, target: AnalysisTarget) -> list[Candidate]:
         """Check if regex pattern defined in a rule is present in a line.
 
         Args:

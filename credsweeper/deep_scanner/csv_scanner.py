@@ -3,7 +3,7 @@ import io
 import logging
 import re
 from abc import ABC
-from typing import List, Optional, Any
+from typing import Any
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate
@@ -37,7 +37,7 @@ class CsvScanner(AbstractScanner, ABC):
         return False
 
     @classmethod
-    def get_structure(cls, text: str) -> Optional[List[dict[str, Any]]]:
+    def get_structure(cls, text: str) -> list[dict[str, Any] | None]:
         """Reads a text as CSV standard with guessed dialect"""
         # windows style \r\n
         first_line_end = text.find('\r', 0, MAX_LINE_LENGTH)
@@ -74,7 +74,7 @@ class CsvScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to scan each row as structure with column name in key"""
         try:
             if rows := self.get_structure(data_provider.text):

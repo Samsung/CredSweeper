@@ -2,7 +2,6 @@ import gzip
 import io
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
@@ -26,7 +25,7 @@ class GzipScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data from gzip archive and launches data_scan"""
         try:
             with gzip.open(io.BytesIO(data_provider.data)) as f:

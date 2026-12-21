@@ -9,7 +9,7 @@ import re
 import string
 import warnings
 from pathlib import Path
-from typing import Any, List, Optional, Union
+from typing import Any
 
 import numpy as np
 import yaml
@@ -54,7 +54,7 @@ class Util:
         return extensions.lower() if lower else extensions
 
     @staticmethod
-    def get_regex_combine_or(re_strs: List[str]) -> str:
+    def get_regex_combine_or(re_strs: list[str]) -> str:
         """Routine combination for regex 'or'"""
         result = "(?:"
 
@@ -68,7 +68,7 @@ class Util:
         return result
 
     @staticmethod
-    def get_shannon_entropy(data: Union[str, bytes]) -> float:
+    def get_shannon_entropy(data: str | bytes) -> float:
         """Borrowed from http://blog.dkbza.org/2007/05/scanning-data-for-entropy-anomalies.html."""
         if not data:
             return 0.0
@@ -178,7 +178,7 @@ class Util:
         return result
 
     @staticmethod
-    def read_file(path: Union[str, Path], encodings: Optional[List[str]] = None) -> List[str]:
+    def read_file(path: str | Path, encodings: list[str] | None = None) -> list[str]:
         """Read the file content using different encodings.
 
         Try to read the contents of the file according to the list of encodings "encodings" as soon as reading
@@ -198,7 +198,7 @@ class Util:
         return []
 
     @staticmethod
-    def decode_text(content: Optional[bytes], encodings: Optional[List[str]] = None) -> Optional[str]:
+    def decode_text(content: bytes | None, encodings: list[str] | None = None) -> str | None:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"
@@ -248,12 +248,12 @@ class Util:
         return None
 
     @staticmethod
-    def split_text(text: str) -> List[str]:
+    def split_text(text: str) -> list[str]:
         """Splits a text into lines, handling all common line endings (e.g., LF, CRLF, CR)."""
         return text.replace("\r\n", '\n').replace('\r', '\n').split('\n')
 
     @staticmethod
-    def decode_bytes(content: Optional[bytes], encodings: Optional[List[str]] = None) -> List[str]:
+    def decode_bytes(content: bytes | None, encodings: list[str] | None = None) -> list[str]:
         """Decode content using different encodings.
 
         Try to decode bytes according to the list of encodings "encodings"
@@ -305,7 +305,7 @@ class Util:
         return -1
 
     @staticmethod
-    def read_data(path: Union[str, Path]) -> Optional[bytes]:
+    def read_data(path: str | Path) -> bytes | None:
         """Read the file bytes as is.
 
         Try to read the data of the file.
@@ -328,7 +328,7 @@ class Util:
         return None
 
     @staticmethod
-    def get_xml_from_lines(xml_lines: List[str]) -> tuple[List[str], List[int]]:
+    def get_xml_from_lines(xml_lines: list[str]) -> tuple[list[str], list[int]]:
         """Parse xml data from list of string and return List of str.
 
         Args:
@@ -371,7 +371,7 @@ class Util:
         return str(element_attr).strip()
 
     @staticmethod
-    def json_load(file_path: Union[str, Path], encoding=DEFAULT_ENCODING) -> Any:
+    def json_load(file_path: str | Path, encoding=DEFAULT_ENCODING) -> Any:
         """Load dictionary from JSON file"""
         try:
             with open(file_path, "r", encoding=encoding) as f:
@@ -382,7 +382,7 @@ class Util:
         return None
 
     @staticmethod
-    def json_dump(obj: Any, file_path: Union[str, Path], encoding=DEFAULT_ENCODING, indent=4) -> None:
+    def json_dump(obj: Any, file_path: str | Path, encoding=DEFAULT_ENCODING, indent=4) -> None:
         """Write dictionary to JSON file"""
         try:
             with open(file_path, "w", encoding=encoding) as f:
@@ -392,7 +392,7 @@ class Util:
             logging.error("Failed to write: %s %s:%s", file_path, type(exc), exc)
 
     @staticmethod
-    def yaml_load(file_path: Union[str, Path], encoding=DEFAULT_ENCODING) -> Any:
+    def yaml_load(file_path: str | Path, encoding=DEFAULT_ENCODING) -> Any:
         """Load dictionary from YAML file"""
         try:
             with open(file_path, "r", encoding=encoding) as f:
@@ -403,7 +403,7 @@ class Util:
         return None
 
     @staticmethod
-    def yaml_dump(obj: Any, file_path: Union[str, Path], encoding=DEFAULT_ENCODING) -> None:
+    def yaml_dump(obj: Any, file_path: str | Path, encoding=DEFAULT_ENCODING) -> None:
         """Write dictionary to YAML file"""
         try:
             with open(file_path, "w", encoding=encoding) as f:
@@ -432,7 +432,7 @@ class Util:
         return decoded
 
     @staticmethod
-    def load_pk(data: bytes, password: Optional[bytes] = None) -> Optional[PrivateKeyTypes]:
+    def load_pk(data: bytes, password: bytes | None = None) -> PrivateKeyTypes | None:
         """Try to load private key from PKCS1, PKCS8 and PKCS12 formats"""
         with contextlib.suppress(Exception):
             # PKCS1, PKCS8 probes
@@ -466,7 +466,7 @@ class Util:
         return False
 
     @staticmethod
-    def get_chunks(line_len: int) -> List[tuple[int, int]]:
+    def get_chunks(line_len: int) -> list[tuple[int, int]]:
         """Returns chunks positions for given line length"""
         # line length is over MAX_LINE_LENGTH already
         chunks = [(0, CHUNK_SIZE)]

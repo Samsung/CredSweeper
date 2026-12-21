@@ -1,6 +1,5 @@
 import logging
 import re
-from typing import List
 
 from credsweeper.common.constants import PPK_BEGIN_PATTERN
 from credsweeper.credentials.line_data import LineData
@@ -26,7 +25,7 @@ class PuttyKeyDetector(PemKeyDetector):
                                   fr"{PRIVATE_LINES}\s[0-9]{{1,2}}(\n[0-9A-Za-z+/=]{{4,64}}){{1,99}}\n"
                                   fr"{PPK_END_PATTERN}\s[0-9a-f]{{32,128}}")
 
-    def detect(self, first_line: LineData, target: AnalysisTarget) -> List[LineData]:
+    def detect(self, first_line: LineData, target: AnalysisTarget) -> list[LineData]:
         """Detects a PPK either in a single (escaped) line or spread over the following lines.
         https://tartarus.org/~simon/putty-snapshots/htmldoc/AppendixC.html
 
@@ -38,8 +37,8 @@ class PuttyKeyDetector(PemKeyDetector):
             List of LineData with found PPK
 
         """
-        line_data_list: List[LineData] = [first_line]
-        key_data_list: List[str] = []
+        line_data_list: list[LineData] = [first_line]
+        key_data_list: list[str] = []
         # escaped key in one line with prefixes
         ppk_end_limit = min(target.line_len, first_line.value_start + PemKeyDetector.MAX_PEM_LENGTH)
         if end_match := PuttyKeyDetector.PPK_END_RE_PATTERN.search(target.line, first_line.value_start, ppk_end_limit):
@@ -91,7 +90,7 @@ class PuttyKeyDetector(PemKeyDetector):
         return []
 
     @staticmethod
-    def finalize(line_data_list: List[LineData], key_data_list: List[str], last_line: str) -> List[LineData]:
+    def finalize(line_data_list: list[LineData], key_data_list: list[str], last_line: str) -> list[LineData]:
         """Checks collected key_data according the key type. last_line is the sanitized text."""
         if not PuttyKeyDetector.FULL_PPK_PATTERN.fullmatch(last_line) \
                 or Util.get_shannon_entropy(last_line) < PuttyKeyDetector.ENTROPY_LIMIT_BASE64:

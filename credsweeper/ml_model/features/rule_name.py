@@ -1,4 +1,4 @@
-from typing import List, Any
+from typing import Any
 
 import numpy as np
 
@@ -14,10 +14,10 @@ class RuleName(WordIn):
 
     """
 
-    def __init__(self, rule_names: List[str]) -> None:
+    def __init__(self, rule_names: list[str]) -> None:
         super().__init__(words=rule_names)
 
-    def __call__(self, candidates: List[Candidate]) -> np.ndarray:
+    def __call__(self, candidates: list[Candidate]) -> np.ndarray:
         candidate_rule_set = set(x.rule_name for x in candidates)
         return self.word_in_(candidate_rule_set)
 

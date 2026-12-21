@@ -1,7 +1,7 @@
 import logging
 import struct
 from abc import ABC
-from typing import List, Optional, Generator
+from typing import Generator
 
 from credsweeper.common.constants import UTF_8, MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -25,7 +25,7 @@ class CpioScanner(AbstractScanner, ABC):
     ASCII_HEADER = struct.Struct("6s8s8s8s8s8s8s8s8s8s8s8s8s8s")
 
     @staticmethod
-    def _read_ascii(data: bytes, offset: int, limit: int) -> tuple[int, str, Optional[bytes], int]:
+    def _read_ascii(data: bytes, offset: int, limit: int) -> tuple[int, str, bytes | None, int]:
         (__magic, __ino, __mode, __uid, __gid, __nlink, __mtime, _filesize, __devmajor, __devminor, __rdevmajor,
          __rdevminor, _namesize, __check) = CpioScanner.ASCII_HEADER.unpack_from(data, offset)
 
@@ -52,7 +52,7 @@ class CpioScanner(AbstractScanner, ABC):
     ODC_HEADER = struct.Struct("=6s6s6s6s6s6s6s6s11s6s11s")
 
     @staticmethod
-    def _read_odc(data: bytes, offset: int, limit: int) -> tuple[int, str, Optional[bytes], int]:
+    def _read_odc(data: bytes, offset: int, limit: int) -> tuple[int, str, bytes | None, int]:
         (__magic, __dev, __ino, __mode, __uid, __gid, __nlink, __rdev, __mtime, _namesize,
          _filesize) = CpioScanner.ODC_HEADER.unpack_from(data, offset)
 
@@ -76,8 +76,7 @@ class CpioScanner(AbstractScanner, ABC):
         return data_start, name, content, data_end
 
     @staticmethod
-    def _read_binary(data: bytes, offset: int, limit: int,
-                     header: struct.Struct) -> tuple[int, str, Optional[bytes], int]:
+    def _read_binary(data: bytes, offset: int, limit: int, header: struct.Struct) -> tuple[int, str, bytes | None, int]:
         (__magic, __dev, __ino, __mode, __uid, __gid, __nlink, __rdev, __mtimehigh, __mtimelow, namesize, filesizehigh,
          filesizelow) = header.unpack_from(data, offset)
 
@@ -103,13 +102,13 @@ class CpioScanner(AbstractScanner, ABC):
     BIN_LE_HEADER = struct.Struct("<2sHHHHHHHHHHHH")
 
     @staticmethod
-    def _read_binary_le(data: bytes, offset: int, limit: int) -> tuple[int, str, Optional[bytes], int]:
+    def _read_binary_le(data: bytes, offset: int, limit: int) -> tuple[int, str, bytes | None, int]:
         return CpioScanner._read_binary(data, offset, limit, CpioScanner.BIN_LE_HEADER)
 
     BIN_BE_HEADER = struct.Struct(">2sHHHHHHHHHHHH")
 
     @staticmethod
-    def _read_binary_be(data: bytes, offset: int, limit: int) -> tuple[int, str, Optional[bytes], int]:
+    def _read_binary_be(data: bytes, offset: int, limit: int) -> tuple[int, str, bytes | None, int]:
         return CpioScanner._read_binary(data, offset, limit, CpioScanner.BIN_BE_HEADER)
 
     @staticmethod
@@ -139,10 +138,10 @@ class CpioScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data file from .ar (cpioian) archive and launches data_scan"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for data_start, name, data in CpioScanner.walk_cpio(data_provider.data, recursive_limit_size):
                 cpio_content_provider = DataContentProvider(data=data,
                                                             file_path=data_provider.file_path,

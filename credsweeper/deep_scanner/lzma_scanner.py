@@ -2,7 +2,6 @@ import io
 import logging
 import lzma
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
@@ -25,7 +24,7 @@ class LzmaScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data from lzma archive and launches data_scan"""
         try:
             if data_provider.file_type.endswith(".xz"):

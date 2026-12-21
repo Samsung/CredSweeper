@@ -1,7 +1,7 @@
 import logging
 import sqlite3
 from abc import ABC
-from typing import List, Optional, Any, Generator
+from typing import Any, Generator
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
@@ -47,10 +47,10 @@ class Sqlite3Scanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data file from .ar (debian) archive and launches data_scan"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             new_limit = recursive_limit_size - len(data_provider.data)
             for table, row in self.walk_sqlite(data_provider.data):
                 struct_content_provider = StructContentProvider(struct=row,

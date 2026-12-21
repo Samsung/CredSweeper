@@ -2,9 +2,7 @@ import io
 import logging
 from functools import cached_property
 from pathlib import Path
-from typing import List, Optional, Union, Generator
-
-from typing_extensions import deprecated
+from typing import Generator
 
 from credsweeper.file_handler.analysis_target import AnalysisTarget
 from credsweeper.file_handler.content_provider import ContentProvider
@@ -13,7 +11,6 @@ from credsweeper.utils.util import Util
 logger = logging.getLogger(__name__)
 
 
-@deprecated("This class will be removed from the public exports and refactored in a future release.")
 class TextContentProvider(ContentProvider):
     """Provide access to analysis targets for full-text file scanning.
 
@@ -23,17 +20,17 @@ class TextContentProvider(ContentProvider):
     """
 
     def __init__(self,
-                 file_path: Union[str, Path, tuple[Union[str, Path], io.BytesIO]],
-                 file_type: Optional[str] = None,
-                 info: Optional[str] = None) -> None:
+                 file_path: str | Path | tuple[str | Path, io.BytesIO],
+                 file_type: str | None = None,
+                 info: str | None = None) -> None:
         _path = str(file_path[0]) if isinstance(file_path, tuple) else str(file_path)
         self.__io = file_path[1] if isinstance(file_path, tuple) else None
-        self.__data: Optional[bytes] = None
-        self.__lines: Optional[List[str]] = None
+        self.__data: bytes | None = None
+        self.__lines: list[str] | None = None
         super().__init__(file_path=_path, file_type=file_type, info=info)
 
     @cached_property
-    def data(self) -> Optional[bytes]:
+    def data(self) -> bytes | None:
         """data RO getter for TextContentProvider"""
         if self.__data is None:
             if isinstance(self.__io, io.BytesIO) and self.__io:
@@ -54,7 +51,7 @@ class TextContentProvider(ContentProvider):
             self.__io.close()
 
     @cached_property
-    def lines(self) -> Optional[List[str]]:
+    def lines(self) -> list[str] | None:
         """lines getter for TextContentProvider"""
         if self.__lines is None:
             text = Util.decode_text(self.data)
@@ -76,8 +73,8 @@ class TextContentProvider(ContentProvider):
             list of analysis targets based on every row in file
 
         """
-        lines: Optional[List[str]] = None
-        line_nums: Optional[List[int]] = None
+        lines: list[str] | None = None
+        line_nums: list[int] | None = None
 
         if Util.get_extension(self.file_path) == ".xml":
             try:

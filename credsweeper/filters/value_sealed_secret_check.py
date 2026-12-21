@@ -1,5 +1,3 @@
-from typing import Optional
-
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
@@ -14,7 +12,7 @@ class ValueSealedSecretCheck(Filter):
     """
     MAX_SEARCH_MARGIN = 100
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         pass
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

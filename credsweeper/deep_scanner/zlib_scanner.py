@@ -1,7 +1,6 @@
 import logging
 import zlib
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
@@ -43,7 +42,7 @@ class ZlibScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Inflate data from zlib compressed and launches data_scan"""
         try:
             decompressed = ZlibScanner.decompress(recursive_limit_size, data_provider.data)

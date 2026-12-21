@@ -1,7 +1,7 @@
 import logging
 import re
 from pathlib import Path
-from typing import List, Type, Generator
+from typing import Type, Generator
 
 from credsweeper.common.constants import RuleType, MIN_VARIABLE_LENGTH, MIN_SEPARATOR_LENGTH, MIN_VALUE_LENGTH, \
     MAX_LINE_LENGTH, PEM_BEGIN_PATTERN, PPK_BEGIN_PATTERN
@@ -28,11 +28,11 @@ class Scanner:
         min_pattern_len: minimal length specified in all pattern rules
         min_keyword_len: minimal possible length for a string to be matched by any keyword rule
         min_len: Smallest between min_pattern_len and min_keyword_len
-        TargetGroup: Type for List[tuple[AnalysisTarget, str, int]]
+        TargetGroup: Type for list[tuple[AnalysisTarget, str, int]]
 
     """
 
-    TargetGroup = List[tuple[AnalysisTarget, str, int]]
+    TargetGroup = list[tuple[AnalysisTarget, str, int]]
 
     def __init__(self, config: Config, rules_path: Path) -> None:
         self.config = config
@@ -41,7 +41,7 @@ class Scanner:
         self.min_pattern_len = MAX_LINE_LENGTH
         self.min_pem_key_len = MAX_LINE_LENGTH
         self.min_multi_len = MAX_LINE_LENGTH
-        self.rules_scanners: List[tuple[Rule, Type[ScanType]]] = []
+        self.rules_scanners: list[tuple[Rule, Type[ScanType]]] = []
         self._set_rules_scanners(rules_path)
         self.min_len = min(self.min_pattern_len, self.min_keyword_len, self.min_pem_key_len, self.min_multi_len,
                            MIN_VARIABLE_LENGTH + MIN_SEPARATOR_LENGTH + MIN_VALUE_LENGTH)
@@ -117,7 +117,7 @@ class Scanner:
                          or RuleType.MULTI == rule.rule_type and matched_multi):
                 yield rule, scanner
 
-    def scan(self, provider: ContentProvider) -> List[Candidate]:
+    def scan(self, provider: ContentProvider) -> list[Candidate]:
         """Run scanning of list of target lines from 'targets' with set of rule from 'self.rules'.
 
         Args:
@@ -128,7 +128,7 @@ class Scanner:
             list of all detected credential candidates in analyzed targets
 
         """
-        credentials: List[Candidate] = []
+        credentials: list[Candidate] = []
 
         for target in provider.yield_analysis_target(self.min_len):
             # Trim string from outer spaces to make future `x in str` checks faster

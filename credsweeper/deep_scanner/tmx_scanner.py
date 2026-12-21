@@ -1,6 +1,5 @@
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from lxml import etree
 
@@ -34,7 +33,7 @@ class TmxScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to represent data as xml text and scan as text lines"""
         try:
             lines = []

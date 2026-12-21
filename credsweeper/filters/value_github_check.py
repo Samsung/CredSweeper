@@ -1,6 +1,5 @@
 import binascii
 import contextlib
-from typing import Optional
 
 import base62
 
@@ -14,7 +13,7 @@ from credsweeper.filters.filter import Filter
 class ValueGitHubCheck(Filter):
     """NPM or GitHub Classic Token validation"""
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         pass
 
     @staticmethod

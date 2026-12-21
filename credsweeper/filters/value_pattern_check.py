@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from credsweeper.common.constants import DEFAULT_PATTERN_LEN, MAX_LINE_LENGTH, MIN_DATA_LEN
 from credsweeper.config.config import Config
@@ -25,7 +24,7 @@ class ValuePatternCheck(Filter):
 
     MAX_PATTERN_LENGTH = int(MAX_LINE_LENGTH).bit_length()
 
-    def __init__(self, config: Optional[Config] = None, pattern_len: Optional[int] = None):
+    def __init__(self, config: Config | None = None, pattern_len: int | None = None):
         """Create ValuePatternCheck with a specific pattern_len to check.
 
         Args:

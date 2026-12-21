@@ -1,5 +1,3 @@
-from typing import Optional
-
 from credsweeper.common.constants import MIN_VALUE_LENGTH, MAX_LINE_LENGTH
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
@@ -11,7 +9,7 @@ class ValueLengthCheck(Filter):
     """Check that candidate value length is between MIN and MAX."""
 
     def __init__(self,
-                 config: Optional[Config] = None,
+                 config: Config | None = None,
                  min_len: int = MIN_VALUE_LENGTH,
                  max_len: int = MAX_LINE_LENGTH) -> None:
         self.min_len = min_len

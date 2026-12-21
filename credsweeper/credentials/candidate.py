@@ -1,7 +1,7 @@
 import copy
 import re
 from json.encoder import py_encode_basestring_ascii
-from typing import Any, List, Optional
+from typing import Any
 
 from credsweeper.common.constants import Severity, Confidence
 from credsweeper.config.config import Config
@@ -26,11 +26,11 @@ class Candidate:
     DUMMY_PATTERN = re.compile(r"^")
 
     def __init__(self,
-                 line_data_list: List[LineData],
-                 patterns: List[re.Pattern],
+                 line_data_list: list[LineData],
+                 patterns: list[re.Pattern],
                  rule_name: str,
                  severity: Severity,
-                 config: Optional[Config] = None,
+                 config: Config | None = None,
                  use_ml: bool = False,
                  confidence: Confidence = Confidence.MODERATE) -> None:
         self.line_data_list = line_data_list
@@ -42,7 +42,7 @@ class Candidate:
         self.confidence = confidence
         # None - ML is not applicable or not processed yet; float - the ml decision above ml_threshold
         # Note: -1.0 is possible too for some activation functions in ml model, so let avoid negative values
-        self.ml_probability: Optional[float] = None
+        self.ml_probability: float | None = None
 
     def compare(self, other: 'Candidate') -> bool:
         """Comparison method - checks only result of final cred"""
@@ -109,11 +109,11 @@ class Candidate:
             reported_output = full_output
         return reported_output
 
-    def to_dict_list(self, hashed: bool, subtext: bool) -> List[dict]:
-        """Convert credential candidate object to List[dict].
+    def to_dict_list(self, hashed: bool, subtext: bool) -> list[dict]:
+        """Convert credential candidate object to list[dict].
 
         Return:
-            List[dict] object generated from current credential candidate
+            list[dict] object generated from current credential candidate
 
         """
         reported_output = []

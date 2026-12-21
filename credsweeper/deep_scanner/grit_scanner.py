@@ -1,7 +1,7 @@
 import logging
 import struct
 from abc import ABC
-from typing import List, Optional, Generator
+from typing import Generator
 
 import brotli
 
@@ -65,10 +65,10 @@ class GritScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data file from .pak and launches data_scan"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for offset, _id, data in GritScanner.walk_pak(data_provider.data, recursive_limit_size):
                 pak_content_provider = DataContentProvider(data=data,
                                                            file_path=data_provider.file_path,

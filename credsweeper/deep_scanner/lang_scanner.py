@@ -4,7 +4,6 @@ import logging
 import warnings
 from abc import ABC
 from json import JSONDecodeError
-from typing import List, Optional
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate
@@ -58,7 +57,7 @@ class LangScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to represent data as markup language and scan as structure"""
 
         new_limit = recursive_limit_size - len(data_provider.data)

@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
@@ -17,7 +16,7 @@ class ValueArrayDictionaryCheck(Filter):
 
     PATTERN = re.compile(r"\[['\"]?[^,]+['\"]?]")
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         pass
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

@@ -1,7 +1,7 @@
 import logging
 import sys
 from abc import ABC
-from typing import List, Optional, Mapping
+from typing import Mapping
 
 if (3, 14) <= sys.version_info:
     from compression import zstd  # pylint: disable=E0401
@@ -93,7 +93,7 @@ class ZstdScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Decompress data from zstd archive and launch recursive_scan for the result"""
         try:
             if data_provider.file_type.endswith(".zst"):

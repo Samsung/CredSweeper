@@ -1,5 +1,3 @@
-from typing import Optional
-
 from credsweeper.config.config import Config
 from credsweeper.credentials.line_data import LineData
 from credsweeper.file_handler.analysis_target import AnalysisTarget
@@ -9,7 +7,7 @@ from credsweeper.filters.filter import Filter
 class ValueSearchCheck(Filter):
     """Check whether a candidate value contains a pattern - useful for multi rules"""
 
-    def __init__(self, config: Optional[Config] = None, pattern: Optional[str] = None) -> None:
+    def __init__(self, config: Config | None = None, pattern: str | None = None) -> None:
         self.pattern = pattern
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

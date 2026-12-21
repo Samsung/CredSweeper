@@ -5,7 +5,7 @@ import sys
 import time
 from argparse import Namespace
 from pathlib import Path
-from typing import Sequence, Optional, List
+from typing import Sequence
 
 from git import Repo, Commit
 
@@ -214,7 +214,7 @@ def drill(args: Namespace) -> tuple[int, int]:
     return total_credentials, total_commits
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     """Main function"""
     start_time = time.perf_counter()
     result = EXIT_FAILURE

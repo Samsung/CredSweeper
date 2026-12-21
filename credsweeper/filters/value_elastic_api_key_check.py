@@ -1,5 +1,4 @@
 import contextlib
-from typing import Optional
 
 from credsweeper.common.constants import Chars
 from credsweeper.config.config import Config
@@ -15,7 +14,7 @@ class ValueElasticApiKeyCheck(Filter):
 
     BASE64_URL = {ord(x) for x in Chars.BASE64URL_CHARS.value}
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         pass
 
     def run(self, line_data: LineData, target: AnalysisTarget) -> bool:

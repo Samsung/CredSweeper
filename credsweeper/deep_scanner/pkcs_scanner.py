@@ -1,7 +1,6 @@
 import base64
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import Severity, Confidence
 from credsweeper.credentials.candidate import Candidate
@@ -29,7 +28,7 @@ class PkcsScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to scan PKCS12 to open with standard password"""
         for pw_probe in self.config.bruteforce_list:
             try:

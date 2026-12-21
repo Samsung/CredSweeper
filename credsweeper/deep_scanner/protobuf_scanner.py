@@ -1,6 +1,6 @@
 import logging
 from abc import ABC
-from typing import List, Optional, Generator
+from typing import Generator
 
 from credsweeper.common.constants import MIN_DATA_LEN
 from credsweeper.credentials.candidate import Candidate
@@ -87,10 +87,10 @@ class ProtobufScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data file from protobuf payload and launches data_scan"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for offset, data in ProtobufScanner.walk_protobuf(data_provider.data, 0, len(data_provider.data)):
                 provider = DataContentProvider(data=data,
                                                file_path=data_provider.file_path,

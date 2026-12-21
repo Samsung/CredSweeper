@@ -1,7 +1,7 @@
 import io
 import logging
 from pathlib import Path
-from typing import List, Union, Sequence
+from typing import Sequence
 
 from credsweeper.common.constants import DiffRowType
 from credsweeper.common.file_helpers import should_skip_by_size
@@ -18,7 +18,7 @@ class PatchesProvider(AbstractProvider):
     """Provide data from a list of `.patch` files.
     """
 
-    def __init__(self, paths: Sequence[Union[str, Path, io.BytesIO, tuple[Union[str, Path], io.BytesIO]]],
+    def __init__(self, paths: Sequence[str | Path | io.BytesIO | tuple[str | Path, io.BytesIO]],
                  change_type: DiffRowType) -> None:
         """Initialize Files Patch Provider for patch files from 'paths'.
 
@@ -31,7 +31,7 @@ class PatchesProvider(AbstractProvider):
         super().__init__(paths)
         self.change_type = change_type
 
-    def load_patch_data(self, config: Config) -> List[List[str]]:
+    def load_patch_data(self, config: Config) -> list[list[str]]:
         """Loads data from patch"""
         raw_patches = []
         for file_path in self.paths:
@@ -50,9 +50,9 @@ class PatchesProvider(AbstractProvider):
 
         return raw_patches
 
-    def get_files_sequence(self, raw_patches: List[List[str]]) -> Sequence[ContentProvider]:
+    def get_files_sequence(self, raw_patches: list[list[str]]) -> Sequence[ContentProvider]:
         """Returns sequence of files"""
-        files: List[ContentProvider] = []
+        files: list[ContentProvider] = []
         for raw_patch in raw_patches:
             files_data = DiffContentProvider.patch2files_diff(raw_patch, self.change_type)
             for file_path, file_diff in files_data.items():

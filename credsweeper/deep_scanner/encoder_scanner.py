@@ -2,7 +2,6 @@ import contextlib
 import logging
 import re
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.credentials.candidate import Candidate
@@ -33,7 +32,7 @@ class EncoderScanner(AbstractScanner, ABC):
         return False
 
     @staticmethod
-    def decode(text: str) -> Optional[bytes]:
+    def decode(text: str) -> bytes | None:
         """Decodes base64 text with cleaning whitespaces. Returns None when the decoding fails"""
         with contextlib.suppress(Exception):
             return Util.decode_base64(text=Util.PEM_CLEANING_PATTERN.sub(r'', text).replace('\\', ''),
@@ -45,7 +44,7 @@ class EncoderScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to decode data from base64 encode to bytes and scan as bytes again"""
         if decoded := EncoderScanner.decode(data_provider.text):
             decoded_data_provider = DataContentProvider(data=decoded,

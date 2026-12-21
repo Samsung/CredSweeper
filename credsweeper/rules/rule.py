@@ -2,7 +2,6 @@ import contextlib
 import logging
 import re
 from functools import cached_property
-from typing import List, Optional, Union
 
 from credsweeper import filters
 from credsweeper.common.constants import RuleType, Severity, MAX_LINE_LENGTH, Confidence
@@ -73,7 +72,7 @@ class Rule:
         else:
             self._malformed_rule_error(rule_dict, Rule.TYPE)
         self.__patterns = self._init_patterns(rule_dict[Rule.VALUES])
-        self.__target: List[str] = rule_dict.get(Rule.TARGET, [])
+        self.__target: list[str] = rule_dict.get(Rule.TARGET, [])
         if not self.__target or set(self.__target).difference({"code", "doc"}):
             self._malformed_rule_error(rule_dict, Rule.TARGET)
         # auxiliary fields
@@ -113,12 +112,12 @@ class Rule:
         return self.__confidence
 
     @cached_property
-    def filters(self) -> List[Filter]:
+    def filters(self) -> list[Filter]:
         """filters getter"""
         return self.__filters
 
     @staticmethod
-    def _get_arg(arg: str) -> Union[int, float, str]:
+    def _get_arg(arg: str) -> int | float | str:
         """Transform given string value to int, then float. In worst case - returns str"""
         with contextlib.suppress(Exception):
             return int(arg)
@@ -126,12 +125,12 @@ class Rule:
             return float(arg)
         return str(arg)
 
-    def _init_filters(self, filter_type: Union[None, str, List[str]]) -> List[Filter]:
+    def _init_filters(self, filter_type: str | list[str] | None) -> list[Filter]:
         """
             filter_type: str - applies Group of filter
                          list - creates specific set of Filters
         """
-        _filters: List[Filter] = []
+        _filters: list[Filter] = []
         if isinstance(filter_type, str):
             # when string passed - (Group) of filters is applied
             filter_group = getattr(group, filter_type, None)
@@ -161,7 +160,7 @@ class Rule:
                          f" field '{Rule.FILTER_TYPE}' has invalid value"
                          f" '{filter_type}'")
 
-    def _init_patterns(self, _values: List[str]) -> List[re.Pattern]:
+    def _init_patterns(self, _values: list[str]) -> list[re.Pattern]:
         """Get pattern values for rule object.
 
         Set the pattern value attribute of the rule object based on the passed values.
@@ -175,7 +174,7 @@ class Rule:
             _values: regular expressions
 
         """
-        _patterns: List[re.Pattern] = []
+        _patterns: list[re.Pattern] = []
         if RuleType.KEYWORD == self.rule_type and 0 < len(_values):
             for value in _values:
                 _pattern = KeywordPattern.get_keyword_pattern(value)
@@ -193,7 +192,7 @@ class Rule:
         return _patterns
 
     @cached_property
-    def patterns(self) -> List[re.Pattern]:
+    def patterns(self) -> list[re.Pattern]:
         """patterns getter"""
         return self.__patterns
 
@@ -229,7 +228,7 @@ class Rule:
         return self.__has_required_substrings
 
     @cached_property
-    def required_regex(self) -> Optional[re.Pattern]:
+    def required_regex(self) -> re.Pattern | None:
         """required_regex getter"""
         return self.__required_regex
 
@@ -239,6 +238,6 @@ class Rule:
         return self.__min_line_len
 
     @cached_property
-    def target(self) -> List[str]:
+    def target(self) -> list[str]:
         """target getter"""
         return self.__target

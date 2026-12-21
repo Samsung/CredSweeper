@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import List, Any
+from typing import Any
 
 import numpy as np
 
@@ -12,7 +12,7 @@ class Feature(ABC):
     def __init__(self):
         pass
 
-    def __call__(self, candidates: List[Candidate]) -> np.ndarray:
+    def __call__(self, candidates: list[Candidate]) -> np.ndarray:
         """Call base class for features.
 
         Args:

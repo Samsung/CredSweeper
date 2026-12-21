@@ -1,9 +1,7 @@
 import logging
 from abc import ABC, abstractmethod
 from functools import cached_property
-from typing import List, Optional, Generator
-
-from typing_extensions import deprecated
+from typing import Generator
 
 from credsweeper.common.constants import MAX_LINE_LENGTH
 from credsweeper.file_handler.analysis_target import AnalysisTarget
@@ -13,15 +11,14 @@ from credsweeper.utils.util import Util
 logger = logging.getLogger(__name__)
 
 
-@deprecated("This class will be removed from the public exports and refactored in a future release.")
 class ContentProvider(ABC):
     """Base class to provide access to analysis targets for scanned object."""
 
     def __init__(
             self,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             file_path: optional string. Might be specified if you know the file name where data were taken from.
@@ -69,7 +66,7 @@ class ContentProvider(ABC):
 
     @cached_property
     @abstractmethod
-    def data(self) -> Optional[bytes]:
+    def data(self) -> bytes | None:
         """abstract data getter"""
         raise NotImplementedError(__name__)
 
@@ -81,8 +78,9 @@ class ContentProvider(ABC):
     def lines_to_targets(
             self,  #
             min_len: int,
-            lines: List[str],  #
-            line_nums: Optional[List[int]] = None) -> Generator[AnalysisTarget, None, None]:
+            lines: list[str],  #
+            line_nums: list[int] | None = None,  #
+    ) -> Generator[AnalysisTarget, None, None]:
         """Creates list of targets with multiline concatenation"""
         lines_range = range(len(lines))
         if line_nums is None or len(line_nums) != len(lines):

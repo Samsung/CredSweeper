@@ -9,7 +9,7 @@ from collections.abc import Sized
 from gzip import GzipFile
 from lzma import LZMAFile
 from types import CodeType, EllipsisType
-from typing import List, Optional, Any, Generator, Union
+from typing import Any, Generator
 
 from credsweeper.common.constants import RECURSIVE_SCAN_LIMITATION, MIN_DATA_LEN, DEFAULT_ENCODING, UTF_8, \
     MIN_VALUE_LENGTH, FIND_BY_EXT_RULE
@@ -60,13 +60,13 @@ class AbstractScanner(ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Abstract method to be defined in DeepScanner"""
         raise NotImplementedError(__name__)
 
     @staticmethod
     @abstractmethod
-    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> tuple[List[Any], List[Any]]:
+    def get_deep_scanners(data_provider: DataContentProvider, depth: int, limit: int) -> tuple[list[Any], list[Any]]:
         """Returns possibly scan methods for the data depends on content and fallback scanners"""
         raise NotImplementedError(__name__)
 
@@ -76,7 +76,7 @@ class AbstractScanner(ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int = 0,  #
-            recursive_limit_size: int = 0) -> List[Candidate]:
+            recursive_limit_size: int = 0) -> list[Candidate]:
         """Recursive function to scan files which might be containers like ZIP archives
 
             Args:
@@ -84,7 +84,7 @@ class AbstractScanner(ABC):
                 depth: maximal level of recursion
                 recursive_limit_size: maximal bytes of opened files to prevent recursive zip-bomb attack
         """
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         if 0 > depth:
             # break recursion if maximal depth is reached
             logger.debug("Bottom reached %s recursive_limit_size:%d", data_provider.file_path, recursive_limit_size)
@@ -207,7 +207,7 @@ class AbstractScanner(ABC):
             struct_provider: StructContentProvider,  #
             depth: int,  #
             recursive_limit_size: int,  #
-            parent_key: str = '') -> List[Candidate]:
+            parent_key: str = '') -> list[Candidate]:
         """Recursive function to scan structured data
 
             Args:
@@ -216,7 +216,7 @@ class AbstractScanner(ABC):
                 recursive_limit_size: maximal bytes of opened files to prevent recursive zip-bomb attack
                 parent_key: upper key if matched a keyword
         """
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         logger.log(TRACE, "Start struct_scan: depth=%d, limit=%d, path=%s, info=%s", depth, recursive_limit_size,
                    struct_provider.file_path, struct_provider.info)
 
@@ -299,7 +299,7 @@ class AbstractScanner(ABC):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     def deep_scan_with_fallback(self, data_provider: DataContentProvider, depth: int,
-                                recursive_limit_size: int) -> List[Candidate]:
+                                recursive_limit_size: int) -> list[Candidate]:
         """Scans with deep scanners and fallback scanners if possible
 
             Args:
@@ -310,7 +310,7 @@ class AbstractScanner(ABC):
             Returns: list with candidates
 
         """
-        candidates: List[Candidate] = []
+        candidates: list[Candidate] = []
         deep_scanners, fallback_scanners = self.get_deep_scanners(data_provider, depth, recursive_limit_size)
         fallback = True
         for scan_class in deep_scanners:
@@ -336,7 +336,7 @@ class AbstractScanner(ABC):
     def scan(self,
              content_provider: ContentProvider,
              depth: int,
-             recursive_limit_size: Optional[int] = None) -> List[Candidate]:
+             recursive_limit_size: int | None = None) -> list[Candidate]:
         """Initial scan method to launch recursive scan. Skips ByteScanner to prevent extra scan
 
             Args:
@@ -346,8 +346,8 @@ class AbstractScanner(ABC):
         """
         if not isinstance(recursive_limit_size, int):
             recursive_limit_size = RECURSIVE_SCAN_LIMITATION
-        candidates: List[Candidate] = []
-        data: Optional[bytes] = None
+        candidates: list[Candidate] = []
+        data: bytes | None = None
         if isinstance(content_provider, (TextContentProvider, ByteContentProvider)):
             # Feature to scan files which might be containers
             data = content_provider.data
@@ -377,7 +377,7 @@ class AbstractScanner(ABC):
         """Decompressed data exceeds configured limit"""
 
     @staticmethod
-    def read_compressed_with_limit(file: Union[LZMAFile, GzipFile, BZ2File], limit: int) -> bytes:
+    def read_compressed_with_limit(file: LZMAFile | GzipFile | BZ2File, limit: int) -> bytes:
         """Reads data with check limit for single compressed file"""
         size = file.seek(0, io.SEEK_END)
         if limit < size:

@@ -1,7 +1,6 @@
 import logging
 import pickletools
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
@@ -25,10 +24,10 @@ class PickleScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts arguments only for safe disassembled pickle"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for opcode_info, arg, pos in pickletools.genops(data_provider.data):
                 if arg is None or isinstance(arg, (int, float)):
                     # skip unsupported simple data

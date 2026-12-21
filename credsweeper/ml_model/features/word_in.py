@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from typing import List, Any, Union
+from typing import Any
 
 import numpy as np
 
@@ -10,7 +10,7 @@ from credsweeper.ml_model.features.feature import Feature
 class WordIn(Feature):
     """Abstract feature returns array with all matched words in a string"""
 
-    def __init__(self, words: List[str]):
+    def __init__(self, words: list[str]):
         super().__init__()
         self.dimension = len(words)
         self.words = sorted(list(set(words)))
@@ -27,7 +27,7 @@ class WordIn(Feature):
         """Returns zero filled array for case of empty input"""
         return np.zeros(shape=[self.dimension], dtype=np.int8)
 
-    def word_in_(self, iterable_data: Union[str, List[str], set[str]]) -> np.ndarray:
+    def word_in_(self, iterable_data: str | list[str] | set[str]) -> np.ndarray:
         """Returns array with words included in a string"""
         result: np.ndarray = self.zero
         for i, word in self.enumerated_words:

@@ -2,7 +2,7 @@ import logging
 import struct
 from abc import ABC
 from enum import IntEnum
-from typing import Iterator, List, Optional
+from typing import Iterator
 
 from credsweeper.common.constants import MIN_DATA_LEN, UTF_16_LE
 from credsweeper.credentials.candidate import Candidate
@@ -56,7 +56,7 @@ class ArscScanner(AbstractScanner, ABC):
         return txt.split('\0', maxsplit=1)[0]
 
     @staticmethod
-    def parse_string_pool(buf: bytes, pos: int) -> List[str]:
+    def parse_string_pool(buf: bytes, pos: int) -> list[str]:
         """Parses STRING_POOL chunk located at offset `pos`, returns list of strings."""
         _, hdr_size, _size = ArscScanner.CHUNK_HEADER.unpack_from(buf, pos)
         count, _styles, flags, strings_start, _ = struct.unpack_from("<IIIII", buf, pos + 8)
@@ -105,7 +105,7 @@ class ArscScanner(AbstractScanner, ABC):
         Binary-only chunks (TABLE_TYPE, TABLE_TYPE_SPEC) are skipped.
         """
 
-        def walk(start: int, end: int, pkg: Optional[dict] = None) -> Iterator[tuple[int, int, str, bytes]]:
+        def walk(start: int, end: int, pkg: dict | None = None) -> Iterator[tuple[int, int, str, bytes]]:
             pos = start
             while pos < end:
                 if pos + ArscScanner.CHUNK_HEADER.size > end:
@@ -173,10 +173,10 @@ class ArscScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts strings from .arsc and launches recursive scan for each"""
         try:
-            candidates: List[Candidate] = []
+            candidates: list[Candidate] = []
             for offset, ctype, name, data in ArscScanner.walk_arsc(data_provider.data):
                 arsc_content_provider = DataContentProvider(
                     data=data,

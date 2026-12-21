@@ -3,7 +3,7 @@ import hashlib
 import re
 import string
 from functools import cached_property
-from typing import Any, Optional
+from typing import Any
 
 from colorama import Fore, Style
 
@@ -16,7 +16,7 @@ class LineData:
     """Object to treat and store scanned line related data.
 
     Parameters:
-        key: Optional[str] = None
+        key: str | None = None
         line: string variable, line
         line_num: int variable, number of line in file
         path: string variable, path to file
@@ -58,7 +58,7 @@ class LineData:
             file_type: str,  #
             info: str,  #
             pattern: re.Pattern,  #
-            match_obj: Optional[re.Match] = None) -> None:
+            match_obj: re.Match | None = None) -> None:
         self.config = config
         self.line: str = line
         self.line_pos: int = line_pos
@@ -72,16 +72,16 @@ class LineData:
         # start - end position of matched object
         self.value_start = LineData.INITIAL_WRONG_POSITION
         self.value_end = LineData.INITIAL_WRONG_POSITION
-        self.key: Optional[str] = None
-        self.separator: Optional[str] = None
+        self.key: str | None = None
+        self.separator: str | None = None
         self.separator_start: int = LineData.INITIAL_WRONG_POSITION
         self.separator_end: int = LineData.INITIAL_WRONG_POSITION
-        self.value: Optional[str] = None
-        self.variable: Optional[str] = None
+        self.value: str | None = None
+        self.variable: str | None = None
         self.variable_start = LineData.INITIAL_WRONG_POSITION
         self.variable_end = LineData.INITIAL_WRONG_POSITION
-        self.value_leftquote: Optional[str] = None
-        self.value_rightquote: Optional[str] = None
+        self.value_leftquote: str | None = None
+        self.value_rightquote: str | None = None
         # is set when variable & value are in URL for any source type
         self.url_part = False
         self.wrap = None
@@ -101,7 +101,7 @@ class LineData:
             return True
         return False
 
-    def initialize(self, match_obj: Optional[re.Match] = None) -> None:
+    def initialize(self, match_obj: re.Match | None = None) -> None:
         """Apply regex to the candidate line and set internal fields based on match."""
         if not isinstance(match_obj, re.Match) and isinstance(self.pattern, re.Pattern):
             match_obj = self.pattern.search(self.line, endpos=MAX_LINE_LENGTH)
@@ -389,16 +389,16 @@ class LineData:
 
     @staticmethod
     def get_hash_or_subtext(
-            text: Optional[str],  #
+            text: str | None,  #
             hashed: bool,  #
-            cut_pos: Optional[StartEnd] = None,  #
-    ) -> Optional[str]:
+            cut_pos: StartEnd | None = None,  #
+    ) -> str | None:
         """Represent not empty text with hash or a "beauty" subtext if required
 
         Args:
             text: str - input string
             hashed: bool - whether the text will be hashed and returned
-            cut_pos: Optional[StartEnd] - start, end positions which text must be kept in output
+            cut_pos: StartEnd | None - start, end positions which text must be kept in output
 
         Return:
             sha256 hash in hex representation of input text with UTF-8 encodings

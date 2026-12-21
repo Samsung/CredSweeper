@@ -1,23 +1,20 @@
 from functools import cached_property
-from typing import List, Optional, Generator
-
-from typing_extensions import deprecated
+from typing import Generator
 
 from credsweeper.file_handler.analysis_target import AnalysisTarget
 from credsweeper.file_handler.content_provider import ContentProvider
 
 
-@deprecated("This class will be removed from the public exports and refactored in a future release.")
 class StringContentProvider(ContentProvider):
     """Provider performs scan simple text lines"""
 
     def __init__(
             self,  #
-            lines: List[str],  #
-            line_numbers: Optional[List[int]] = None,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            lines: list[str],  #
+            line_numbers: list[int] | None = None,  #
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             lines: text lines to be processed
@@ -48,12 +45,12 @@ class StringContentProvider(ContentProvider):
             delattr(self, "line_numbers")
 
     @cached_property
-    def lines(self) -> List[str]:
+    def lines(self) -> list[str]:
         """line_numbers RO getter for StringContentProvider"""
         return self.__lines
 
     @cached_property
-    def line_numbers(self) -> List[int]:
+    def line_numbers(self) -> list[int]:
         """line_numbers RO getter for StringContentProvider"""
         if self.__line_numbers is None or len(self.__lines) != len(self.__line_numbers):
             self.__line_numbers = list(range(1, 1 + len(self.__lines))) if self.__lines else []

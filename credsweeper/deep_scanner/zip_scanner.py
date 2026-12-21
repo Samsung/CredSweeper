@@ -1,7 +1,7 @@
 import io
 import logging
 from abc import ABC
-from typing import List, Optional, Generator
+from typing import Generator
 from zipfile import ZipFile, BadZipFile
 
 from credsweeper.common.file_helpers import should_exclude_file
@@ -80,7 +80,7 @@ class ZipScanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts files one by one from zip archives and launches data_scan"""
         try:
             candidates = []

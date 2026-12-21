@@ -1,6 +1,6 @@
 import logging
 from functools import cached_property
-from typing import Optional, Any, Generator
+from typing import Any, Generator
 
 from credsweeper.file_handler.analysis_target import AnalysisTarget
 from credsweeper.file_handler.content_provider import ContentProvider
@@ -14,9 +14,9 @@ class StructContentProvider(ContentProvider):
     def __init__(
             self,  #
             struct: Any,  #
-            file_path: Optional[str] = None,  #
-            file_type: Optional[str] = None,  #
-            info: Optional[str] = None) -> None:
+            file_path: str | None = None,  #
+            file_type: str | None = None,  #
+            info: str | None = None) -> None:
         """
         Parameters:
             struct: Various structure (string, dictionary, list)

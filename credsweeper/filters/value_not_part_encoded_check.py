@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from credsweeper.common import static_keyword_checklist
 from credsweeper.config.config import Config
@@ -16,7 +15,7 @@ class ValueNotPartEncodedCheck(Filter):
     BASE64_ENCODED_DATA_PATTERN_AFTER = re.compile(
         r"(^|[^A-Za-z0-9]+)(?P<val>(([A-Za-z0-9=_-]{4}){4,64})|(([A-Za-z0-9=+/]{4}){4,64}))([^=A-Za-z0-9+/|_-]+|$)")
 
-    def __init__(self, config: Optional[Config] = None) -> None:
+    def __init__(self, config: Config | None = None) -> None:
         pass
 
     @staticmethod
@@ -29,7 +28,7 @@ class ValueNotPartEncodedCheck(Filter):
             and line_data.line == target.lines[target.line_num - 1]
 
     @staticmethod
-    def check_val(line: str, pattern: re.Pattern) -> Optional[bool]:
+    def check_val(line: str, pattern: re.Pattern) -> bool | None:
         """Verifies whether the line looks like a base64 pattern"""
         if match_obj := pattern.match(line):
             val = match_obj.group("val")

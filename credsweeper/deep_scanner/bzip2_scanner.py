@@ -2,7 +2,6 @@ import bz2
 import io
 import logging
 from abc import ABC
-from typing import List, Optional
 
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.deep_scanner.abstract_scanner import AbstractScanner
@@ -27,7 +26,7 @@ class Bzip2Scanner(AbstractScanner, ABC):
             self,  #
             data_provider: DataContentProvider,  #
             depth: int,  #
-            recursive_limit_size: int) -> Optional[List[Candidate]]:
+            recursive_limit_size: int) -> list[Candidate] | None:
         """Extracts data from bzip2 archive and launches data_scan"""
         try:
             if data_provider.file_type.endswith((".bz2", ".tb2", ".tbz")):
