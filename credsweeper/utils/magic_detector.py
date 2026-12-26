@@ -113,6 +113,8 @@ class MagicDetector:
             0x44: [
                 # .dds file
                 (b"DDS ", re.compile(b"DDS [^\x00-\x08\x0C\x0E\x1F\x80-\xFF]{0,4096}[\x00-\x08\x0C\x0E\x1F\x80-\xFF]")),
+                # .git index
+                (b"DIRC\x00\x00\x00", re.compile(b"DIRC\x00\x00\x00[\x01\x02]")),
             ],
             0x46: [
                 # .swf
@@ -242,6 +244,8 @@ class MagicDetector:
                 (b"glTF\x02\x00\x00\x00", None),
                 # GD2 images
                 (b"gd2\x00\x00", None),
+                # Go object files
+                (b"go object ", re.compile(b"go object [^\n]{4,4096}\n[\x00-\xFF]*\x00go[0-9]{2,4}ld")),
             ],
             0x69: [
                 # icon image up to 24Mb
