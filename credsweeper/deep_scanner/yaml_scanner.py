@@ -30,9 +30,9 @@ class YamlScanner(AbstractScanner, ABC):
             depth: int,  #
             recursive_limit_size: int) -> list[Candidate] | None:
         """Tries to represent data as markup language and scan as structure"""
-        candidates: list[Candidate] | None = None
         try:
             # a YAML stream may contain several documents separated by ---
+            candidates: list[Candidate] = []
             for structure in yaml.safe_load_all(data_provider.text):
                 if isinstance(structure, (bytes, dict, list, set)):
                     # simple data may be scanned as plain text
@@ -42,13 +42,11 @@ class YamlScanner(AbstractScanner, ABC):
                                                                  info=f"{data_provider.info}|YAML")
                     new_limit = recursive_limit_size - len(data_provider.data)
                     new_candidates = self.structure_scan(struct_data_provider, depth, new_limit)
-                    if new_candidates is not None:
-                        if candidates is None:
-                            candidates = []
-                        candidates.extend(new_candidates)
+                    candidates.extend(new_candidates)
+            return candidates
         except yaml.error.YAMLError as yaml_exc:
             logger.log(TRACE, "Cannot parse as yaml %s %s", yaml_exc, data_provider.descriptor)
         except Exception as exc:  # pylint: disable=broad-exception-caught
             # fallback
             logger.warning("Cannot parse as yaml %s:%s %s", type(exc), exc, data_provider.descriptor)
-        return candidates
+        return None

@@ -8947,6 +8947,27 @@
         ]
     },
     {
+        "rule": "Password",
+        "severity": "high",
+        "confidence": "moderate",
+        "ml_probability": 1.0,
+        "line_data_list": [
+            {
+                "line": "password = 'Xk9mPq2vLw8n'",
+                "line_num": 1,
+                "path": "./tests/samples/multidoc.yaml",
+                "info": "FILE:./tests/samples/multidoc.yaml|YAML|DICT:data|KEYWORD",
+                "variable": "password",
+                "variable_start": 0,
+                "variable_end": 8,
+                "value": "Xk9mPq2vLw8n",
+                "value_start": 12,
+                "value_end": 24,
+                "entropy": 3.58496
+            }
+        ]
+    },
+    {
         "rule": "Google API Key",
         "severity": "high",
         "confidence": "moderate",
