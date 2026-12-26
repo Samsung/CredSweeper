@@ -8667,6 +8667,48 @@
         ]
     },
     {
+        "rule": "Gemini API Key",
+        "severity": "medium",
+        "confidence": "weak",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "AQ.AbO5JmInF_hyU3JI8u8RfcnN6w1IuHnJi4GkSzrqqOwit0vij-",
+                "line_num": 1,
+                "path": "./tests/samples/gemini",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "AQ.AbO5JmInF_hyU3JI8u8RfcnN6w1IuHnJi4GkSzrqqOwit0vij-",
+                "value_start": 0,
+                "value_end": 53,
+                "entropy": 5.14265
+            }
+        ]
+    },
+    {
+        "rule": "Gemini API Key",
+        "severity": "medium",
+        "confidence": "weak",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "AQ.4GkSzr0This2Is3Not4The5Token6You7Are8Looking9Forv-",
+                "line_num": 2,
+                "path": "./tests/samples/gemini",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "AQ.4GkSzr0This2Is3Not4The5Token6You7Are8Looking9Forv-",
+                "value_start": 0,
+                "value_end": 53,
+                "entropy": 4.85001
+            }
+        ]
+    },
+    {
         "rule": "JSON Web Token",
         "severity": "medium",
         "confidence": "strong",
@@ -10862,6 +10904,27 @@
         ]
     },
     {
+        "rule": "Password",
+        "severity": "high",
+        "confidence": "moderate",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "  password: >-",
+                "line_num": 3,
+                "path": "./tests/samples/multidoc.yaml",
+                "info": "",
+                "variable": "password",
+                "variable_start": 2,
+                "variable_end": 10,
+                "value": "",
+                "value_start": 12,
+                "value_end": 12,
+                "entropy": 0.0
+            }
+        ]
+    },
+    {
         "rule": "Key",
         "severity": "high",
         "confidence": "moderate",
@@ -10899,27 +10962,6 @@
                 "value": "",
                 "value_start": 14,
                 "value_end": 14,
-                "entropy": 0.0
-            }
-        ]
-    },
-    {
-        "rule": "Password",
-        "severity": "high",
-        "confidence": "moderate",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "  password: >-",
-                "line_num": 3,
-                "path": "./tests/samples/multidoc.yaml",
-                "info": "",
-                "variable": "password",
-                "variable_start": 2,
-                "variable_end": 10,
-                "value": "",
-                "value_start": 12,
-                "value_end": 12,
                 "entropy": 0.0
             }
         ]

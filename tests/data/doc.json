@@ -15427,6 +15427,27 @@
         ]
     },
     {
+        "rule": "Gemini API Key",
+        "severity": "medium",
+        "confidence": "weak",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "AQ.AbO5JmInF_hyU3JI8u8RfcnN6w1IuHnJi4GkSzrqqOwit0vij-",
+                "line_num": 1,
+                "path": "./tests/samples/gemini",
+                "info": "FILE:./tests/samples/gemini|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "AQ.AbO5JmInF_hyU3JI8u8RfcnN6w1IuHnJi4GkSzrqqOwit0vij-",
+                "value_start": 0,
+                "value_end": 53,
+                "entropy": 5.14265
+            }
+        ]
+    },
+    {
         "rule": "Github App Installation Token",
         "severity": "high",
         "confidence": "strong",
