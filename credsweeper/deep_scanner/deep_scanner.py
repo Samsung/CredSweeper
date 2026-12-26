@@ -240,8 +240,8 @@ class DeepScanner(
                 else:
                     deep_scanners.append(StringsScanner)
             if unknown_warning:
-                logger.critical("Cannot apply a deep scanner for data(%d) %s %s", len(data), repr(data[:4096]),
-                                data_provider.descriptor)
+                logger.debug("Cannot apply a deep scanner for data(%d) %s %s", len(data), repr(data[:32]),
+                             data_provider.descriptor)
         # set StringsScanner as fallback if not assigned for regular scanners
         if not fallback_scanners and StringsScanner not in deep_scanners and TextScanner not in deep_scanners:
             fallback_scanners.append(StringsScanner)
