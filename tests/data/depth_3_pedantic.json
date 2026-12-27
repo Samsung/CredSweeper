@@ -28114,6 +28114,90 @@
         ]
     },
     {
+        "rule": "Vercel Token",
+        "severity": "medium",
+        "confidence": "weak",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "vci_2DHnZ1crGYhpwqf1GgPbn9T5zXRQ3rEMV1EBVeqibII4EYRU7NfasuEU",
+                "line_num": 4,
+                "path": "./tests/samples/vercel",
+                "info": "FILE:./tests/samples/vercel|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "vci_2DHnZ1crGYhpwqf1GgPbn9T5zXRQ3rEMV1EBVeqibII4EYRU7NfasuEU",
+                "value_start": 0,
+                "value_end": 60,
+                "entropy": 5.26098
+            }
+        ]
+    },
+    {
+        "rule": "Vercel Token",
+        "severity": "medium",
+        "confidence": "weak",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "vca_ZBnZlI2q999UZ5CmdqSvfUO0NoySDBX6R7M92jUv1kPyisUom915d0Tz",
+                "line_num": 5,
+                "path": "./tests/samples/vercel",
+                "info": "FILE:./tests/samples/vercel|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "vca_ZBnZlI2q999UZ5CmdqSvfUO0NoySDBX6R7M92jUv1kPyisUom915d0Tz",
+                "value_start": 0,
+                "value_end": 60,
+                "entropy": 5.0549
+            }
+        ]
+    },
+    {
+        "rule": "Vercel Token",
+        "severity": "medium",
+        "confidence": "weak",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "vcr_4rSk46LIFFp9v6ZDSQRg1y8MuKSF6I2eNfRrpQJqPk91X8p6P4oKAr4K",
+                "line_num": 6,
+                "path": "./tests/samples/vercel",
+                "info": "FILE:./tests/samples/vercel|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "vcr_4rSk46LIFFp9v6ZDSQRg1y8MuKSF6I2eNfRrpQJqPk91X8p6P4oKAr4K",
+                "value_start": 0,
+                "value_end": 60,
+                "entropy": 4.8899
+            }
+        ]
+    },
+    {
+        "rule": "Vercel Token",
+        "severity": "medium",
+        "confidence": "weak",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "vck_pP5iF3SHmHQKbQQ8x5OAbpGQfzisXKu6o5fTjWthTRvMgxnS5lHjDdFB",
+                "line_num": 7,
+                "path": "./tests/samples/vercel",
+                "info": "FILE:./tests/samples/vercel|TEXT",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "vck_pP5iF3SHmHQKbQQ8x5OAbpGQfzisXKu6o5fTjWthTRvMgxnS5lHjDdFB",
+                "value_start": 0,
+                "value_end": 60,
+                "entropy": 5.19431
+            }
+        ]
+    },
+    {
         "rule": "WakaTime API Key",
         "severity": "high",
         "confidence": "strong",
