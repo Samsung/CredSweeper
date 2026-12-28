@@ -40,7 +40,7 @@ class TestStructScanner(unittest.TestCase):
             'cReDeNtIaL': 42,
             'PASSWORD': 'Dt1Js8m#1s',
             'Nonce': b'9jY*g76f65D4d5rdy',
-            'Key': 'MII5cCI6NiIsInRIkpXV',
+            'Key': 'MII5cCI6NiIsInRIkpXVaO',
             'salt': b"\t'\xDE\xAD\xBE\xEF,1\012\0",
             'key': 'Token',
             'value': '\t-dead-beef-c0de-\n',
@@ -48,7 +48,7 @@ class TestStructScanner(unittest.TestCase):
         provider = StructContentProvider(sample)
         self.assertListEqual(
             [('Auth', 'aUtH', '\\t\\t\\t   !!!   \\r\\n', "aUtH = b'\\t\\t\\t   !!!   \\r\\n'"),
-             ('Key', 'Key', 'MII5cCI6NiIsInRIkpXV', "Key = 'MII5cCI6NiIsInRIkpXV'"),
+             ('Key', 'Key', 'MII5cCI6NiIsInRIkpXVaO', "Key = 'MII5cCI6NiIsInRIkpXVaO'"),
              ('Nonce', 'Nonce', "9jY*g76f65D4d5rdy", "Nonce = b'9jY*g76f65D4d5rdy'"),
              ('Password', 'PASSWORD', 'Dt1Js8m#1s', "PASSWORD = 'Dt1Js8m#1s'"),
              ('Salt', 'salt', "\\t\'\\xde\\xad\\xbe\\xef,1\\n\\x00", 'salt = b"\\t\'\\xde\\xad\\xbe\\xef,1\\n\\x00"'),
