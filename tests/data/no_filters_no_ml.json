@@ -11665,6 +11665,48 @@
         ]
     },
     {
+        "rule": "OpenCode API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "oc_sk_0b02e3942a18_DC3v2f6h0ok-tMaO1wOSjPO3Q8K22acO",
+                "line_num": 1,
+                "path": "./tests/samples/opencode",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "oc_sk_0b02e3942a18_DC3v2f6h0ok-tMaO1wOSjPO3Q8K22acO",
+                "value_start": 0,
+                "value_end": 51,
+                "entropy": 4.71891
+            }
+        ]
+    },
+    {
+        "rule": "OpenCode API Key",
+        "severity": "high",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "oc_sk_0b02e3942a18_DC3v2f6h0okctMexamplePOapiKeyacO",
+                "line_num": 3,
+                "path": "./tests/samples/opencode",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "oc_sk_0b02e3942a18_DC3v2f6h0okctMexamplePOapiKeyacO",
+                "value_start": 0,
+                "value_end": 51,
+                "entropy": 4.78969
+            }
+        ]
+    },
+    {
         "rule": "OpenRouter API Key",
         "severity": "high",
         "confidence": "strong",

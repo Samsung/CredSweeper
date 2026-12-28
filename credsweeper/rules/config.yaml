@@ -1634,6 +1634,22 @@
     - code
     - doc
 
+- name: OpenCode API Key
+  severity: high
+  confidence: strong
+  type: pattern
+  values:
+    - (?P<value>oc_sk_[0-9a-f]{12}_[0-9A-Za-z_-]{32})
+  filter_type:
+    - ValuePatternCheck
+    - ValueMorphemesCheck
+  min_line_len: 51
+  required_substrings:
+    - oc_sk_
+  target:
+    - code
+    - doc
+
 - name: OpenRouter API Key
   severity: high
   confidence: strong
@@ -1642,6 +1658,7 @@
     - (?P<value>sk-or-v1-[0-9a-f]{64})
   filter_type:
     - ValuePatternCheck
+    - ValueMorphemesCheck
   min_line_len: 73
   required_substrings:
     - sk-or-v1-
