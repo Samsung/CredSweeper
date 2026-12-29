@@ -2582,7 +2582,7 @@
   values:
     - key(?!word|board|pad|name|frame)
   filter_type: KeyPattern
-  min_line_len: 11
+  min_line_len: 20
   required_substrings:
     - key
   use_ml: true
