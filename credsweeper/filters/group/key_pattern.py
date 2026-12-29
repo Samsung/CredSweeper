@@ -9,4 +9,4 @@ class KeyPattern(Group):
 
     def __init__(self, config: Config) -> None:
         super().__init__(config, GroupType.KEYWORD)
-        self.filters.extend([ValueDictionaryKeywordCheck(), ValueSealedSecretCheck(), ValueLengthCheck(min_len=11)])
+        self.filters.extend([ValueDictionaryKeywordCheck(), ValueSealedSecretCheck(), ValueLengthCheck(min_len=16)])
