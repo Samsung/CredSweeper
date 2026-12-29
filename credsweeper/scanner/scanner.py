@@ -142,10 +142,10 @@ class Scanner:
                 target_line_stripped_len >= self.min_keyword_len and (  #
                         '=' in target_line_stripped
                         or ':' in target_line_stripped
-                        or ("define" in target_line_stripped_lower
+                        or ("define" in target_line_stripped
                             and ('(' in target_line_stripped and ',' in target_line_stripped
-                                 or "#define" in target_line_stripped_lower
-                                 or "%define" in target_line_stripped_lower)
+                                 or "#define" in target_line_stripped
+                                 or "%define" in target_line_stripped)
                             )
                         or "%global" in target_line_stripped_lower
                         or "set" in target_line_stripped_lower
