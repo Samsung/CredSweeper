@@ -1,5 +1,6 @@
 import io
 import logging
+import os
 from pathlib import Path
 from typing import Sequence
 
@@ -35,6 +36,9 @@ class PatchesProvider(AbstractProvider):
         """Loads data from patch"""
         raw_patches = []
         for file_path in self.paths:
+            if isinstance(file_path, (str, Path)) and not os.path.exists(os.path.expanduser(file_path)):
+                # an explicitly given input that does not exist is an error, not an empty scan
+                raise FileNotFoundError(f"Path does not exist: {file_path}")
             if should_skip_by_size(config, file_path):
                 continue
             if isinstance(file_path, (str, Path)):

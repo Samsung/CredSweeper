@@ -1,5 +1,6 @@
 import io
 import logging
+import os
 from pathlib import Path
 from typing import Sequence
 
@@ -84,6 +85,9 @@ class FilesProvider(AbstractProvider):
         content_provider_list: list[ContentProvider] = []
         for path in self.paths:
             if isinstance(path, (str, Path)):
+                if not os.path.exists(os.path.expanduser(path)):
+                    # an explicitly given input that does not exist is an error, not an empty scan
+                    raise FileNotFoundError(f"Path does not exist: {path}")
                 all_files = get_files_to_scan(config, path)
                 # extend with all wiles except git ignored is configured
                 content_provider_list.extend(

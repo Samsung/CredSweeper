@@ -247,13 +247,15 @@ class CredSweeper:
         """
         _empty_list: Sequence[ContentProvider] = []
         file_extractors = content_provider.get_scannable_files(self.config) if content_provider else _empty_list
+        # PatchesProvider has the attribute. Circular import error appears with using the isinstance
+        change_type = content_provider.change_type if hasattr(content_provider, "change_type") else None
         if not file_extractors:
             logger.info("No scannable targets for %s paths", len(content_provider.paths))
+            # still export an (empty) report so --save-json consumers never read a stale/missing file
+            self.export_results(change_type)
             return 0
         self.scan(file_extractors, progress_callback)
         self.post_processing(progress_callback)
-        # PatchesProvider has the attribute. Circular import error appears with using the isinstance
-        change_type = content_provider.change_type if hasattr(content_provider, "change_type") else None
         self.export_results(change_type)
         return self.credential_manager.len_credentials()
 
