@@ -61,6 +61,35 @@ class TestDiffContentProvider(unittest.TestCase):
 
         self.assertEqual(0, len(analysis_targets))
 
+    def test_context_line_n(self) -> None:
+        """Evaluate that an unchanged context line (both old and new numbers) is neither added nor deleted"""
+        file_path = "dumy.file"
+        diff = [
+            DiffDict({
+                "old": 1,
+                "new": 1,
+                "line": "password = \"ContextSecret123!\"",
+                "hunk": 1
+            }),
+            DiffDict({
+                "old": None,
+                "new": 2,
+                "line": "added line",
+                "hunk": 1
+            }),
+            DiffDict({
+                "old": 2,
+                "new": None,
+                "line": "deleted line",
+                "hunk": 1
+            })
+        ]
+        for change_type, expected_line in ((DiffRowType.ADDED, "added line"), (DiffRowType.DELETED, "deleted line")):
+            content_provider = DiffContentProvider(file_path, change_type, diff)
+            analysis_targets = [x for x in content_provider.yield_analysis_target(0)]
+            self.assertEqual(1, len(analysis_targets))
+            self.assertEqual(expected_line, analysis_targets[0].line)
+
     def test_parse_lines_data_p(self) -> None:
         """Evaluate that added diff lines data correctly added to change_numbers"""
         lines_data = [DiffRowData(DiffRowType.ADDED, 2, "new line")]
