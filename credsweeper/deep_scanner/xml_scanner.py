@@ -43,6 +43,10 @@ class XmlScanner(AbstractScanner, ABC):
         """Parse XML to structure with possible tag combination"""
         structure: list[str | dict] = []
         for element in etree.fromstringlist(lines).iter():
+            # attributes may carry credentials as well, e.g. <cfg password="..."/>
+            for attr_name, attr_value in element.attrib.items():
+                if DEFAULT_PATTERN_LEN <= len(attr_value):
+                    structure.append({attr_name: attr_value})
             if text := Util.extract_element_data(element, "text"):
                 if len(text) < DEFAULT_PATTERN_LEN:
                     continue
@@ -58,6 +62,11 @@ class XmlScanner(AbstractScanner, ABC):
         structure: list[str] = []
         line_numbers: list[int] = []
         for element in etree.fromstringlist(lines).iter():
+            # attributes may carry credentials as well, e.g. <cfg password="..."/>
+            for attr_name, attr_value in element.attrib.items():
+                if DEFAULT_PATTERN_LEN <= len(attr_value):
+                    structure.append(f"{attr_name} : {attr_value}")
+                    line_numbers.append(element.sourceline or -1)
             if text := Util.extract_element_data(element, "text"):
                 if len(text) < DEFAULT_PATTERN_LEN:
                     continue

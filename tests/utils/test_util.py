@@ -488,15 +488,37 @@ class TestUtils(unittest.TestCase):
                 [
                     "Countries : ",  #
                     "Country : ",  #
+                    "name : Korea",  #
                     "City : Seoul",  #
+                    "attr1 : value1",  #
+                    "attr2 : value2",  #
                     "password : cackle!",  #
+                    "name : password",  #
                     "Country : ",  #
+                    "name : Ukraine",  #
                     "City : Kyiv",  #
+                    "attr1 : value1",  #
+                    "attr2 : value2",  #
                     "password : peace_for_ukraine",  #
+                    "name : password",  #
                     "password : Password for authorization\n"
                     "        BAIT: bace4d59-fa7e-beef-cafe-9129474bcd81",  #
+                    "name : password",  #
                 ],
-                [2, 3, 4, 5, 7, 8, 9, 11]),
+                [2, 3, 3, 4, 4, 4, 5, 5, 7, 7, 8, 8, 8, 9, 9, 11, 11]),
+            result)
+
+    def test_get_xml_data_attributes_p(self):
+        xml_lines = ['<cfg password="AttrSecretZx9Qw!" user="bob"/>\n']
+        result = Util.get_xml_from_lines(xml_lines)
+        self.assertEqual(
+            (
+                [
+                    "cfg : ",  #
+                    "password : AttrSecretZx9Qw!",  #
+                    "user : bob",  #
+                ],
+                [1, 1, 1]),
             result)
 
     def test_get_xml_data_n(self):
