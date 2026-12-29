@@ -185,6 +185,14 @@ class TestMain(unittest.TestCase):
         results = cred_sweeper.file_scan(provider)
         self.assertEqual(0, len(results))  # no strong confidence in random data
 
+    def test_keyword_prefilter_case_p(self) -> None:
+        cred_sweeper = CredSweeper(ml_threshold=0)
+        for line in ('%global app_password Sup3rSecretValue99', '%GLOBAL app_password Sup3rSecretValue99'):
+            provider = StringContentProvider([line], file_path="x.c")
+            results = cred_sweeper.scanner.scan(provider)
+            self.assertEqual([("Password", "Sup3rSecretValue99")],
+                             [(r.rule_name, r.line_data_list[0].value) for r in results])
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     def test_find_by_ext_and_not_ignore_p(self) -> None:
