@@ -100,7 +100,7 @@ Get all argument list:
 .. note::
     Validation by `ML model classifier  <https://credsweeper.readthedocs.io/en/latest/overall_architecture.html#ml-validation>`_ is used to reduce False Positives (by far), but might increase False negatives and execution time.
     You may change system sensitivity by modifying --ml_threshold argument. Increasing threshold will decrease the number of alerts.
-    Setting `--ml_threshold 0` will turn ML off and will maximize the number of alerts.
+    Setting `--ml_threshold 0` will turn ML off (no inference is performed) and will maximize the number of alerts. `--ml_threshold 0.0` is different: it is a regular threshold, so ML still runs and all of its scores pass.
 
     Typical False Positives: `password = "template_password"`
 
