@@ -14902,237 +14902,6 @@
         ]
     },
     {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.999,
-        "line_data_list": [
-            {
-                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
-                "line_num": 13,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "Password",
-                "variable_start": 69,
-                "variable_end": 77,
-                "value": "Dw7^&nd<dj",
-                "value_start": 80,
-                "value_end": 90,
-                "entropy": 3.12193
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.998,
-        "line_data_list": [
-            {
-                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
-                "line_num": 13,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "password",
-                "variable_start": 0,
-                "variable_end": 8,
-                "value": "NsIdksKJdj",
-                "value_start": 12,
-                "value_end": 22,
-                "entropy": 2.92193
-            }
-        ]
-    },
-    {
-        "rule": "UUID",
-        "severity": "info",
-        "confidence": "strong",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
-                "line_num": 13,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": null,
-                "variable_start": -2,
-                "variable_end": -2,
-                "value": "bace4d19-fa7e-b2e4-1afe-9129474bcd81",
-                "value_start": 32,
-                "value_end": 68,
-                "entropy": 3.60702
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.964,
-        "line_data_list": [
-            {
-                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
-                "line_num": 13,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "token",
-                "variable_start": 23,
-                "variable_end": 28,
-                "value": "bace4d19-fa7e-b2e4-1afe-9129474bcd81",
-                "value_start": 32,
-                "value_end": 68,
-                "entropy": 3.60702
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.993,
-        "line_data_list": [
-            {
-                "line": "textpassword: Df34D<345&>gf",
-                "line_num": 16,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "textpassword",
-                "variable_start": 0,
-                "variable_end": 12,
-                "value": "Df34D<345&>gf",
-                "value_start": 14,
-                "value_end": 27,
-                "entropy": 3.08506
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.009,
-        "line_data_list": [
-            {
-                "line": "mypass is Mkd<.dI34s&3",
-                "line_num": 19,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "mypass",
-                "variable_start": 0,
-                "variable_end": 6,
-                "value": "Mkd<.dI34s&3",
-                "value_start": 10,
-                "value_end": 22,
-                "entropy": 3.25163
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.001,
-        "line_data_list": [
-            {
-                "line": "Heading\tLorem ipsum dolor sit amet, secret is \"Nner,<dm(4<3.45\"",
-                "line_num": 22,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "secret",
-                "variable_start": 36,
-                "variable_end": 42,
-                "value": "Nner,<dm(4<3.45",
-                "value_start": 47,
-                "value_end": 62,
-                "entropy": 3.64022
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.999,
-        "line_data_list": [
-            {
-                "line": "secret: >4<563^%$&5w",
-                "line_num": 31,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "secret",
-                "variable_start": 0,
-                "variable_end": 6,
-                "value": ">4<563^%$&5w",
-                "value_start": 8,
-                "value_end": 20,
-                "entropy": 3.4183
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.906,
-        "line_data_list": [
-            {
-                "line": "pass: Dsfgh%$d<>s&",
-                "line_num": 34,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "pass",
-                "variable_start": 0,
-                "variable_end": 4,
-                "value": "Dsfgh%$d<>s&",
-                "value_start": 6,
-                "value_end": 18,
-                "entropy": 3.4183
-            }
-        ]
-    },
-    {
-        "rule": "UUID",
-        "severity": "info",
-        "confidence": "strong",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "page2 secret is ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
-                "line_num": 45,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": null,
-                "variable_start": -2,
-                "variable_end": -2,
-                "value": "ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
-                "value_start": 16,
-                "value_end": 52,
-                "entropy": 3.68703
-            }
-        ]
-    },
-    {
-        "rule": "DOC_CREDENTIALS",
-        "severity": "medium",
-        "confidence": "moderate",
-        "ml_probability": 0.994,
-        "line_data_list": [
-            {
-                "line": "page2 secret is ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
-                "line_num": 45,
-                "path": "./tests/samples/drawio",
-                "info": "FILE:./tests/samples/drawio|MXFILE",
-                "variable": "secret",
-                "variable_start": 6,
-                "variable_end": 12,
-                "value": "ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
-                "value_start": 16,
-                "value_end": 52,
-                "entropy": 3.68703
-            }
-        ]
-    },
-    {
         "rule": "Dropbox API secret (long term)",
         "severity": "high",
         "confidence": "weak",
@@ -30459,6 +30228,489 @@
         ]
     },
     {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.982,
+        "line_data_list": [
+            {
+                "line": "value : pass: Dsfgh%$d&lt;&gt;s&amp;",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "pass",
+                "variable_start": 8,
+                "variable_end": 12,
+                "value": "Dsfgh%$d&lt;&gt;s&amp;",
+                "value_start": 14,
+                "value_end": 36,
+                "entropy": 3.75444
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.981,
+        "line_data_list": [
+            {
+                "line": "value : secret: &gt;4&lt;563^%$&amp;5w",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "secret",
+                "variable_start": 8,
+                "variable_end": 14,
+                "value": "&gt;4&lt;563^%$&amp;5w",
+                "value_start": 16,
+                "value_end": 38,
+                "entropy": 3.84535
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.204,
+        "line_data_list": [
+            {
+                "line": "value : mypass is Mkd&lt;.dI34s&amp;3",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "mypass",
+                "variable_start": 8,
+                "variable_end": 14,
+                "value": "Mkd&lt;.dI34s&amp;3",
+                "value_start": 18,
+                "value_end": 37,
+                "entropy": 3.82687
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.003,
+        "line_data_list": [
+            {
+                "line": "value : <div>password is NsIdksKJdj</div><div>token is bace4d19-fa7e-b2e4-1afe-9129474bcd81<br>Password: \"Dw7^&amp;nd&lt;dj\"<br>",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "password",
+                "variable_start": 13,
+                "variable_end": 21,
+                "value": "NsIdksKJdj</div><div>token",
+                "value_start": 25,
+                "value_end": 51,
+                "entropy": 3.93121
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.998,
+        "line_data_list": [
+            {
+                "line": "value : <div>textpassword: Df34D&lt;345&amp;&gt;gf</div><div><br></div>",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "textpassword",
+                "variable_start": 13,
+                "variable_end": 25,
+                "value": "Df34D&lt;345&amp;&gt;gf</div><div><br></div>",
+                "value_start": 27,
+                "value_end": 71,
+                "entropy": 4.23729
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.014,
+        "line_data_list": [
+            {
+                "line": "value : <h1 style=\"margin-top: 0px;\">Heading</h1><p>Lorem ipsum dolor sit amet, secret is \"Nner,&lt;dm(4&lt;3.45\"<br></p>",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "secret",
+                "variable_start": 80,
+                "variable_end": 86,
+                "value": "Nner,&lt;dm(4&lt;3.45",
+                "value_start": 91,
+                "value_end": 112,
+                "entropy": 3.91613
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.965,
+        "line_data_list": [
+            {
+                "line": ": <div>password is NsIdksKJdj</div><div>token is bace4d19-fa7e-b2e4-1afe-9129474bcd81<br>Password: \"Dw7^&amp;nd&lt;dj\"<br></div>",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "Password",
+                "variable_start": 95,
+                "variable_end": 103,
+                "value": "Dw7^&amp;nd&lt;dj",
+                "value_start": 106,
+                "value_end": 123,
+                "entropy": 3.73452
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.007,
+        "line_data_list": [
+            {
+                "line": "style: initial; text-decoration-color: initial;\">- password: String</div><div style=\"forced-color-adjust: none; margin: 0px; pad",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "password",
+                "variable_start": 1113,
+                "variable_end": 1121,
+                "value": "String</div><div",
+                "value_start": 1123,
+                "value_end": 1139,
+                "entropy": 3.32782
+            }
+        ]
+    },
+    {
+        "rule": "PASSWD_PAIR",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.964,
+        "line_data_list": [
+            {
+                "line": "value : <div>textpassword: Df34D&lt;345&amp;&gt;gf</div><div><br></div>",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "password",
+                "variable_start": 17,
+                "variable_end": 25,
+                "value": "Df34D&lt;345&amp;&gt;gf",
+                "value_start": 27,
+                "value_end": 50,
+                "entropy": 3.58835
+            }
+        ]
+    },
+    {
+        "rule": "PASSWD_PAIR",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.965,
+        "line_data_list": [
+            {
+                "line": ": <div>password is NsIdksKJdj</div><div>token is bace4d19-fa7e-b2e4-1afe-9129474bcd81<br>Password: \"Dw7^&amp;nd&lt;dj\"<br></div>",
+                "line_num": 1,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|XML",
+                "variable": "Password",
+                "variable_start": 95,
+                "variable_end": 103,
+                "value": "Dw7^&amp;nd&lt;dj",
+                "value_start": 106,
+                "value_end": 123,
+                "entropy": 3.73452
+            }
+        ]
+    },
+    {
+        "rule": "UUID",
+        "severity": "info",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
+                "line_num": 13,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "bace4d19-fa7e-b2e4-1afe-9129474bcd81",
+                "value_start": 32,
+                "value_end": 68,
+                "entropy": 3.60702
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.985,
+        "line_data_list": [
+            {
+                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
+                "line_num": 13,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "password",
+                "variable_start": 0,
+                "variable_end": 8,
+                "value": "NsIdksKJdj",
+                "value_start": 12,
+                "value_end": 22,
+                "entropy": 2.92193
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.944,
+        "line_data_list": [
+            {
+                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
+                "line_num": 13,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "token",
+                "variable_start": 23,
+                "variable_end": 28,
+                "value": "bace4d19-fa7e-b2e4-1afe-9129474bcd81",
+                "value_start": 32,
+                "value_end": 68,
+                "entropy": 3.60702
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.995,
+        "line_data_list": [
+            {
+                "line": "password is NsIdksKJdj\ttoken is bace4d19-fa7e-b2e4-1afe-9129474bcd81\tPassword: \"Dw7^&nd<dj\"",
+                "line_num": 13,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "Password",
+                "variable_start": 69,
+                "variable_end": 77,
+                "value": "Dw7^&nd<dj",
+                "value_start": 80,
+                "value_end": 90,
+                "entropy": 3.12193
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.979,
+        "line_data_list": [
+            {
+                "line": "textpassword: Df34D<345&>gf",
+                "line_num": 16,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "textpassword",
+                "variable_start": 0,
+                "variable_end": 12,
+                "value": "Df34D<345&>gf",
+                "value_start": 14,
+                "value_end": 27,
+                "entropy": 3.08506
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.005,
+        "line_data_list": [
+            {
+                "line": "mypass is Mkd<.dI34s&3",
+                "line_num": 19,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "mypass",
+                "variable_start": 0,
+                "variable_end": 6,
+                "value": "Mkd<.dI34s&3",
+                "value_start": 10,
+                "value_end": 22,
+                "entropy": 3.25163
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.001,
+        "line_data_list": [
+            {
+                "line": "Heading\tLorem ipsum dolor sit amet, secret is \"Nner,<dm(4<3.45\"",
+                "line_num": 22,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "secret",
+                "variable_start": 36,
+                "variable_end": 42,
+                "value": "Nner,<dm(4<3.45",
+                "value_start": 47,
+                "value_end": 62,
+                "entropy": 3.64022
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.999,
+        "line_data_list": [
+            {
+                "line": "secret: >4<563^%$&5w",
+                "line_num": 31,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "secret",
+                "variable_start": 0,
+                "variable_end": 6,
+                "value": ">4<563^%$&5w",
+                "value_start": 8,
+                "value_end": 20,
+                "entropy": 3.4183
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.863,
+        "line_data_list": [
+            {
+                "line": "pass: Dsfgh%$d<>s&",
+                "line_num": 34,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "pass",
+                "variable_start": 0,
+                "variable_end": 4,
+                "value": "Dsfgh%$d<>s&",
+                "value_start": 6,
+                "value_end": 18,
+                "entropy": 3.4183
+            }
+        ]
+    },
+    {
+        "rule": "UUID",
+        "severity": "info",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "page2 secret is ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
+                "line_num": 45,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
+                "value_start": 16,
+                "value_end": 52,
+                "entropy": 3.68703
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.992,
+        "line_data_list": [
+            {
+                "line": "page2 secret is ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
+                "line_num": 45,
+                "path": "./tests/samples/drawio",
+                "info": "FILE:./tests/samples/drawio|MXFILE",
+                "variable": "secret",
+                "variable_start": 6,
+                "variable_end": 12,
+                "value": "ce49dba1-e4fe-b2a7-4ffa-132bcd819474",
+                "value_start": 16,
+                "value_end": 52,
+                "entropy": 3.68703
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.001,
+        "line_data_list": [
+            {
+                "line": "comment : quoted token is caught full",
+                "line_num": 1,
+                "path": "./tests/samples/xml_data.xml",
+                "info": "FILE:./tests/samples/xml_data.xml|XML",
+                "variable": "token",
+                "variable_start": 17,
+                "variable_end": 22,
+                "value": "caught",
+                "value_start": 26,
+                "value_end": 32,
+                "entropy": 2.58496
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.002,
+        "line_data_list": [
+            {
+                "line": "comment : unquoted token is caught only for first line",
+                "line_num": 1,
+                "path": "./tests/samples/xml_data.xml",
+                "info": "FILE:./tests/samples/xml_data.xml|XML",
+                "variable": "token",
+                "variable_start": 19,
+                "variable_end": 24,
+                "value": "caught",
+                "value_start": 28,
+                "value_end": 34,
+                "entropy": 2.58496
+            }
+        ]
+    },
+    {
         "rule": "BASE64 Private Key",
         "severity": "high",
         "confidence": "strong",
@@ -30497,6 +30749,48 @@
                 "value_start": 40,
                 "value_end": 76,
                 "entropy": 3.66606
+            }
+        ]
+    },
+    {
+        "rule": "DOC_CREDENTIALS",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.947,
+        "line_data_list": [
+            {
+                "line": "passwd : Zx9Qw8Er7Ty6!",
+                "line_num": 1,
+                "path": "./tests/samples/xml_password.xml",
+                "info": "FILE:./tests/samples/xml_password.xml|XML",
+                "variable": "passwd",
+                "variable_start": 0,
+                "variable_end": 6,
+                "value": "Zx9Qw8Er7Ty6!",
+                "value_start": 9,
+                "value_end": 22,
+                "entropy": 3.70044
+            }
+        ]
+    },
+    {
+        "rule": "PASSWD_PAIR",
+        "severity": "medium",
+        "confidence": "moderate",
+        "ml_probability": 0.947,
+        "line_data_list": [
+            {
+                "line": "passwd : Zx9Qw8Er7Ty6!",
+                "line_num": 1,
+                "path": "./tests/samples/xml_password.xml",
+                "info": "FILE:./tests/samples/xml_password.xml|XML",
+                "variable": "passwd",
+                "variable_start": 0,
+                "variable_end": 6,
+                "value": "Zx9Qw8Er7Ty6!",
+                "value_start": 9,
+                "value_end": 22,
+                "entropy": 3.70044
             }
         ]
     }

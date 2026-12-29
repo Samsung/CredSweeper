@@ -504,8 +504,13 @@ class TestUtils(unittest.TestCase):
                     "password : Password for authorization\n"
                     "        BAIT: bace4d59-fa7e-beef-cafe-9129474bcd81",  #
                     "name : password",  #
+                    "credentials : ",  #
+                    "host : example.com",  #
+                    "realm : Artifactory Realm",  #
+                    "username : admin",  #
+                    "passwd : Zx9Qw8Er7Ty6!",  #
                 ],
-                [2, 3, 3, 4, 4, 4, 5, 5, 7, 7, 8, 8, 8, 9, 9, 11, 11]),
+                [2, 3, 3, 4, 4, 4, 5, 5, 7, 7, 8, 8, 8, 9, 9, 11, 11, 15, 15, 15, 15, 15]),
             result)
 
     def test_get_xml_data_attributes_p(self):
