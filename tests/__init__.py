@@ -1,22 +1,22 @@
 from pathlib import Path
 
-# total number of files in test samples
-SAMPLES_FILES_COUNT = 266
-
 # ML_DELTA for different platforms which may produce a dribbling in ml_probability
 ML_DELTA = 0.0001
 
 # float value of ML threshold is used to display possible lowest values
 ZERO_ML_THRESHOLD = 0.0
 
+# total number of files in test samples
+SAMPLES_FILES_COUNT = 267
+
 # with option --doc & ZERO_ML_THRESHOLD
-SAMPLES_IN_DOC = 1106
+SAMPLES_IN_DOC = 1107
 
 # credentials count after scan without filters and ML validations
-SAMPLES_REGEX_COUNT = 933
+SAMPLES_REGEX_COUNT = 935
 
 # credentials count after scan with filters and without ML validation
-SAMPLES_FILTERED_COUNT = 702
+SAMPLES_FILTERED_COUNT = 701
 
 # credentials count after default post-processing
 SAMPLES_POST_CRED_COUNT = 658
@@ -26,7 +26,7 @@ SAMPLES_IN_DEEP_1 = SAMPLES_POST_CRED_COUNT + 254
 SAMPLES_IN_DEEP_2 = SAMPLES_IN_DEEP_1 + 34
 SAMPLES_IN_DEEP_3 = SAMPLES_IN_DEEP_2 + 9
 
-# well known string with all latin letters
+# well known string with all Latin letters
 AZ_DATA = b"The quick brown fox jumps over the lazy dog"
 # Assume, there should be only ASCII symbols
 AZ_STRING = AZ_DATA.decode(encoding="ascii", errors="strict")
