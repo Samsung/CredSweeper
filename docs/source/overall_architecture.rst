@@ -173,11 +173,13 @@ CredSweeper provides pre-trained ML models to filter false credential lines.
         Allowed values: float between 0 and 1, or any of ['lowest', 'low', 'medium', 'high', 'highest']
         (default: medium)
 
-And ML can be fully disable by setting ``--ml_threshold 0``
+ML validation can be fully disabled by setting ``--ml_threshold 0`` (the exact value ``0``): no ML inference is performed and ``ml_probability`` stays empty in the report.
 
 .. code-block:: bash
 
     python -m credsweeper --ml_threshold 0 ...
+
+Note the difference from ``--ml_threshold 0.0``: that is a regular float threshold — the model still runs and every probability passes (any value is >= 0.0), so candidates are kept together with their computed ``ml_probability``. The float zero form is used by the retraining and fuzzing pipeline, where candidates are collected with ML scores instead of skipping inference entirely.
 
 Our ML model architecture is a combination of Bidirectional LSTM with additional handcrafted features.
 It uses first 80 characters from the potential credential value and variable (if available), 160 characters from line around the value and configurable handcrafted features to decide if it's a real credential or not.
