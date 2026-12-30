@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import AnyStr
-from unittest import TestCase
+from unittest import TestCase, skipIf
 
 import psutil
 import pytest
