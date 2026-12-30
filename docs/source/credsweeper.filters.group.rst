@@ -28,6 +28,14 @@ credsweeper.filters.group.group module
    :show-inheritance:
    :undoc-members:
 
+credsweeper.filters.group.key\_pattern module
+---------------------------------------------
+
+.. automodule:: credsweeper.filters.group.key_pattern
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 credsweeper.filters.group.password\_keyword module
 --------------------------------------------------
 

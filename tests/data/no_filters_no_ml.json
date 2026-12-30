@@ -6090,17 +6090,17 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "SECRET KEY:AIhq5Xyb1Gga9Q3",
+                "line": "SECRET KEY:AIhq5Xyb1Gga9Q3p",
                 "line_num": 4,
                 "path": "./tests/samples/doc_secret_pair-utf16be-bom",
                 "info": "",
                 "variable": "KEY",
                 "variable_start": 7,
                 "variable_end": 10,
-                "value": "AIhq5Xyb1Gga9Q3",
+                "value": "AIhq5Xyb1Gga9Q3p",
                 "value_start": 11,
-                "value_end": 26,
-                "entropy": 3.90689
+                "value_end": 27,
+                "entropy": 4.0
             }
         ]
     },
@@ -6111,17 +6111,17 @@
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "SECRET KEY:AIhq5Xyb1Gga9Q3",
+                "line": "SECRET KEY:AIhq5Xyb1Gga9Q3p",
                 "line_num": 4,
                 "path": "./tests/samples/doc_secret_pair-utf16be-bom",
                 "info": "",
                 "variable": "SECRET KEY",
                 "variable_start": 0,
                 "variable_end": 10,
-                "value": "AIhq5Xyb1Gga9Q3",
+                "value": "AIhq5Xyb1Gga9Q3p",
                 "value_start": 11,
-                "value_end": 26,
-                "entropy": 3.90689
+                "value_end": 27,
+                "entropy": 4.0
             }
         ]
     },
@@ -10610,27 +10610,6 @@
         ]
     },
     {
-        "rule": "Key",
-        "severity": "high",
-        "confidence": "moderate",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "    \"key\": \"api_key\",",
-                "line_num": 2,
-                "path": "./tests/samples/key_value.json",
-                "info": "",
-                "variable": "key",
-                "variable_start": 5,
-                "variable_end": 8,
-                "value": "api_key",
-                "value_start": 12,
-                "value_end": 19,
-                "entropy": 2.80735
-            }
-        ]
-    },
-    {
         "rule": "Password",
         "severity": "high",
         "confidence": "moderate",
@@ -10920,27 +10899,6 @@
                 "value": "",
                 "value_start": 12,
                 "value_end": 12,
-                "entropy": 0.0
-            }
-        ]
-    },
-    {
-        "rule": "Key",
-        "severity": "high",
-        "confidence": "moderate",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "  secret_key: >-",
-                "line_num": 8,
-                "path": "./tests/samples/multidoc.yaml",
-                "info": "",
-                "variable": "secret_key",
-                "variable_start": 2,
-                "variable_end": 12,
-                "value": "",
-                "value_start": 14,
-                "value_end": 14,
                 "entropy": 0.0
             }
         ]
@@ -19312,27 +19270,6 @@
         ]
     },
     {
-        "rule": "Key",
-        "severity": "high",
-        "confidence": "moderate",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "API_SECRET_KEY = \\",
-                "line_num": 17,
-                "path": "./tests/samples/sample.py",
-                "info": "",
-                "variable": "API_SECRET_KEY",
-                "variable_start": 0,
-                "variable_end": 14,
-                "value": "",
-                "value_start": 17,
-                "value_end": 17,
-                "entropy": 0.0
-            }
-        ]
-    },
-    {
         "rule": "API",
         "severity": "low",
         "confidence": "moderate",
@@ -20127,27 +20064,6 @@
                 "value_start": 11,
                 "value_end": 394,
                 "entropy": 5.89729
-            }
-        ]
-    },
-    {
-        "rule": "Key",
-        "severity": "high",
-        "confidence": "moderate",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "          \"key\": \"keys\",",
-                "line_num": 25,
-                "path": "./tests/samples/sealed_secrets.yaml",
-                "info": "",
-                "variable": "key",
-                "variable_start": 11,
-                "variable_end": 14,
-                "value": "keys",
-                "value_start": 18,
-                "value_end": 22,
-                "entropy": 2.0
             }
         ]
     },
@@ -21927,27 +21843,6 @@
                 "value_start": 55,
                 "value_end": 55,
                 "entropy": 0.0
-            }
-        ]
-    },
-    {
-        "rule": "Key",
-        "severity": "high",
-        "confidence": "moderate",
-        "ml_probability": null,
-        "line_data_list": [
-            {
-                "line": "    \"key\": \"password\",",
-                "line_num": 3,
-                "path": "./tests/samples/struct.json",
-                "info": "",
-                "variable": "key",
-                "variable_start": 5,
-                "variable_end": 8,
-                "value": "password",
-                "value_start": 12,
-                "value_end": 20,
-                "entropy": 2.75
             }
         ]
     },

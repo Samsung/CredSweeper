@@ -13,10 +13,10 @@ SAMPLES_FILES_COUNT = 267
 SAMPLES_IN_DOC = 1107
 
 # credentials count after scan without filters and ML validations
-SAMPLES_REGEX_COUNT = 935
+SAMPLES_REGEX_COUNT = 930
 
 # credentials count after scan with filters and without ML validation
-SAMPLES_FILTERED_COUNT = 709
+SAMPLES_FILTERED_COUNT = 702
 
 # credentials count after default post-processing
 SAMPLES_POST_CRED_COUNT = 659
