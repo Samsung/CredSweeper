@@ -303,7 +303,9 @@ class MlValidator:
         is_cred = self.threshold <= probability
         if logger.isEnabledFor(TRACE):
             for i, decision in enumerate(is_cred):
-                logger.log(TRACE, "ML decision: %s with prediction: %s for value: %s", decision, probability[i],
-                           group_list[i][0])
+                # NOTE: log only the candidate key coordinates - CandidateKey repr embeds the raw line
+                group_key = group_list[i][0]
+                logger.log(TRACE, "ML decision: %s with prediction: %s for %s:%d:%d:%d", decision, probability[i],
+                           group_key.path, group_key.line_num, group_key.value_start, group_key.value_end)
         # apply cast to float to avoid json export issue
         return is_cred, probability.astype(float)

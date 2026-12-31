@@ -53,15 +53,14 @@ class ScanType(ABC):
             If `use_filters` option is false, always return False
 
         """
+        # NOTE: raw line/value must not be logged - they may contain the secret itself
         if not line_data.value:
-            logger.log(TRACE, "Filtered line with empty value in file: %s:%d  in line: %s value: '%s'", line_data.path,
-                       line_data.line_num, line_data.line, line_data.value)
+            logger.log(TRACE, "Filtered line with empty value in file: %s:%d", line_data.path, line_data.line_num)
             return True
         for filter_ in filters:
             if filter_.run(line_data, target):
-                logger.log(TRACE, "Filtered line with filter: %s in file: %s:%d  in line: %s value: %s",
-                           filter_.__class__.__name__, line_data.path, line_data.line_num, line_data.line,
-                           line_data.value)
+                logger.log(TRACE, "Filtered line with filter: %s in file: %s:%d", filter_.__class__.__name__,
+                           line_data.path, line_data.line_num)
                 return True
         return False
 
@@ -93,8 +92,7 @@ class ScanType(ABC):
             bypass_start = bypass_end = None
             for _match in pattern.finditer(target.line, pos=offset_start, endpos=offset_end):
 
-                logger.log(TRACE, "Valid line for pattern: %s in file: %s:%d in line: %s", pattern.pattern,
-                           target.file_path, target.line_num, target.line)
+                logger.log(TRACE, "Valid line for pattern in file: %s:%d", target.file_path, target.line_num)
                 line_data = LineData(config, target.line, target.line_pos, target.line_num, target.file_path,
                                      target.file_type, target.info, pattern, _match)
                 if bypass_start and bypass_end:

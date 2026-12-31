@@ -184,8 +184,9 @@ class Scanner:
 
                 if new_credentials := scanner.run(self.config, rule, target):
                     credentials.extend(new_credentials)
-                    logger.log(TRACE, "Candidate for rule: %s in file: %s:%d in line: %s", rule.rule_name,
-                               target.file_path, target.line_num, target.line)
+                    # NOTE: raw line content must not be logged - it may contain the secret itself
+                    logger.log(TRACE, "Candidate for rule: %s in file: %s:%d", rule.rule_name, target.file_path,
+                               target.line_num)
         return credentials
 
     @staticmethod

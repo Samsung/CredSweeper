@@ -65,7 +65,8 @@ class CsvScanner(AbstractScanner, ABC):
                 return None
             if len(row) != fields_number or any(x is None for x in row.values()):
                 # None means no separator used
-                logger.log(TRACE, "Mismatch header fields (%d) with row (%d) in %s", fields_number, len(row), row)
+                # NOTE: row content must not be logged - it may contain secrets
+                logger.log(TRACE, "Mismatch header fields (%d) with row (%d)", fields_number, len(row))
                 return None
             rows.append(row)
         return rows
