@@ -148,15 +148,26 @@ class AbstractScanner(ABC):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def structure_size(structure: Any) -> int:
-        """Calculates approximated size of structure data"""
+    def structure_size(structure: Any, _seen: set[int] | None = None) -> int:
+        """Calculates approximated size of structure data.
+
+        Container identities are counted once: YAML aliases (and other shared
+        references) can encode an exponentially large tree as a small DAG, and
+        cyclic structures would otherwise recurse forever.
+        """
         size = len(structure) if isinstance(structure, Sized) else 0
-        if isinstance(structure, dict):
-            for key, value in structure.items():
-                size += AbstractScanner.structure_size(key)
-                size += AbstractScanner.structure_size(value)
-        elif isinstance(structure, (list, tuple, frozenset, set)):
-            size += sum(AbstractScanner.structure_size(x) for x in structure)
+        if isinstance(structure, (dict, list, tuple, frozenset, set)):
+            if _seen is None:
+                _seen = set()
+            if id(structure) in _seen:
+                return 0
+            _seen.add(id(structure))
+            if isinstance(structure, dict):
+                for key, value in structure.items():
+                    size += AbstractScanner.structure_size(key, _seen)
+                    size += AbstractScanner.structure_size(value, _seen)
+            else:
+                size += sum(AbstractScanner.structure_size(x, _seen) for x in structure)
         return size
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,9 +231,14 @@ class AbstractScanner(ABC):
         logger.log(TRACE, "Start struct_scan: depth=%d, limit=%d, path=%s, info=%s", depth, recursive_limit_size,
                    struct_provider.file_path, struct_provider.info)
 
+        # check the cheap guards before sizing: sizing a huge/shared structure is the expensive part
+        if 0 > depth or MIN_DATA_LEN > recursive_limit_size:
+            logger.debug("Stopping recursion on %s depth:%d, recursive_limit_size:%d", struct_provider.file_path, depth,
+                         recursive_limit_size)
+            return candidates
         structure_size = AbstractScanner.structure_size(struct_provider.struct)
         recursive_limit_size -= structure_size
-        if 0 > depth or MIN_DATA_LEN > recursive_limit_size:
+        if MIN_DATA_LEN > recursive_limit_size:
             # break recursion if maximal depth is reached or recursive_limit_size almost exhausted
             logger.debug("Stopping recursion on %s depth:%d, recursive_limit_size:%d", struct_provider.file_path, depth,
                          recursive_limit_size)

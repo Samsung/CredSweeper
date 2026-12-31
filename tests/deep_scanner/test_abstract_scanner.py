@@ -7,6 +7,23 @@ from tests import AZ_STRING, AZ_DATA
 
 class TestAbstractScanner(unittest.TestCase):
 
+    def test_structure_size_shared_n(self):
+        # YAML-alias style DAG: one subtree shared many times must be counted once,
+        # not expanded exponentially (398-byte YAML took 10s+ before this guard).
+        shared = ["password = Sup3rSecret!"]
+        structure = shared
+        for _ in range(6):
+            structure = [structure] * 10
+        # shared subtree counted once: total stays O(unique nodes), not O(occurrences)
+        self.assertLess(AbstractScanner.structure_size(structure), 10 * AbstractScanner.structure_size(shared))
+
+    def test_structure_size_cycle_n(self):
+        # Cyclic structures (YAML self-alias) must terminate instead of recursing forever.
+        cyclic: dict = {}
+        cyclic["self"] = cyclic
+        cyclic["password"] = "Sup3rSecret!"
+        self.assertGreater(AbstractScanner.structure_size(cyclic), 0)
+
     def test_structure_processing_n(self):
         self.assertListEqual([], list(AbstractScanner.structure_processing(structure=None)))
         self.assertListEqual([], list(AbstractScanner.structure_processing(structure=42)))
