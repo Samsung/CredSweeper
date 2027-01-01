@@ -8,7 +8,7 @@ dependencies = [
     "base58",
     "beautifulsoup4>=4.11.0",
     "bech32",
-    "brotli",
+    "brotli>=1.2.1",
     "colorama",
     "cryptography",
     "GitPython",
