@@ -1,4 +1,5 @@
 import logging
+import re
 from pathlib import Path
 from typing import Type, Generator
 
@@ -17,6 +18,17 @@ from credsweeper.scanner.scan_type.single_pattern import SinglePattern
 from credsweeper.utils.util import Util
 
 logger = logging.getLogger(__name__)
+
+# index of each rule type in the per-line matched-flag tuple built in Scanner.scan();
+# index 4 is a sentinel for unknown types and is always False (such rules never fire,
+# exactly as in yield_rule_scanner)
+_RULE_TYPE_INDEX = {
+    RuleType.PATTERN: 0,
+    RuleType.KEYWORD: 1,
+    RuleType.PEM_KEY: 2,
+    RuleType.MULTI: 3,
+}
+_UNKNOWN_RULE_TYPE_INDEX = 4
 
 
 class Scanner:
@@ -41,7 +53,12 @@ class Scanner:
         self.min_pem_key_len = MAX_LINE_LENGTH
         self.min_multi_len = MAX_LINE_LENGTH
         self.rules_scanners: list[tuple[Rule, Type[ScanType]]] = []
+        # flat dispatch tuples precomputed from rules_scanners (see _build_scanners_dispatch)
+        self._scanners_dispatch: list[tuple[int, int, tuple[str, ...], tuple[str, re.Pattern] | None, Rule,
+                                           Type[ScanType]]] = []
+        self._scanners_dispatch_source: list[tuple[Rule, Type[ScanType]]] = []
         self._set_rules_scanners(rules_path)
+        self._build_scanners_dispatch()
         self.min_len = min(self.min_pattern_len, self.min_keyword_len, self.min_pem_key_len, self.min_multi_len,
                            MIN_VARIABLE_LENGTH + MIN_SEPARATOR_LENGTH + MIN_VALUE_LENGTH)
         self.__keyword_rules_required_substrings = set(substring for rule, _ in self.rules_scanners
@@ -54,6 +71,28 @@ class Scanner:
             if substring in text:
                 return True
         return False
+
+    def _build_scanners_dispatch(self) -> None:
+        """Precompute flat dispatch tuples from rules_scanners for the per-line loop in scan().
+
+        Each tuple is (min_line_len, rule_type_index, required_substrings, required_regex, rule, scanner)
+        where required_regex is None or a (pattern_string, compiled_pattern) pair - the pattern string is
+        the per-line cache key exactly as before. rule_type_index selects the matched flag for the rule
+        type; unknown types map to the always-False sentinel index.
+        """
+        dispatch = []
+        for rule, scanner in self.rules_scanners:
+            required_regex = rule.required_regex
+            dispatch.append((
+                rule.min_line_len,
+                _RULE_TYPE_INDEX.get(rule.rule_type, _UNKNOWN_RULE_TYPE_INDEX),
+                tuple(rule.required_substrings),
+                (required_regex.pattern, required_regex) if required_regex is not None else None,
+                rule,
+                scanner,
+            ))
+        self._scanners_dispatch = dispatch
+        self._scanners_dispatch_source = list(self.rules_scanners)
 
     def _set_rules_scanners(self, rules_path: Path) -> None:
         """Auxiliary method to fill rules, determine min_pattern_len and set scanners"""
@@ -107,7 +146,10 @@ class Scanner:
             matched_keyword: bool,  #
             matched_pem_key: bool,  #
             matched_multi: bool) -> Generator[tuple[Rule, Type[ScanType]], None, None]:
-        """returns generator for rules and according scanner"""
+        """returns generator for rules and according scanner
+
+        Kept for compatibility; scan() dispatches via the precomputed flat tuples instead.
+        """
         for rule, scanner in self.rules_scanners:
             if line_len >= rule.min_line_len \
                     and (RuleType.PATTERN == rule.rule_type and matched_pattern
@@ -128,6 +170,12 @@ class Scanner:
 
         """
         credentials: list[Candidate] = []
+
+        # rules_scanners may have been replaced after construction (e.g. single-rule scanners in tests);
+        # rebuild the flat dispatch only when it no longer matches rules_scanners
+        if getattr(self, "_scanners_dispatch_source", None) != self.rules_scanners:
+            self._build_scanners_dispatch()
+        dispatch = self._scanners_dispatch
 
         for target in provider.yield_analysis_target(self.min_len):
             # Trim string from outer spaces to make future `x in str` checks faster
@@ -164,13 +212,18 @@ class Scanner:
                            target.line_num)
                 continue
 
+            # per-type matched flags indexed by the rule_type_index from the dispatch tuple;
+            # the trailing False is the sentinel for unknown rule types (never dispatched)
+            matched_flags = (matched_pattern, matched_keyword, matched_pem_key, matched_multi, False)
+
             # cached value to skip the same regex verifying
             matched_regex: dict[str, bool] = {}
 
-            for rule, scanner in self.yield_rule_scanner(target_line_stripped_len, matched_pattern, matched_keyword,
-                                                         matched_pem_key, matched_multi):
-                if rule.has_required_substrings:
-                    for substring in rule.required_substrings:
+            for min_line_len, rule_type_index, required_substrings, required_regex, rule, scanner in dispatch:
+                if target_line_stripped_len < min_line_len or not matched_flags[rule_type_index]:
+                    continue
+                if required_substrings:
+                    for substring in required_substrings:
                         if substring in target_line_stripped_lower:
                             break
                     else:
@@ -178,10 +231,11 @@ class Scanner:
 
                 # common regex might be triggered for the same target
                 # NOTE: setdefault() would evaluate the search eagerly on every call - assign lazily instead
-                if rule.required_regex:
-                    required_pattern = rule.required_regex.pattern
+                if required_regex is not None:
+                    required_pattern, required_regex_pattern = required_regex
                     if required_pattern not in matched_regex:
-                        matched_regex[required_pattern] = bool(rule.required_regex.search(target_line_stripped))
+                        matched_regex[required_pattern] = bool(
+                            required_regex_pattern.search(target_line_stripped))
                     if not matched_regex[required_pattern]:
                         continue
 
