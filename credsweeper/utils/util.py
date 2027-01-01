@@ -349,6 +349,10 @@ class Util:
             text = Util.extract_element_data(element, "text")
             lines.append(f"{tag} : {text}")
             line_nums.append(element.sourceline)
+            # attributes may carry credentials as well, e.g. <cfg password="..."/>
+            for attr_name, attr_value in element.attrib.items():
+                lines.append(f"{attr_name} : {attr_value}")
+                line_nums.append(element.sourceline)
         return lines, line_nums
 
     @staticmethod

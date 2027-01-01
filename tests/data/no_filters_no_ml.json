@@ -23960,6 +23960,27 @@
         ]
     },
     {
+        "rule": "UUID",
+        "severity": "info",
+        "confidence": "strong",
+        "ml_probability": null,
+        "line_data_list": [
+            {
+                "line": "password : Password for authorization\n        BAIT: bace4d59-fa7e-beef-cafe-9129474bcd81",
+                "line_num": 11,
+                "path": "./tests/samples/xml_password.xml",
+                "info": "",
+                "variable": null,
+                "variable_start": -2,
+                "variable_end": -2,
+                "value": "bace4d59-fa7e-beef-cafe-9129474bcd81",
+                "value_start": 52,
+                "value_end": 88,
+                "entropy": 3.66606
+            }
+        ]
+    },
+    {
         "rule": "Password",
         "severity": "high",
         "confidence": "moderate",
@@ -23981,23 +24002,23 @@
         ]
     },
     {
-        "rule": "UUID",
-        "severity": "info",
-        "confidence": "strong",
+        "rule": "Password",
+        "severity": "high",
+        "confidence": "moderate",
         "ml_probability": null,
         "line_data_list": [
             {
-                "line": "password : Password for authorization\n        BAIT: bace4d59-fa7e-beef-cafe-9129474bcd81",
-                "line_num": 11,
+                "line": "passwd : Zx9Qw8Er7Ty6!",
+                "line_num": 15,
                 "path": "./tests/samples/xml_password.xml",
                 "info": "",
-                "variable": null,
-                "variable_start": -2,
-                "variable_end": -2,
-                "value": "bace4d59-fa7e-beef-cafe-9129474bcd81",
-                "value_start": 52,
-                "value_end": 88,
-                "entropy": 3.66606
+                "variable": "passwd",
+                "variable_start": 0,
+                "variable_end": 6,
+                "value": "Zx9Qw8Er7Ty6!",
+                "value_start": 9,
+                "value_end": 22,
+                "entropy": 3.70044
             }
         ]
     }
