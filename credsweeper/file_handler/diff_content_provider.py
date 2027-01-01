@@ -163,10 +163,13 @@ class DiffContentProvider(ContentProvider):
 
         """
         rows_data: list[DiffRowData] = []
+        if isinstance(added_line_number, int) and isinstance(deleted_line_number, int):
+            # both numbers present => unchanged context line: neither added nor deleted
+            return rows_data
         if isinstance(added_line_number, int):
             # indicates line was inserted
             rows_data.append(DiffRowData(DiffRowType.ADDED, added_line_number, line))
-        if isinstance(deleted_line_number, int):
+        elif isinstance(deleted_line_number, int):
             # indicates line was removed
             rows_data.append(DiffRowData(DiffRowType.DELETED, deleted_line_number, line))
         return rows_data
