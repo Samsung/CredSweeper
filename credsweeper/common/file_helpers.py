@@ -116,7 +116,12 @@ def should_skip_by_size(
     """
     path = reference[1] if isinstance(reference, tuple) else reference
     if isinstance(path, (str, Path)):
-        file_size = os.path.getsize(path)
+        try:
+            file_size = os.path.getsize(path)
+        except OSError as exc:
+            # file vanished (or never existed) between discovery and sizing: skip it instead of aborting the scan
+            logger.warning("Cannot stat '%s': %s:%s", path, type(exc).__name__, exc)
+            return True
     elif isinstance(path, io.BytesIO):
         current_pos = path.tell()
         path.seek(0, io.SEEK_END)

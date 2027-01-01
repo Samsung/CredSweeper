@@ -17,10 +17,11 @@ import psutil
 
 from credsweeper import Confidence
 from credsweeper.app import CredSweeper
-from credsweeper.common.constants import Severity, MIN_DATA_LEN, FIND_BY_EXT_RULE
+from credsweeper.common.constants import Severity, MIN_DATA_LEN, FIND_BY_EXT_RULE, DiffRowType
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.file_handler.byte_content_provider import ByteContentProvider
 from credsweeper.file_handler.files_provider import FilesProvider
+from credsweeper.file_handler.patches_provider import PatchesProvider
 from credsweeper.file_handler.string_content_provider import StringContentProvider
 from credsweeper.file_handler.text_content_provider import TextContentProvider
 from credsweeper.paths import DEFAULT_CONFIG_PATH
@@ -185,6 +186,14 @@ class TestMain(unittest.TestCase):
         results = cred_sweeper.file_scan(provider)
         self.assertEqual(0, len(results))  # no strong confidence in random data
 
+    def test_run_missing_path_n(self) -> None:
+        cred_sweeper = CredSweeper(ml_threshold=0)
+        with self.assertRaises(FileNotFoundError):
+            cred_sweeper.run(content_provider=FilesProvider(["not_existed_path_for_error"]))
+        with self.assertRaises(FileNotFoundError):
+            cred_sweeper.run(content_provider=PatchesProvider(["not_existed_path_for_error"],
+                                                               change_type=DiffRowType.ADDED))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     def test_find_by_ext_and_not_ignore_p(self) -> None:
@@ -223,7 +232,10 @@ class TestMain(unittest.TestCase):
             with patch('logging.Logger.info') as mocked_logger:
                 cred_sweeper.run(content_provider=content_provider, progress_callback=callback_mock)
                 self.assertEqual(0, cred_sweeper.credential_manager.len_credentials())
-                mocked_logger.assert_called_with("No scannable targets for %s paths", 1)
+                mocked_logger.assert_has_calls([
+                    call("No scannable targets for %s paths", 1),
+                    call("Exporting %s credentials", 0),
+                ])
             callback_mock.assert_not_called()
             # one dummy file without credentials
             with open(os.path.join(tmp_dir, "dummy"), "wb") as f:
