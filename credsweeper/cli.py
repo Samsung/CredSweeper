@@ -185,10 +185,10 @@ def parse_arguments(argv: list[str]) -> Namespace:
                         metavar="THRESHOLD_OR_FLOAT_OR_ZERO")
     parser.add_argument("--ml_batch_size",
                         "-b",
-                        help="batch size for model inference (default: 16)",
+                        help="batch size for model inference (default: 256)",
                         type=positive_int,
                         dest="ml_batch_size",
-                        default=16,
+                        default=256,
                         required=False,
                         metavar="POSITIVE_INT")
     parser.add_argument("--ml_config",

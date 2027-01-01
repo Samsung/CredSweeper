@@ -1,4 +1,5 @@
 import math
+from collections import Counter
 
 import numpy as np
 
@@ -30,9 +31,13 @@ class EntropyEvaluation(Feature):
         result: np.ndarray = np.zeros(shape=EntropyEvaluation.RESULT_SIZE, dtype=np.float32)
         value = candidate.line_data_list[0].value[:EntropyEvaluation.HUNK_SIZE]
         size = len(value)
-        uniq, counts = np.unique(list(value), return_counts=True)
+        # Counter counts in sorted-char order reproduce np.unique counts
+        # exactly (same order => same floating-point sums), avoiding
+        # np.unique over a list of characters.
+        counter = Counter(value)
         if MIN_DATA_LEN <= size:
             # evaluate the entropy for a value of at least 4
+            counts = np.array([counter[char] for char in sorted(counter)], dtype=np.float64)
             probabilities = counts / size
             hartley_entropy = EntropyEvaluation.LOG2_CACHE.get(size, -1.0)
 
@@ -52,8 +57,7 @@ class EntropyEvaluation(Feature):
 
         if 0 < size:
             # check charset for non-zero value
-            # use the new variable to deal with mypy
-            uniq_set = set(uniq)
+            uniq_set = set(counter)
             for i, c in enumerate(EntropyEvaluation.CHAR_SET, start=3):
                 if not uniq_set.difference(c):
                     result[i] = 1.0
