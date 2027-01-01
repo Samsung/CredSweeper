@@ -398,9 +398,26 @@ class AbstractScanner(ABC):
 
     @staticmethod
     def read_compressed_with_limit(file: LZMAFile | GzipFile | BZ2File, limit: int) -> bytes:
-        """Reads data with check limit for single compressed file"""
-        size = file.seek(0, io.SEEK_END)
-        if limit < size:
-            raise AbstractScanner.LimitError(f"Recursive size limit reached {limit} < {size}")
+        """Reads data with check limit for single compressed file.
+
+        Streams the file in chunks instead of seeking to the end and then
+        reading ``limit`` bytes at once: CPython's compression readers
+        allocate a ``limit``-sized buffer for such a read (~1GiB by
+        default, even for a tiny payload), and seeking to the end first
+        decompresses an over-limit payload entirely before it can be
+        rejected. Reading at most ``limit + 1`` bytes in bounded chunks
+        keeps the transient allocation proportional to the payload /
+        chunk size and raises as soon as the limit is exceeded, without
+        decompressing the rest of the file.
+        """
         file.seek(0, io.SEEK_SET)
-        return file.read(size=limit)
+        result = bytearray()
+        while len(result) <= limit:
+            # read at most one byte past the limit, to detect exceeding it
+            chunk = file.read(min(64 * 1024, limit + 1 - len(result)))
+            if not chunk:
+                break
+            result += chunk
+        if limit < len(result):
+            raise AbstractScanner.LimitError(f"Recursive size limit reached {limit} < {len(result)}")
+        return bytes(result)
