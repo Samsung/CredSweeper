@@ -37,6 +37,9 @@ from credsweeper.common.constants import AVAILABLE_ENCODINGS, DEFAULT_ENCODING, 
 
 logger = logging.getLogger(__name__)
 
+# CSafeLoader (libyaml) parses identically to SafeLoader but far faster; fall back when unavailable.
+YAML_SAFE_LOADER = yaml.CSafeLoader if getattr(yaml, "__with_libyaml__", False) else yaml.SafeLoader
+
 
 class Util:
     """Class that contains different useful methods."""
@@ -396,7 +399,7 @@ class Util:
         """Load dictionary from YAML file"""
         try:
             with open(file_path, "r", encoding=encoding) as f:
-                return yaml.safe_load(f)
+                return yaml.load(f, Loader=YAML_SAFE_LOADER)
         except Exception as exc:  # pylint: disable=broad-exception-caught
             # fallback
             logger.error("Failed to read %s %s:%s", file_path, type(exc), exc)
