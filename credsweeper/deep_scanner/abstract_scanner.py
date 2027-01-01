@@ -148,26 +148,30 @@ class AbstractScanner(ABC):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def structure_size(structure: Any, _seen: set[int] | None = None) -> int:
+    def structure_size(structure: Any, seen: dict[int, int]) -> int:
         """Calculates approximated size of structure data.
 
-        Container identities are counted once: YAML aliases (and other shared
-        references) can encode an exponentially large tree as a small DAG, and
-        cyclic structures would otherwise recurse forever.
+        `seen` maps a container id to its already calculated size: a shared
+        subtree (e.g. a YAML alias) is computed once, then its memoized size is
+        returned for every further occurrence, so the result approximates the
+        expanded size that structure processing would visit, without expanding
+        an exponentially large DAG built from a small shared structure.
+        A provisional size is stored before descending, so a cyclic back-edge
+        returns that size instead of recursing forever.
         """
         size = len(structure) if isinstance(structure, Sized) else 0
         if isinstance(structure, (dict, list, tuple, frozenset, set)):
-            if _seen is None:
-                _seen = set()
-            if id(structure) in _seen:
-                return 0
-            _seen.add(id(structure))
+            container_id = id(structure)
+            if container_id in seen:
+                return seen[container_id]
+            seen[container_id] = size
             if isinstance(structure, dict):
                 for key, value in structure.items():
-                    size += AbstractScanner.structure_size(key, _seen)
-                    size += AbstractScanner.structure_size(value, _seen)
+                    size += AbstractScanner.structure_size(key, seen)
+                    size += AbstractScanner.structure_size(value, seen)
             else:
-                size += sum(AbstractScanner.structure_size(x, _seen) for x in structure)
+                size += sum(AbstractScanner.structure_size(x, seen) for x in structure)
+            seen[container_id] = size
         return size
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +240,7 @@ class AbstractScanner(ABC):
             logger.debug("Stopping recursion on %s depth:%d, recursive_limit_size:%d", struct_provider.file_path, depth,
                          recursive_limit_size)
             return candidates
-        structure_size = AbstractScanner.structure_size(struct_provider.struct)
+        structure_size = AbstractScanner.structure_size(struct_provider.struct, {})
         recursive_limit_size -= structure_size
         if MIN_DATA_LEN > recursive_limit_size:
             # break recursion if maximal depth is reached or recursive_limit_size almost exhausted
