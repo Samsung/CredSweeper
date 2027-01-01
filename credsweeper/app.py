@@ -152,7 +152,7 @@ class CredSweeper:
         self.hashed = hashed
         self.subtext = subtext
         self.sort_output = sort_output
-        self.ml_batch_size = ml_batch_size if ml_batch_size and 0 < ml_batch_size else 16
+        self.ml_batch_size = ml_batch_size if ml_batch_size and 0 < ml_batch_size else 256
         self.ml_threshold = ml_threshold
         self.ml_config = ml_config
         self.ml_model = ml_model

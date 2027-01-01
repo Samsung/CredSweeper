@@ -65,7 +65,7 @@ Get all argument list:
                             setup threshold for the ml model. The lower the threshold - the more credentials will be reported. Allowed values: float between 0 and 1, or any of ['lowest', 'low', 'medium', 'high', 'highest'] (default:
                             medium)
       --ml_batch_size, -b POSITIVE_INT
-                            batch size for model inference (default: 16)
+                            batch size for model inference (default: 256)
       --ml_config PATH      use external config for ml model
       --ml_model PATH       use external ml model
       --ml_providers STR    comma separated list of providers for onnx (CPUExecutionProvider is used by default)
