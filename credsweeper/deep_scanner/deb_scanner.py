@@ -35,6 +35,10 @@ class DebScanner(AbstractScanner, ABC):
             # basic header structure
             _name, _, _size, __ = struct.unpack('16s32s10s2s', _data)
             file_size = int(_size)
+            if file_size < 0:
+                # crafted header: a negative size would cancel the header advance below and loop forever
+                logger.warning("Negative member size %d at offset %d", file_size, offset)
+                break
             if MIN_DATA_LEN < file_size <= len(data) - offset:
                 _data = data[offset:offset + file_size]
                 yield offset, _name.decode(encoding=UTF_8).strip().rstrip('/'), _data

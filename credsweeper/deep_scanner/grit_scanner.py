@@ -46,7 +46,20 @@ class GritScanner(AbstractScanner, ABC):
                     size = size_lo | size_hi << 32
                     if size < limit:
                         try:
-                            payload = brotli.decompress(payload[8:])
+                            # cap actual output at declared size + 1: a lying header must not expand unboundedly
+                            decompressor = brotli.Decompressor()
+                            decompressed = bytearray(decompressor.process(payload[8:], output_buffer_limit=size + 1))
+                            while not decompressor.is_finished() and len(decompressed) <= size:
+                                chunk = decompressor.process(b"", output_buffer_limit=size + 1 - len(decompressed))
+                                if not chunk:
+                                    break
+                                decompressed += chunk
+                            if len(decompressed) != size or not decompressor.is_finished():
+                                logger.warning("Brotli size mismatch %d != %d at %d:%d", len(decompressed), size,
+                                               resource_offset, resource_id)
+                                payload = None
+                            else:
+                                payload = bytes(decompressed)
                         except Exception as exc:  # pylint: disable=broad-exception-caught
                             # fallback
                             logger.warning("%s:%s %d %d", type(exc), exc, resource_offset, resource_id)
