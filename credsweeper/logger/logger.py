@@ -2,26 +2,14 @@ import logging
 import logging.config
 from pathlib import Path
 
-from credsweeper.logger import TRACE, SILENCE
+from credsweeper.logger import TRACE, LOG_LEVELS
 from credsweeper.utils.util import Util
 
 
 class Logger:
     """Class that used to configure logging in CredSweeper."""
 
-    LEVELS = {
-        "NOTSET": logging.NOTSET,
-        "TRACE": TRACE,
-        "DEBUG": logging.DEBUG,
-        "INFO": logging.INFO,
-        "WARN": logging.WARNING,
-        "WARNING": logging.WARNING,
-        "ERROR": logging.ERROR,
-        "FATAL": logging.CRITICAL,
-        "CRITICAL": logging.CRITICAL,
-        # add the fake name
-        "SILENCE": SILENCE,
-    }
+    LEVELS = LOG_LEVELS
 
     @staticmethod
     def init_logging(log_level: str, log_config_path: Path) -> None:

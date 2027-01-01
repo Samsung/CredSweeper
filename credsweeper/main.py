@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import binascii
 import logging
 import os
@@ -5,24 +7,23 @@ import sys
 import time
 from argparse import Namespace
 from pathlib import Path
-from typing import Sequence
-
-from git import Repo, Commit
+from typing import TYPE_CHECKING, Sequence
 
 from credsweeper import __version__
-from credsweeper.app import CredSweeper
 from credsweeper.cli import parse_arguments
 from credsweeper.common.constants import DiffRowType
-from credsweeper.common.file_helpers import should_exclude_file, should_skip_file_size
-from credsweeper.config.config import Config
-from credsweeper.file_handler.abstract_provider import AbstractProvider
-from credsweeper.file_handler.byte_content_provider import ByteContentProvider
-from credsweeper.file_handler.files_provider import FilesProvider
-from credsweeper.file_handler.patches_provider import PatchesProvider
-from credsweeper.logger.logger import Logger
 from credsweeper.paths import DEFAULT_CONFIG_PATH, PACKAGE_ROOT, DEFAULT_LOG_CONFIG_PATH
-from credsweeper.progress import Progress
-from credsweeper.utils.util import Util
+
+if TYPE_CHECKING:
+    # Heavy runtime imports are deferred into the functions that need
+    # them so that --help/--version stay fast (argparse exits during
+    # parse_arguments, before any of the below is imported).
+    from git import Repo, Commit
+
+    from credsweeper.app import CredSweeper
+    from credsweeper.config.config import Config
+    from credsweeper.file_handler.abstract_provider import AbstractProvider
+    from credsweeper.file_handler.byte_content_provider import ByteContentProvider
 
 EXIT_SUCCESS = 0
 EXIT_FAILURE = 1
@@ -35,6 +36,7 @@ def check_integrity() -> int:
 
     Returns CRC32 of files in integer
     """
+    from credsweeper.utils.util import Util
     crc32 = 0
     for root, _dirs, files in os.walk(PACKAGE_ROOT):
         for file_name in files:
@@ -47,6 +49,8 @@ def check_integrity() -> int:
 
 def get_credsweeper(args: Namespace) -> CredSweeper:
     """Common function to create the instance"""
+    from credsweeper.app import CredSweeper
+    from credsweeper.utils.util import Util
     if args.denylist_path is not None:
         denylist = [line for line in Util.read_file(args.denylist_path) if line]
     else:
@@ -98,6 +102,7 @@ def scan(args: Namespace, content_provider: AbstractProvider) -> int:
          DeprecationWarning: Using 'json_filename' and/or 'xlsx_filename' will issue a warning.
 
     """
+    from credsweeper.progress import Progress
     try:
         credsweeper = get_credsweeper(args)
         return credsweeper.run(content_provider=content_provider,
@@ -110,6 +115,8 @@ def scan(args: Namespace, content_provider: AbstractProvider) -> int:
 
 def get_commit_providers(commit: Commit, repo: Repo, config: Config) -> Sequence[ByteContentProvider]:
     """Process a commit and for providers"""
+    from credsweeper.common.file_helpers import should_exclude_file, should_skip_file_size
+    from credsweeper.file_handler.byte_content_provider import ByteContentProvider
     result = {}
     # use the hardcoded sha1 until sha256 objects are not supported by GitPython
     ancestors = commit.parents or [repo.tree("4b825dc642cb6eb9a060e54bf8d69288fbee4904")]
@@ -146,6 +153,8 @@ def drill(args: Namespace) -> tuple[int, int]:
         total scanned commits
 
     """
+    from git import Repo  # local: heavy, only for --git/drill
+    from credsweeper.progress import Progress
     total_credentials = 0
     total_commits = 0
     try:
@@ -224,10 +233,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_arguments(argv)
     if args.banner:
         print(f"CredSweeper {__version__} crc32:{check_integrity():08x}")
+    from credsweeper.logger.logger import Logger
+    from credsweeper.utils.util import Util
     Logger.init_logging(args.log, Path(args.log_config_path) if args.log_config_path else DEFAULT_LOG_CONFIG_PATH)
     logger.debug("Init CredSweeper object with arguments: %s CWD: %s", args, os.getcwd())
     summary: dict[str, int] = {}
     if args.path:
+        from credsweeper.file_handler.files_provider import FilesProvider
         logger.info("Run analyzer on path: %s", args.path)
         content_provider: AbstractProvider = FilesProvider(args.path, skip_ignored=args.skip_ignored)
         credentials_number = scan(args, content_provider)
@@ -235,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
         if 0 <= credentials_number:
             result = EXIT_SUCCESS
     elif args.diff_path:
+        from credsweeper.file_handler.patches_provider import PatchesProvider
         # Analyze added data
         logger.info("Run analyzer on added rows from patch files: %s", args.diff_path)
         content_provider = PatchesProvider(args.diff_path, change_type=DiffRowType.ADDED)

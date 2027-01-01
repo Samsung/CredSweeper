@@ -1,15 +1,16 @@
 import io
 import logging
 from pathlib import Path
-from typing import Sequence
-
-from git import Repo, InvalidGitRepositoryError, NoSuchPathError
+from typing import TYPE_CHECKING, Sequence
 
 from credsweeper.common.file_helpers import get_files_to_scan
 from credsweeper.config.config import Config
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.file_handler.content_provider import ContentProvider
 from credsweeper.file_handler.text_content_provider import TextContentProvider
+
+if TYPE_CHECKING:
+    from git import Repo
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +33,7 @@ class FilesProvider(AbstractProvider):
         super().__init__(paths)
         self.skip_ignored = bool(skip_ignored)
         # instance managed cache for git repo locations
-        self.located_repos: dict[Path, Repo] = {}
+        self.located_repos: dict[Path, "Repo"] = {}
 
     def is_git_ignored(self, path: str | Path) -> bool:
         """Locate nearest .git directory to the path and check if path is ignored.
@@ -44,6 +45,7 @@ class FilesProvider(AbstractProvider):
             True if file is ignored by git. False otherwise
 
         """
+        from git import Repo, InvalidGitRepositoryError, NoSuchPathError  # local: heavy, only for --skip_ignored
         # git check-ignore resolves a relative path from the repository root, not from the current directory
         abs_path = path.absolute() if isinstance(path, Path) else Path(path).absolute()
         parent_directory = abs_path.parent

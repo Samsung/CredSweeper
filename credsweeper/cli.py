@@ -3,9 +3,9 @@ import logging
 from argparse import BooleanOptionalAction, Namespace, ArgumentParser, ArgumentTypeError
 from typing import Any
 
-from credsweeper import __version__, Confidence
-from credsweeper.common.constants import ML_HUNK, ThresholdPreset, Severity, RuleType
-from credsweeper.logger.logger import Logger
+from credsweeper import __version__
+from credsweeper.common.constants import ML_HUNK, ThresholdPreset, Severity, RuleType, Confidence
+from credsweeper.logger import LOG_LEVELS
 
 logger = logging.getLogger(__name__)
 
@@ -63,9 +63,9 @@ def logger_levels(log_level: str) -> str:
     Returns True if log_level UPPERCASE is one of keys
     """
     val = log_level.upper()
-    if val in Logger.LEVELS:
+    if val in LOG_LEVELS:
         return val
-    raise ArgumentTypeError(f"Log level provided: {log_level} -- must be one of: {' | '.join(Logger.LEVELS.keys())}")
+    raise ArgumentTypeError(f"Log level provided: {log_level} -- must be one of: {' | '.join(LOG_LEVELS.keys())}")
 
 
 def severity_levels(severity_level: str) -> Severity:
@@ -266,7 +266,7 @@ def parse_arguments(argv: list[str]) -> Namespace:
                         default=False)
     parser.add_argument("--log",
                         "-l",
-                        help=(f"provide logging level of {list(Logger.LEVELS.keys())}"
+                        help=(f"provide logging level of {list(LOG_LEVELS.keys())}"
                               f" (default: 'warning', case insensitive)"),
                         default="warning",
                         dest="log",

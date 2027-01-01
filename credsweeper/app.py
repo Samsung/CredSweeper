@@ -11,9 +11,8 @@ import warnings
 from logging.handlers import QueueHandler
 from multiprocessing.context import SpawnContext
 from pathlib import Path
-from typing import Any, Sequence, Callable
+from typing import TYPE_CHECKING, Any, Sequence, Callable
 
-import pandas as pd
 from colorama import Style
 
 from credsweeper.common.constants import Severity, ThresholdPreset, DiffRowType, DEFAULT_ENCODING, Confidence, \
@@ -23,14 +22,19 @@ from credsweeper.config.config import Config
 from credsweeper.credentials.candidate import Candidate
 from credsweeper.credentials.candidate_key import CandidateKey
 from credsweeper.credentials.credential_manager import CredentialManager
-from credsweeper.deep_scanner.deep_scanner import DeepScanner
 from credsweeper.file_handler.abstract_provider import AbstractProvider
 from credsweeper.file_handler.content_provider import ContentProvider
 from credsweeper.logger import TRACE
-from credsweeper.ml_model.ml_validator import MlValidator
 from credsweeper.paths import DEFAULT_CONFIG_PATH, DEFAULT_RULES_PATH
 from credsweeper.scanner.scanner import Scanner
 from credsweeper.utils.util import Util
+
+if TYPE_CHECKING:
+    # Heavy: deep scanner pulls in dozens of format scanners; the ML
+    # validator pulls in onnxruntime/numpy. Both are imported lazily
+    # at first use (see the deep_scanner/ml_validator properties).
+    from credsweeper.deep_scanner.deep_scanner import DeepScanner
+    from credsweeper.ml_model.ml_validator import MlValidator
 
 logger = logging.getLogger(__name__)
 
@@ -143,7 +147,7 @@ class CredSweeper:
                                             exclude_values=exclude_values)
         self.config = Config(config_dict)
         self.scanner = Scanner(self.config, Path(rules_path) if rules_path else DEFAULT_RULES_PATH)
-        self.deep_scanner = DeepScanner(self.config, self.scanner)
+        self.__deep_scanner: "DeepScanner | None" = None
         self.credential_manager = CredentialManager()
         self.json_filename: str | Path | None = json_filename
         self.xlsx_filename: str | Path | None = xlsx_filename
@@ -163,7 +167,7 @@ class CredSweeper:
         self.log_level = log_level
         self.__log_queue: queue.Queue | None = None
         self.__progress_queue: queue.Queue | None = None
-        self.__ml_validator: MlValidator | None = None
+        self.__ml_validator: "MlValidator | None" = None
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -217,9 +221,22 @@ class CredSweeper:
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @property
-    def ml_validator(self) -> MlValidator:
+    def deep_scanner(self) -> "DeepScanner":
+        """deep_scanner getter: construct lazily, only when depth/doc scanning is needed"""
+        if getattr(self, "_CredSweeper__deep_scanner", None) is None:
+            from credsweeper.deep_scanner.deep_scanner import DeepScanner
+            self.__deep_scanner = DeepScanner(self.config, self.scanner)
+        return self.__deep_scanner  # type: ignore[return-value]
+
+    @deep_scanner.setter
+    def deep_scanner(self, value: "DeepScanner | None") -> None:
+        self.__deep_scanner = value
+
+    @property
+    def ml_validator(self) -> "MlValidator":
         """ml_validator getter"""
         if not self.__ml_validator:
+            from credsweeper.ml_model.ml_validator import MlValidator
             self.__ml_validator = MlValidator(
                 threshold=self.ml_threshold,  #
                 ml_config=self.ml_config,  #
@@ -546,6 +563,7 @@ class CredSweeper:
                 f.write("\n]")
 
         if self.xlsx_filename:
+            import pandas as pd  # local: heavy, only needed for xlsx export
             data_list = []
             for credential in credentials:
                 data_list.extend(credential.to_dict_list(hashed=self.hashed, subtext=self.subtext))
