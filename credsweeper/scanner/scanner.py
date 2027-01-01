@@ -1,5 +1,4 @@
 import logging
-import re
 from pathlib import Path
 from typing import Type, Generator
 
@@ -166,7 +165,7 @@ class Scanner:
                 continue
 
             # cached value to skip the same regex verifying
-            matched_regex: dict[re.Pattern, bool] = {}
+            matched_regex: dict[str, bool] = {}
 
             for rule, scanner in self.yield_rule_scanner(target_line_stripped_len, matched_pattern, matched_keyword,
                                                          matched_pem_key, matched_multi):
@@ -178,9 +177,13 @@ class Scanner:
                         continue  # skip the line because no required substrings have been found
 
                 # common regex might be triggered for the same target
-                if rule.required_regex and not matched_regex.setdefault(
-                        rule.required_regex.pattern, bool(rule.required_regex.search(target_line_stripped))):
-                    continue
+                # NOTE: setdefault() would evaluate the search eagerly on every call - assign lazily instead
+                if rule.required_regex:
+                    required_pattern = rule.required_regex.pattern
+                    if required_pattern not in matched_regex:
+                        matched_regex[required_pattern] = bool(rule.required_regex.search(target_line_stripped))
+                    if not matched_regex[required_pattern]:
+                        continue
 
                 if new_credentials := scanner.run(self.config, rule, target):
                     credentials.extend(new_credentials)
