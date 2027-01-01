@@ -10,6 +10,16 @@ from bs4 import BeautifulSoup, Tag
 
 logger = logging.getLogger(__name__)
 
+# Each column expanded from a declared colspan in _table_representation is charged
+# 128 bytes against recursive_limit_size >> 1. With the default
+# RECURSIVE_SCAN_LIMITATION (1 << 30) that budget alone permits
+# (1 << 29) // 128 == 1 << 22 iterations for a single cell before the budget
+# break fires, so the declared span itself must be clamped. 1024 expanded
+# columns charge at most 1024 * 128 bytes per cell (1/4096 of the default
+# table budget) and cover any table whose span is spelled out by real cells;
+# the cell text is still emitted once when a larger span is clamped.
+MAX_TABLE_CELL_SPAN = 1024
+
 
 class HtmlExtractor:
     """Implements HTML convertion to read lines if possible"""
@@ -66,6 +76,22 @@ class HtmlExtractor:
         return line_numbers, lines, lines_size
 
     @staticmethod
+    def _cell_span(cell: Tag, attribute: str) -> int:
+        """Effective colspan/rowspan of a cell, clamped to [1, MAX_TABLE_CELL_SPAN].
+
+        A missing attribute defaults to 1. Non-numeric, zero or negative values
+        are invalid spans and also default to 1 instead of raising (which would
+        abort the whole HTML extraction) or iterating a nonsensical range.
+        """
+        try:
+            span = int(cell.get(attribute, 1))
+        except (TypeError, ValueError):
+            return 1
+        if span < 1:
+            return 1
+        return min(span, MAX_TABLE_CELL_SPAN)
+
+    @staticmethod
     def _table_depth_reached(table: Tag, depth: int) -> bool:
         """Check recursive depth for tables in HTML"""
         if parent := table.parent:
@@ -108,11 +134,11 @@ class HtmlExtractor:
                     if recursive_limit_size < self.__html_lines_size:
                         # keep the duplicates for early breaks!
                         break
-                    colspan_header = int(cell.get("colspan", 1))
+                    colspan_header = HtmlExtractor._cell_span(cell, "colspan")
                     if td_numbered_line := self._check_multiline_cell(cell):
                         td_text = td_numbered_line[1]
                         td_text_has_keywords = keywords_required_substrings_check(td_text.lower())
-                        rowspan_header = int(cell.get("rowspan", 1))
+                        rowspan_header = HtmlExtractor._cell_span(cell, "rowspan")
                         for _ in range(colspan_header):
                             rowspan_columns.append(rowspan_header)
                             if td_text_has_keywords:
@@ -141,7 +167,7 @@ class HtmlExtractor:
                     else:
                         # empty cell or multiline cell
                         # number of columns is defined with header only
-                        rowspan_header = int(cell.get("rowspan", 1))
+                        rowspan_header = HtmlExtractor._cell_span(cell, "rowspan")
                         for _ in range(colspan_header):
                             rowspan_columns.append(rowspan_header)
                             table_header.append(None)
@@ -158,8 +184,8 @@ class HtmlExtractor:
                     while header_pos < len(rowspan_columns) and 1 < rowspan_columns[header_pos]:
                         rowspan_columns[header_pos] -= 1
                         header_pos += 1
-                    colspan_cell = int(cell.get("colspan", 1))
-                    rowspan_cell = int(cell.get("rowspan", 1))
+                    colspan_cell = HtmlExtractor._cell_span(cell, "colspan")
+                    rowspan_cell = HtmlExtractor._cell_span(cell, "rowspan")
                     for i in range(header_pos, header_pos + colspan_cell):
                         if i < len(rowspan_columns):
                             rowspan_columns[i] += rowspan_cell - 1
