@@ -12,6 +12,9 @@ from credsweeper.logger import TRACE
 
 logger = logging.getLogger(__name__)
 
+# CSafeLoader (libyaml) parses identically to SafeLoader but far faster; fall back when unavailable.
+YAML_SAFE_LOADER = yaml.CSafeLoader if getattr(yaml, "__with_libyaml__", False) else yaml.SafeLoader
+
 
 class YamlScanner(AbstractScanner, ABC):
     """Implements scanning of data if it is YAML"""
@@ -33,7 +36,7 @@ class YamlScanner(AbstractScanner, ABC):
         try:
             # a YAML stream may contain several documents separated by ---
             candidates: list[Candidate] = []
-            for structure in yaml.safe_load_all(data_provider.text):
+            for structure in yaml.load_all(data_provider.text, Loader=YAML_SAFE_LOADER):
                 if isinstance(structure, (bytes, dict, list, set)):
                     # simple data may be scanned as plain text
                     struct_data_provider = StructContentProvider(struct=structure,
