@@ -27,15 +27,14 @@ dependencies = [
     "python-dateutil",
     "python-docx",
     "python-pptx",
+    "python-calamine",
     "PySquashfsImage",
     "PyYAML",
-    "pyxlsb",
     "rpmfile",
     "striprtf",
     "tqdm",
     "typing-extensions",
     "whatthepatch",
-    "xlrd",
     "zstandard; python_version < '3.14'",
 ]
 requires-python = ">=3.11"

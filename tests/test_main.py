@@ -112,7 +112,7 @@ class TestMain(unittest.TestCase):
                     value_end = line_data["value_end"]
                     if 0 <= value_start and 0 <= value_end:
                         self.assertEqual(value, line[line_data["value_start"]:line_data["value_end"]], cred)
-            df = pd.read_excel(xlsx_filename)
+            df = pd.read_excel(xlsx_filename, engine="calamine")
             excel_report_delta_rows = 340  # additional lines for multiline candidates
             self.assertEqual(SAMPLES_FILTERED_COUNT + excel_report_delta_rows, len(df))
 
@@ -418,7 +418,7 @@ class TestMain(unittest.TestCase):
             # but empty
             self.assertListEqual([], Util.json_load(os.path.join(tmp_dir, f"{__name__}.deleted.json")))
             self.assertListEqual([], Util.json_load(os.path.join(tmp_dir, f"{__name__}.added.json")))
-            self.assertEqual(0, len(pd.read_excel(os.path.join(tmp_dir, f"{__name__}.xlsx"))))
+            self.assertEqual(0, len(pd.read_excel(os.path.join(tmp_dir, f"{__name__}.xlsx"), engine="calamine")))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -447,7 +447,7 @@ class TestMain(unittest.TestCase):
             added_report_file = os.path.join(tmp_dir, f"{__name__}.added.json")
             added_report = Util.json_load(added_report_file)
             self.assertEqual("UUID", added_report[0]["rule"])
-            book = pd.read_excel(xlsx_filename, sheet_name=None, header=None)
+            book = pd.read_excel(xlsx_filename, sheet_name=None, header=None, engine="calamine")
             # two sheets should be created
             self.assertSetEqual({"deleted", "added"}, set(book.keys()))
             # values in xlsx are wrapped to double quotes
