@@ -3,7 +3,6 @@ import logging
 from abc import ABC
 
 import pandas as pd
-from xlrd.biffh import XLRDError
 
 from credsweeper.credentials.augment_candidates import augment_candidates
 from credsweeper.credentials.candidate import Candidate
@@ -28,7 +27,7 @@ class PandasScanner(AbstractScanner, ABC):
         """Tries to scan xlsx text elements for all slides"""
         try:
             candidates = []
-            book = pd.read_excel(io.BytesIO(data_provider.data), sheet_name=None, header=None)
+            book = pd.read_excel(io.BytesIO(data_provider.data), sheet_name=None, header=None, engine="calamine")
             for sheet_name, sheet_data in book.items():
                 sheet_info = f"{data_provider.info}|{sheet_name}"
                 # replace open xml carriage returns _x000D_ before line feed only
@@ -51,9 +50,7 @@ class PandasScanner(AbstractScanner, ABC):
                     augment_candidates(candidates, row_candidates)
 
             return candidates
-        except XLRDError as xlrd_exc:
-            logger.debug("%s %s", xlrd_exc, data_provider.descriptor)
         except Exception as exc:  # pylint: disable=broad-exception-caught
             # fallback
-            logger.warning("%s:%s:%s", type(exc), exc, data_provider.descriptor)
+            logger.debug("%s:%s:%s", type(exc), exc, data_provider.descriptor)
         return None
